@@ -4,7 +4,7 @@
 
 Heaven's Moment, the Sword's Reason.
 
-This is the repository of the site that carries Takuya Nemoto's self-given name, founder of Tenki Kenri-ryū (天機剣理流), with its meanings, five principles, lore and notices.
+This is the repository of the site that carries Takuya Nemoto's self-given name, Master of Reason of Tenki Kenri-ryū (天機剣理流), with its meanings, five principles, lore and notices.
 The site is https://tenki-kenri-ryu.vercel.app/.
 
 ## No encouragement of violence
@@ -35,6 +35,8 @@ On 2026-12-01 the name was raised as the self-given name of a school, and this s
 - `build.js`: builds `site/` from `src/`. The picture at the head is computed here from φ. No dependencies.
 - `assets/style.css`: the whole of the look.
 - `site/`: the pages served. Generated; not edited by hand.
+- `data/lastmod.json`: the ledger of lastmod dates for the sitemap. Written by `node build.js`.
+- The Search Console verification value goes in one place, `GSC` in `build.js`; while it is empty, no meta tag is written. The IndexNow key is also in `build.js`; it is a public value.
 - `verification/`: the checks, and the copies they read (statutes, the record of experience, SHA-256 of the canonical copies).
 
 ## Building and checking
