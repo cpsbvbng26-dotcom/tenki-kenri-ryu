@@ -1,0 +1,15 @@
+{
+  "_": "サイトに出してよい識別子の一覧（2026-12-01）。どれも運営者の記録から写したもので、推測で書かない（cpsbvbng26-dotcom の決めごと 1）。check.js が、サイトと文に出る DOI・SSRN・NDL の番号がここにあることを見る。--online のときは、記録のファイルに番号があることを GitHub の記録で確かめる。",
+  "source": { "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom", "commit": "fdb1a5934d070c4a4dc1c3cadd3a4fb6b1d26a8f", "file": "docs/doi-index.md" },
+  "ids": {
+    "10.5281/zenodo.22765695": "独我流の覚書（solitary-school）の版の DOI",
+    "10.5281/zenodo.22057583": "Manifesto of Imperial Selfhood",
+    "10.2139/ssrn.7358818": "Manifesto of Imperial Selfhood の SSRN",
+    "info:ndljp/pid/15017938": "Manifesto of Imperial Selfhood の国立国会図書館デジタルコレクション",
+    "10.5281/zenodo.22058254": "The Nobility and Exemplarity of the Celibate Individual",
+    "10.2139/ssrn.7358779": "The Nobility and Exemplarity of the Celibate Individual の SSRN",
+    "info:ndljp/pid/15017937": "The Nobility and Exemplarity of the Celibate Individual の国立国会図書館デジタルコレクション",
+    "10.6084/m9.figshare.35050300": "黄金比の窓の予想の解決の稿（Figshare）",
+    "10.5281/zenodo.24033596": "self-correction のすべての版（概念 DOI）"
+  }
+}

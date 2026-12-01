@@ -1,6 +1,7 @@
 {
   "_": [
-    "cpsbvbng26-dotcom の正本と一字一句同じに置く写しの SHA-256。正本が変われば、ここと写しを同じ PR で改める。"
+    "cpsbvbng26-dotcom の正本と一字一句同じに置く写しの SHA-256。正本が変われば、ここと写しを同じ PR で改める。",
+    "tools/live.js と tools/ua.js は、cpsbvbng26-dotcom の fdb1a5934d070c4a4dc1c3cadd3a4fb6b1d26a8f から写した（2026-12-01）。"
   ],
   "from": {
     "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom",
@@ -11,6 +12,8 @@
     ".github/ISSUE_TEMPLATE/error-report.yml": "a2ea5cb043c2784103437f1a7a4bb54911313af48d08b7a20987102bc9410dd3",
     ".github/workflows/empty-issue.yml": "8a5ce275946c4e9258d2775be2cccd0ee39d8c54bf16baf97885a1aef4d3b072",
     ".github/checked-intake/verify.js": "640a886749427c3a92ddde825ad93b9f616541b14c47ca1f49a3adcf3cb1ab8c",
-    ".github/workflows/checked-intake.yml": "66a93337e8a56c3ab35a4045764fe54350b165ba97c0139ce5d9ed6b9f669a5d"
+    ".github/workflows/checked-intake.yml": "66a93337e8a56c3ab35a4045764fe54350b165ba97c0139ce5d9ed6b9f669a5d",
+    "tools/live.js": "b6fd4700911345cc2af1f31c0d859233f20cd20497fedcb3d45e4778c02dcd15",
+    "tools/ua.js": "86b1870572baa95c1ebc9f9c99c0f02cc98766fdeae57750c65f6c1566618d16"
   }
 }

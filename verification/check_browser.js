@@ -8,7 +8,7 @@
  *
  * 見るもの：コンソールの誤りと CSP の違反が無いこと／幅 360・390・1280 の明暗で横にはみ出さないこと／
  * キーボードで最初に「本文へ」に着き、どのつなぎにも目に見える枠が出ること／動きを減らす設定では斬り筋が動かないこと／
- * 印刷では頭の絵と帯を出さず、はみ出さないこと／暴力を推奨しない旨が、どの頁の下の欄にも見えていること。 */
+ * 印刷では頭の絵と帯を出さず、影を消し、はみ出さないこと／暴力を推奨しない旨が、どの頁の下の欄にも見えていること。 */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -81,12 +81,12 @@ async function run(dir, opts = {}) {
             ok(moving === 'none', `${f}: 動きを減らす設定でも斬り筋が動く`);
             await page.emulateMedia({ media: 'print' });
             const pr = await page.evaluate(() => {
-              const hid = [...document.querySelectorAll('.plate, .band')].every((e) => getComputedStyle(e).display === 'none');
+              const hid = [...document.querySelectorAll('.hero, .band')].every((e) => getComputedStyle(e).display === 'none') && [...document.querySelectorAll('.card, .plaque, main')].every((e) => getComputedStyle(e).boxShadow === 'none');
               return { hid, over: document.documentElement.scrollWidth - window.innerWidth };
             });
             ok(pr.hid && pr.over <= 0, `${f}: 印刷で頭の絵を出す、またははみ出す`);
           }
-          if (opts.shots && (f === 'index.html' || f === 'settei.html' || f === 'index.en.html') && width !== 360) {
+          if (opts.shots && (f === 'index.html' || f === 'taijutsu.html' || f === 'keiko.html' || f === 'index.en.html') && width !== 360) {
             await ctx.close();
             const c2 = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, colorScheme: scheme, deviceScaleFactor: 2 });
             const p2 = await c2.newPage();
@@ -147,7 +147,7 @@ async function main() {
       ['斬り筋を動きを減らす設定でも動かす', (d) => fs.appendFileSync(path.join(d, 'assets', 'style.css'), '\n.hero .cut { animation: cut 1s infinite; }\n')],
       ['下の欄の暴力の断りを隠す', (d) => fs.appendFileSync(path.join(d, 'assets', 'style.css'), '\n.vow-foot { display: none; }\n')],
       ['外の画像を読む', (d) => { const f = path.join(d, 'legal.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</main>', '<img src="https://example.com/x.png" alt="">\n</main>')); }],
-      ['印刷で頭の絵を出す', (d) => fs.appendFileSync(path.join(d, 'assets', 'style.css'), '\n@media print { .plate, .band { display: block; } }\n')],
+      ['印刷で頭の絵を出す', (d) => fs.appendFileSync(path.join(d, 'assets', 'style.css'), '\n@media print { .hero, .band { display: block; } }\n')],
     ];
     let caught = 0;
     for (const [name, mutate] of cases) {
