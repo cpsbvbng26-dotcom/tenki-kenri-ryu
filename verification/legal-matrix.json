@@ -108,11 +108,29 @@
           "en": "Atemi is stopped short of the partner."
         }
       ],
-      "quotes": [],
-      "note": {
-        "ja": "これらの条の写しは、このリポジトリにありません。条の名だけを挙げ、文は引きません。",
-        "en": "Copies of these articles are not in this repository. Only the articles are named; their text is not quoted."
-      }
+      "quotes": [
+        {
+          "key": "刑法 第204条",
+          "text": "人の身体を傷害した者は"
+        },
+        {
+          "key": "刑法 第208条",
+          "text": "暴行を加えた者が人を傷害するに至らなかったときは"
+        },
+        {
+          "key": "刑法 第222条",
+          "text": "害を加える旨を告知して人を脅迫した者は"
+        },
+        {
+          "key": "刑法 第61条",
+          "text": "人を教唆して犯罪を実行させた者には、正犯の刑を科する。"
+        },
+        {
+          "key": "刑法 第62条",
+          "text": "従犯を教唆した者には、従犯の刑を科する。"
+        }
+      ],
+      "note": null
     },
     {
       "head": {
@@ -273,11 +291,21 @@
           "en": "Nothing here is a diagnosis, a treatment or advice."
         }
       ],
-      "quotes": [],
-      "note": {
-        "ja": "これらの条の写しは、このリポジトリにありません。条の名だけを挙げ、文は引きません。",
-        "en": "Copies of these articles are not in this repository. Only the articles are named; their text is not quoted."
-      }
+      "quotes": [
+        {
+          "key": "医師法 第17条",
+          "text": "医師でなければ、医業をなしてはならない。"
+        },
+        {
+          "key": "薬機法 第66条",
+          "text": "虚偽又は誇大な記事を広告し、記述し、又は流布してはならない。"
+        },
+        {
+          "key": "薬機法 第68条",
+          "text": "その名称、製造方法、効能、効果又は性能に関する広告をしてはならない。"
+        }
+      ],
+      "note": null
     },
     {
       "head": {
