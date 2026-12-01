@@ -16,12 +16,24 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'site'));
 const ORIGIN = 'https://tenki-kenri-ryu.vercel.app';
 const REPO = 'https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu';
 const UPDATED = '2026-12-01';
+/* 名乗りの呼び方。ここ一か所で替えられる（src の {{TITLE}} に入る）。2026-12-01 に利用者が「理主」と決めた。 */
+const TITLE = { ja: '理主', en: 'Master of Reason' };
+/* Google Search Console の所有の確かめの値。空なら meta を置かない。値を受け取ったら、ここ一か所に入れる。 */
+const GSC = '';
+/* IndexNow の鍵（2026-12-01。Claude が乱数から作った。ほかのサイトの鍵は使わない）。秘密ではない。build が site/<鍵>.txt に、中身も鍵そのものとして書く。
+ * 送るのは verification/indexnow.js と .github/workflows/indexnow.yml。Google は IndexNow を読まず、sitemap を読む。 */
+const INDEXNOW_KEY = '81ed98fac40acef391c5afa4edb7dc41';
+/* sitemap の lastmod の控え。頁ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物。 */
+const LASTMOD_FILE = path.join(ROOT, 'data', 'lastmod.json');
+const LASTMOD_NOTE = 'sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。';
+const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('hex');
+const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
 /* 頁の順と名。題は頁の h1 から取る。 */
-const PAGES = ['index', 'riron', 'ryuha', 'settei', 'legal', 'terms', 'privacy', 'design'];
+const PAGES = ['index', 'riron', 'shukan', 'ryuha', 'settei', 'legal', 'terms', 'privacy', 'design'];
 const NAV = {
-  ja: [['riron', '理論'], ['ryuha', '流儀'], ['settei', '設定'], ['legal', '断り'], ['terms', '規約'], ['privacy', '個人情報'], ['design', '意匠']],
-  en: [['riron', 'Theory'], ['ryuha', 'Way'], ['settei', 'Lore'], ['legal', 'Notices'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['design', 'Design']],
+  ja: [['riron', '理論'], ['shukan', '習慣'], ['ryuha', '流儀'], ['settei', '設定'], ['legal', '断り'], ['terms', '規約'], ['privacy', '個人情報'], ['design', '意匠']],
+  en: [['riron', 'Theory'], ['shukan', 'Habits'], ['ryuha', 'Way'], ['settei', 'Lore'], ['legal', 'Notices'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['design', 'Design']],
 };
 const T = {
   ja: {
@@ -31,7 +43,7 @@ const T = {
       '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。'],
     licence: '文と図は CC BY 4.0、コードは MIT です。',
     report: '誤りの知らせ', repo: 'リポジトリ', updated: '最終更新',
-    desc: '根本卓哉の名乗り「天機剣理流開祖」と、その字義・五つの理・設定・断りの頁です。暴力を推奨するものではありません。',
+    desc: '根本卓哉の名乗り「天機剣理流' + TITLE.ja + '」と、その字義・五つの理・設定・断りの頁です。暴力を推奨するものではありません。',
     figure: '機の窓と一本の斬り筋の図。割引の値を 0 から 1 まで並べた線のうち、1/φ から 2/3 までの狭い窓を、傾き 1/φ の一本の線が斬っています。',
     notfound: ['頁が見つかりません', 'この頁はありません。', 'はじめの頁へ'],
   },
@@ -42,7 +54,7 @@ const T = {
       'Nothing written by anyone other than the operator is given to any language model.'],
     licence: 'Text and figures under CC BY 4.0; code under the MIT licence.',
     report: 'Report an error', repo: 'Repository', updated: 'Last updated',
-    desc: "Takuya Nemoto's self-given name, founder of Tenki Kenri-ryū, with its meanings, five principles, lore and notices. It does not encourage violence.",
+    desc: "Takuya Nemoto's self-given name, " + TITLE.en + " of Tenki Kenri-ryū, with its meanings, five principles, lore and notices. It does not encourage violence.",
     figure: 'The window of the moment and a single cut. On a line of discount values from 0 to 1, a narrow window from 1/φ to 2/3 is crossed by one line of slope 1/φ.',
     notfound: ['Page not found', 'This page does not exist.', 'Go to the first page'],
   },
@@ -126,12 +138,13 @@ function slug(text, used) {
   return s;
 }
 function md(src, lang) {
+  src = src.split('{{TITLE}}').join(TITLE[lang]);
   const lines = src.replace(/\r/g, '').split('\n');
   const html = [];
   let para = [], list = [], title = '', inSection = false;
   const used = new Set();
   const joiner = lang === 'ja' ? '' : ' ';
-  const NANORI = ['天機剣理流開祖 根本卓哉', 'Takuya Nemoto, founder of Tenki Kenri-ryū'];
+  const NANORI = [`天機剣理流${TITLE.ja} 根本卓哉`, `Takuya Nemoto, ${TITLE.en} of Tenki Kenri-ryū`];
   const flushP = () => {
     if (!para.length) return;
     const text = para.join(joiner);
@@ -187,7 +200,7 @@ function page(name, lang, title, body) {
     `<p>${esc(t.disclose[0])}</p>`,
     `<p>${esc(t.disclose[1])}</p>`,
     `<p>${esc(t.licence)} ${esc(t.updated)}：${UPDATED}</p>`,
-    `<ul class="foot-links">${NAV[lang].slice(3).map(([n, label]) => `<li><a href="${href(n, lang)}">${esc(label)}</a></li>`).join('')}`
+    `<ul class="foot-links">${NAV[lang].slice(4).map(([n, label]) => `<li><a href="${href(n, lang)}">${esc(label)}</a></li>`).join('')}`
       + `<li><a href="${REPO}/issues/new?template=error-report.yml">${esc(t.report)}</a></li><li><a href="${REPO}">${esc(t.repo)}</a></li></ul>`,
   ].join('');
   const head = isIndex
@@ -201,7 +214,7 @@ function page(name, lang, title, body) {
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>${esc(docTitle)}</title>
+${GSC ? `<meta name="google-site-verification" content="${GSC}">\n` : ''}<title>${esc(docTitle)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${url(name, lang)}">
 <link rel="alternate" hreflang="ja" href="${url(name, 'ja')}">
@@ -260,10 +273,12 @@ const VERCEL = {
   }],
 };
 
-function sitemap() {
+function sitemap(lm) {
   const rows = [];
   for (const n of PAGES) for (const lang of ['ja', 'en']) {
-    rows.push(`<url><loc>${url(n, lang)}</loc><lastmod>${UPDATED}</lastmod>`
+    const d = (lm[file(n, lang)] || {}).date;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(d))) throw new Error('lastmod の控えに日が無い：' + file(n, lang));
+    rows.push(`<url><loc>${url(n, lang)}</loc><lastmod>${d}</lastmod>`
       + `<xhtml:link rel="alternate" hreflang="ja" href="${url(n, 'ja')}"/><xhtml:link rel="alternate" hreflang="en" href="${url(n, 'en')}"/>`
       + `<xhtml:link rel="alternate" hreflang="x-default" href="${url(n, 'ja')}"/></url>`);
   }
@@ -271,22 +286,31 @@ function sitemap() {
     + rows.join('\n') + '\n</urlset>\n';
 }
 
-function build(out) {
+function build(out, update = true) {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+  const was = fs.existsSync(LASTMOD_FILE) ? fs.readFileSync(LASTMOD_FILE, 'utf8') : '';
+  const prev = was ? JSON.parse(was).pages : {};
+  const lm = {};
   for (const n of PAGES) for (const lang of ['ja', 'en']) {
     const src = fs.readFileSync(path.join(ROOT, 'src', n + (lang === 'en' ? '.en' : '') + '.md'), 'utf8');
     const { title, body } = md(src, lang);
-    fs.writeFileSync(path.join(out, file(n, lang)), page(n, lang, title, body));
+    const html = page(n, lang, title, body);
+    fs.writeFileSync(path.join(out, file(n, lang)), html);
+    const h = sha256(html), p = prev[file(n, lang)];
+    lm[file(n, lang)] = p && (p.sha256 === h || !update) ? p : { date: update ? jstDay() : UPDATED, sha256: h };
   }
+  const text = JSON.stringify({ _: LASTMOD_NOTE, pages: lm }, null, 2) + '\n';
+  if (update && text !== was) { fs.mkdirSync(path.dirname(LASTMOD_FILE), { recursive: true }); fs.writeFileSync(LASTMOD_FILE, text); }
   fs.writeFileSync(path.join(out, '404.html'), notFound('ja'));
   fs.writeFileSync(path.join(out, '404.en.html'), notFound('en'));
   fs.copyFileSync(path.join(ROOT, 'assets', 'style.css'), path.join(out, 'assets', 'style.css'));
   fs.writeFileSync(path.join(out, 'assets', 'mark.svg'), mark(false));
-  fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap());
+  fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap(lm));
+  fs.writeFileSync(path.join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify(VERCEL, null, 2) + '\n');
 }
 
 if (require.main === module) build(OUT);
-module.exports = { build, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md };
+module.exports = { build, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };

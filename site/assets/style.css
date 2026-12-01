@@ -1,4 +1,4 @@
-/* 天機剣理流。墨と鋼と、一筋の朱。色はすべてここの名で持ち、明るい表示と暗い表示の二組を置く。
+/* 天機剣理流。紙と墨と、藍がかった鋼。落ち着いた色だけを使う。色はすべてここの名で持ち、明るい表示と暗い表示の二組を置く。
  * 外の書体は読まない。字は読む人の端末にある書体で出す。 */
 :root {
   --bg: #f4f2ed;
@@ -6,17 +6,9 @@
   --fg: #15171a;
   --muted: #474c54;
   --steel: #2f4357;
-  --cut: #a3201c;
+  --accent: #2b4c6f;
   --rule: #cfc9bd;
   --win: #d9dfe4;
-  /* 頭の版は、どちらの表示でも墨。 */
-  --plate: #121417;
-  --plate-grain: #24282e;
-  --plate-win: #263646;
-  --plate-fg: #d9d4ca;
-  --plate-muted: #aaa59c;
-  --plate-cut: #e5533f;
-  --plate-trace: #8a3329;
   --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", "Source Han Serif JP", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --sans: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", "Segoe UI", sans-serif;
   color-scheme: light;
@@ -28,7 +20,7 @@
     --fg: #ebe7df;
     --muted: #b8b3aa;
     --steel: #a9bccd;
-    --cut: #ef7b6b;
+    --accent: #a3bcd6;
     --rule: #353a41;
     --win: #1f2a35;
     color-scheme: dark;
@@ -49,11 +41,11 @@ body {
   overflow-wrap: anywhere;
 }
 :lang(en) { line-height: 1.65; }
-::selection { background: var(--cut); color: var(--bg); }
+::selection { background: var(--accent); color: var(--bg); }
 
 a { color: var(--steel); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--cut); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 .skip { position: absolute; left: 0.5rem; top: -3rem; padding: 0.4rem 0.8rem; background: var(--fg); color: var(--bg); z-index: 2; }
 .skip:focus { top: 0.5rem; }
@@ -72,7 +64,7 @@ a:hover { text-decoration-thickness: 2px; }
 .top nav { flex: 1 1 auto; }
 .top nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; list-style: none; }
 .top nav a, .lang { color: var(--fg); text-decoration: none; font-size: 0.95rem; letter-spacing: 0.06em; }
-.top nav a[aria-current="page"] { color: var(--cut); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.top nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .lang { border: 1px solid var(--rule); padding: 0.1rem 0.6rem; }
 
 /* 本文 */
@@ -84,7 +76,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.4; 
 h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: 0.08em; margin: 0.5rem 0 1.5rem; }
 h2 { font-size: 1.45rem; letter-spacing: 0.06em; margin: 2.75rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); }
 h3 { font-size: 1.15rem; margin: 1.75rem 0 0.4rem; }
-h3::before { content: ""; display: inline-block; width: 0.9em; height: 2px; margin-right: 0.5em; vertical-align: middle; background: var(--cut); }
+h3::before { content: ""; display: inline-block; width: 0.9em; height: 2px; margin-right: 0.5em; vertical-align: middle; background: var(--accent); }
 h4 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
 p { margin: 0.6rem 0; }
 ul { padding-left: 1.3rem; }
@@ -98,13 +90,13 @@ code { font-size: 0.9em; background: var(--panel); padding: 0.05em 0.3em; }
 .page-index h1 { font-size: clamp(2.6rem, 11vw, 4.8rem); letter-spacing: 0.18em; margin: 0.25rem 0 1rem; }
 .plate { margin: 0 0 1.5rem; border: 1px solid var(--rule); }
 .hero { display: block; width: 100%; height: auto; }
-.hero .ground { fill: var(--plate); }
-.hero .grain { stroke: var(--plate-grain); stroke-width: 1; }
-.hero .window { fill: var(--plate-win); }
-.hero .axis, .hero .tick { stroke: var(--plate-fg); stroke-width: 1.5; }
-.hero .label { fill: var(--plate-muted); font-family: var(--sans); font-size: 22px; }
-.hero .trace { stroke: var(--plate-trace); stroke-width: 1.5; }
-.hero .cut { stroke: var(--plate-cut); stroke-width: 5; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hero .ground { fill: var(--panel); }
+.hero .grain { stroke: var(--rule); stroke-width: 1; }
+.hero .window { fill: var(--win); }
+.hero .axis, .hero .tick { stroke: var(--fg); stroke-width: 1.5; }
+.hero .label { fill: var(--muted); font-family: var(--sans); font-size: 22px; }
+.hero .trace { stroke: var(--rule); stroke-width: 1.5; }
+.hero .cut { stroke: var(--accent); stroke-width: 5; stroke-linecap: square; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .band .window { fill: var(--win); }
 .band { display: block; width: 100%; height: 0.75rem; margin: 0.25rem 0 0; }
 .band .axis { stroke: var(--rule); stroke-width: 2; }
@@ -118,12 +110,12 @@ code { font-size: 0.9em; background: var(--panel); padding: 0.05em 0.3em; }
 :lang(en) .nanori { letter-spacing: 0.04em; }
 
 /* 暴力を推奨しない */
-.vow { border-left: 4px solid var(--cut); background: var(--panel); padding: 0.25rem 1rem 0.75rem; margin: 1.5rem 0 2rem; }
+.vow { border-left: 4px solid var(--accent); background: var(--panel); padding: 0.25rem 1rem 0.75rem; margin: 1.5rem 0 2rem; }
 .vow h2 { border-bottom: 0; margin-top: 0.75rem; font-size: 1.15rem; }
 
 /* 設定の囲み */
 .settei { border: 1px solid var(--rule); background: var(--panel); padding: 0.5rem 1.1rem 1.25rem; margin: 1rem 0 2rem; }
-.settei::before { content: attr(aria-label); display: inline-block; margin-top: 0.5rem; padding: 0.05rem 0.6rem; border: 1px solid var(--cut); color: var(--fg); font-size: 0.85rem; letter-spacing: 0.15em; }
+.settei::before { content: attr(aria-label); display: inline-block; margin-top: 0.5rem; padding: 0.05rem 0.6rem; border: 1px solid var(--accent); color: var(--fg); font-size: 0.85rem; letter-spacing: 0.15em; }
 .settei h2:first-of-type { margin-top: 1rem; }
 
 /* 下の欄 */
@@ -132,12 +124,12 @@ code { font-size: 0.9em; background: var(--panel); padding: 0.05em 0.3em; }
   padding: 1.5rem max(16px, env(safe-area-inset-right, 0px)) 2.5rem max(16px, env(safe-area-inset-left, 0px));
 }
 .foot > * { max-width: 44rem; margin-left: auto; margin-right: auto; }
-.vow-foot { color: var(--fg); border-left: 3px solid var(--cut); padding-left: 0.75rem; margin-bottom: 1rem; }
+.vow-foot { color: var(--fg); border-left: 3px solid var(--accent); padding-left: 0.75rem; margin-bottom: 1rem; }
 .vow-foot p { margin: 0.2rem 0; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; list-style: none; }
 
 @media print {
-  :root { --bg: #fff; --panel: #fff; --fg: #000; --muted: #000; --steel: #000; --cut: #000; --rule: #000; --win: #fff; color-scheme: light; }
+  :root { --bg: #fff; --panel: #fff; --fg: #000; --muted: #000; --steel: #000; --accent: #000; --rule: #000; --win: #fff; color-scheme: light; }
   .skip, .top nav, .lang, .plate, .band, .foot-links { display: none; }
   body { font-size: 11pt; line-height: 1.7; }
   main { max-width: none; padding: 0; }

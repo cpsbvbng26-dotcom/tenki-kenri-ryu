@@ -2,9 +2,10 @@
 
 ## The self-given name
 
-Takuya Nemoto, founder of Tenki Kenri-ryū
+Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 
-Takuya Nemoto takes the name of founder of Tenki Kenri-ryū (天機剣理流).
+Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
+{{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
 Tenki Kenri-ryū is a name that stands for Takuya Nemoto as a person.
 It is treated as Takuya Nemoto's own original, sublimated from experience accumulated over time.
@@ -22,7 +23,7 @@ On 2026-12-01 the name was raised as the self-given name of a school.
 
 The name is read as its characters say.
 
-- Tenki (天機) is the moment of heaven.
+- Tenki (天機) is the moment of heaven. Heaven here means the conditions outside one's control, not heaven or a god as a power.
 - Kenri (剣理) is the reason of the sword.
 - Ryū (流) is a way of practice.
 
@@ -34,10 +35,11 @@ It asks how far training alone can stand for a moment that comes without giving 
 This is the question of Dokuga-ryū.
 It is kept as a question, including the possibility that no answer comes.
 
-### Recording every cut
+### Seeing every cut through
 
-An error is cut with an erratum.
-The trace of the cut is not erased.
+A decision is not the end of the matter.
+Attention stays on where the decision leads.
+On noticing an error, it is not treated as if it never happened; the judgement is changed.
 
 ### Measuring the moment
 
@@ -51,7 +53,7 @@ No real blade is held, pointed at anyone or recommended.
 ### Giving no rank
 
 No rank, certificate or succession is given.
-The founder is for one generation only and has no successor.
+There is no predecessor and no successor, and nothing is handed on.
 
 ## Taking in Dokuga-ryū
 
@@ -66,7 +68,7 @@ On 2026-12-01 the operator said that, in the reason of the sword, Tenki Kenri-ry
 The operator also said that in everything else it differs from aikido.
 Aikido here is the name of a martial art, not of any organisation.
 What the reason of the sword is in aikido is not written here.
-That the reason of the sword is shared is the founder's own reading, not a claim about aikido.
+That the reason of the sword is shared is the bearer's own reading, not a claim about aikido.
 Sharing a reason is not sharing a lineage.
 Tenki Kenri-ryū is not derived from any aikido school or organisation, is not part of one, and is not approved by one.
 
@@ -78,7 +80,7 @@ The quotations are kept word for word in the repository's `verification/sources.
 - Standing alone rests on the page on Dokuga-ryū, which says that martial arts are verified only in front of others and that most training is done alone (`tkr-others`, `tkr-alone`).
 - The same page says that even with a partner, verification does not take place (`tkr-unverified`).
 - Behind the character for sword lies the experience of training that the operator's record of conflicts of interest describes (`coi-teacher`). No technique and no teaching is taken from that training.
-- Recording every cut rests on the profile's statement that errors are kept, not deleted, in the errata and the record of corrections (`tkr-errata`).
+- The idea in seeing every cut through, that an error is not treated as if it never happened, can also be seen in the profile's statement on errors (`tkr-errata`).
 - Measuring the moment rests on the golden-window conjecture and its resolution (`tkr-window`, `tkr-solved`).
 - Checking before swinging rests on the operator's rule to check at least 10 times whether something is right (`tkr-ten`).
 - Giving no rank rests on the page on Dokuga-ryū, which says it holds no rank or title, does not teach and has no successor (`tkr-no-rank`).
