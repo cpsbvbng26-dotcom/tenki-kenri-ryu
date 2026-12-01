@@ -58,8 +58,8 @@ const OKITE = [
     en: { head: 'Cut without gripping', gloss: 'What you seize binds the hand that seizes it. Without gripping, cut with line and beat.', origin: 'the founding idea, "the sword as my symbol".',
       link: 'In the body art, this means shifting the line at the point of contact and unbalancing with the centre line and footwork.' } },
   { no: '五', kanji: '断過存己', yomi: 'あやまちをたちておのれをそんす', gloss: '過ちは断ち、己は生かす。崩れを一つ見つけ、一つ正し、また試す。',
-    origin: '運営者が公開物の誤りを消さずに正してきた営み。', link: '稽古では、稽古の頁の稽古の学び方がこれにあたる。',
-    en: { head: 'Cut the error, keep the self', gloss: 'Cut away the error and keep the self alive. Find one break, correct one, and try again.', origin: "the operator's practice of correcting published work without erasing its errors.",
+    origin: '根本卓哉が、公開した仕事の誤りを消さずに正してきた営み。', link: '稽古では、稽古の頁の稽古の学び方がこれにあたる。',
+    en: { head: 'Cut the error, keep the self', gloss: 'Cut away the error and keep the self alive. Find one break, correct one, and try again.', origin: "Takuya Nemoto's practice of correcting published work without erasing its errors.",
       link: 'In training, this is How training is learned on the Training page.' } },
 ];
 const T = {
@@ -320,8 +320,8 @@ const WORKS = [
     corr: [['ryuha', 'okite-5', '流の掟の五「断過存己」', 'Precept 5, 断過存己'], ['keiko', 'learning', '稽古の学び方', 'How training is learned']] },
 ];
 const WORKS_T = {
-  ja: { head: '関連する著作', lead: ['天機剣理流のもとになった、運営者自身の著作です。独我流の覚書を先に置きます。', 'どれも査読を経ていない公開の稿と記録です。', '番号は運営者の記録から写したもので、推測で書いていません。'], corr: '対応', ids: '所在' },
-  en: { head: 'Related works', lead: ["The operator's own works on which Tenki Kenri-ryū draws. The Dokuga-ryū memo comes first.", 'All are public manuscripts and records that have not been peer reviewed.', "The identifiers are copied from the operator's records, not guessed."], corr: 'Corresponds to', ids: 'Where' },
+  ja: { head: '関連する著作', lead: ['天機剣理流のもとになった、根本卓哉自身の著作である。独我流の覚書を先に置く。', 'どれも査読を経ていない公開の稿と記録で、番号は根本卓哉の記録から写した。'], corr: '対応', ids: '所在' },
+  en: { head: 'Related works', lead: ["Takuya Nemoto's own works on which Tenki Kenri-ryū draws. The Dokuga-ryū memo comes first.", "All are public manuscripts and records that have not been peer reviewed; the identifiers are copied from Takuya Nemoto's records."], corr: 'Corresponds to', ids: 'Where' },
 };
 function idLink(kind, id) {
   if (kind === 'NDL') return `<span class="id">NDL ${esc(id)}</span>`;
