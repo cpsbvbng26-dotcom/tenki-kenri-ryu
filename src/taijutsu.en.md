@@ -168,7 +168,7 @@ It is not done by shaking free with grip strength but by posture, angle and timi
 
 ## The line of the sword and the line of the body
 
-Tenki Kenri-ryū, which holds no sword, speaks of the reason of the sword because the line of the sword is the model for the line of the body.
+The line of the sword and the line of the body overlap as follows.
 
 - The line of the cut is one line. In the body too, one movement carries one line.
 - As nothing is cut unless the edge is true, the body does not work unless the centre line is upright.
@@ -185,5 +185,5 @@ The knowing mind is the working that reads the moment and the other's responses 
 
 - Composure: one is not dragged along by the other's movement and keeps one's own rhythm.
 - Reading the moment: one reads the other's rhythm and when their posture opens. In an exchange that repeats, how long one can wait for what lies ahead decides the moment. The window of the moment is narrow, and nothing moves outside it.
-- Reading ahead: before moving, one pictures the other's best response. The best response of game theory is set before the body.
+- Reading ahead: before moving, one pictures the other's best response. The best response of game theory is placed ahead of the movement.
 - Readiness alone: the three that Dokuga-ryū lists, betrayal, deception and surprise, are what training usually leaves out. Tenki Kenri-ryū places them in the inner method as things to anticipate in the situation. They are not things one does.

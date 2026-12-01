@@ -2,9 +2,8 @@
 
 ## The order of training
 
-Training in Tenki Kenri-ryū moves through five stages in order.
-The stages advance by depth of understanding; no grade and no rank is given.
-No certificate is issued either.
+Training in Tenki Kenri-ryū climbs five stages in order.
+What moves you up a stage is depth of understanding, not a grade or a rank.
 There are 5 stages of training.
 
 - Fundamentals: standing, taking posture, walking, moving the body. The first four of the fundamentals are made one's own, alone.
@@ -14,14 +13,14 @@ There are 5 stages of training.
 - The final stage: all of the reason works as one, with the precepts intact.
 
 One moves to the next stage only after the essentials of the previous stage can be repeated without error.
-Solo practice is not a substitute for times without a partner.
-Tenki Kenri-ryū is a martial art complete in one person, and solo practice is the main body of training.
+Solo practice is not a stopgap for when no partner is around.
+In this school, solo practice is the main body of training.
 
 ## Solo forms
 
 There are 5 solo forms.
-They are built from standing, footwork, body movement and the line of the hand-blade.
-No step in them harms anyone.
+Every form is built only from standing, footwork, body movement and the line of the hand-blade.
+Even with no partner present, the partner's line is always there inside the form.
 
 ### First form: the centre line
 
@@ -155,7 +154,7 @@ Application is carrying the reason of distance, moment and unbalancing into situ
 ## The final stage
 
 The final stage is the last stage of training.
-It is neither a grade nor a rank, and no certificate is issued.
+It is neither a grade nor a rank, and no one confers it. It is something you check for yourself.
 When all of the following hold, that training is regarded as being at the final stage.
 
 - All five solo forms and five paired forms can be done under pressure from a partner, with the precepts intact.
@@ -163,11 +162,12 @@ When all of the following hold, that training is regarded as being at the final 
 - Against an unscripted partner, safely governed, one can read the moment and make it.
 - Every family in the four domains can be explained, in words and in figures, from the reason of the sword alone.
 - Without a teacher, one can find one's own break, cut its cause down to one, correct it and confirm the correction.
-- One can conduct the training of others safely. This site, however, opens no place of training.
+- One can guide the training of others safely.
 
 ## How training is learned {#learning}
 
-Tenki Kenri-ryū takes self-correction as its way of learning.
+Tenki Kenri-ryū makes self-correction its very way of learning.
+It carries into training the way Takuya Nemoto has corrected errors in published work without erasing them.
 All training runs through the following cycle.
 The cycle has 5 steps.
 
@@ -208,8 +208,6 @@ There are 5 daily practices.
 Each is done alone, takes a few minutes, and needs neither equipment nor a partner.
 They are done on a flat, non-slip floor, within the limits of one's own physical condition.
 Breakfalls are not part of daily solo practice.
-Daily practice is not health, medical or psychological advice.
-No claim is made that keeping it up improves anything in body or mind.
 
 ### Standing in the natural posture
 

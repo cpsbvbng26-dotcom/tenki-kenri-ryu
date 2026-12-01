@@ -23,7 +23,7 @@ Theoretically among the strongest is the name of a position as a theory, measure
 
 ## One reason {#one-reason}
 
-In Tenki Kenri-ryū, the reason of the sword, the moment and unbalancing join into one.
+In the reason of Tenki Kenri-ryū, the reason of the sword, the moment and unbalancing are joined into one.
 
 The reason of the sword is deciding right and wrong with a single line.
 For the line of the cut to be one, the centre line must be upright.
@@ -31,7 +31,7 @@ When the centre line is upright, the body's movement gathers into one line.
 
 The moment is the time to send that one line through.
 However right the line, it does not go through if the time is wrong.
-The window of the moment is narrow, and in an exchange that repeats, how long one can wait for what lies ahead decides the window.
+The window of the moment is narrow. In an exchange that repeats, how long one can wait for what lies ahead decides that window.
 The narrow window that the golden-window conjecture set out, from a discount factor of 1/φ to 2/3, is one numerical image of the moment opening only in a narrow interval.
 
 {{FIG:kizen}}
@@ -87,7 +87,7 @@ The page on Dokuga-ryū lists three things that ordinary training leaves out.
 They are betrayal, deception and surprise.
 Tenki Kenri-ryū treats these three as conditions under which the theory must stand.
 They are things to anticipate in the situation, not things one does.
-What survived the three papers of Trinity-Infinity is that the operator is a contraction mapping and converges geometrically to a unique fixed point.
+What survived the three papers of Trinity-Infinity is that the Trinity operator is a contraction mapping and converges geometrically to a unique fixed point.
 A course that returns to the same single point wherever it starts is taken as the ground for the reason of the centre line.
 
 ### Its own limits
@@ -110,7 +110,8 @@ It is hard to copy because it is a judgement made in each situation, not a hidde
 
 ## A critique of transmission
 
-In a way structurally comparable to how Marx made political economy an object of critique, Tenki Kenri-ryū makes the institution of transmission itself the object of critique.
+Just as Marx made political economy itself the object of critique, Tenki Kenri-ryū makes the institution of transmission itself the object of critique.
+What is compared is the stance of critique, not the content of any claim.
 This school takes no political position and endorses no political movement.
 
 The object of the critique is the economy of transmission, and the way of knowing by transmission, in general.
