@@ -24,6 +24,11 @@ Nothing imitates the techniques or school designs of manga, anime or games, the 
 Text is shown in the fonts already on the reader's device.
 The pages request nothing from any other server.
 
+## The mark as pixels
+
+The icons for browser tabs, search results and home screens (favicon.ico at 16, 32 and 48, icon-192.png and apple-touch-icon.png) are drawn by the build script, which counts the pixels from the same three shapes as the mark.
+No outside tool or image is used.
+
 ## Motion
 
 Only when the reader has not asked for reduced motion is the cut line drawn, once.

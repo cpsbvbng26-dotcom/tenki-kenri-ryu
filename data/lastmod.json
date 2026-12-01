@@ -3,75 +3,75 @@
   "pages": {
     "index.html": {
       "date": "2026-12-01",
-      "sha256": "b51bf34ae4b4e7578c99079612db137a711fb24086a498bc7e03355d520b7676"
+      "sha256": "ce7dd75cef734879950b843a991b3aad4afb8df3a68c3a4e4a7406ea0020d93e"
     },
     "index.en.html": {
       "date": "2026-12-01",
-      "sha256": "6dd77e0accc6c25f49adcd42e12c37467d2a774a3eaf71ba5fe21cd1b52b389e"
+      "sha256": "2924a68116d2335d527abc6e955dc0119fccdee90148201fbf3648c759aa158c"
     },
     "riron.html": {
       "date": "2026-12-01",
-      "sha256": "29e12908ff89842f840dbd2750342ebe5d70ad8d69c1151fa3fd35d646aabdd4"
+      "sha256": "49c0c828d05ce9991da48b20c822726fe4bb8e386e912ca276a852b15c1ad4c1"
     },
     "riron.en.html": {
       "date": "2026-12-01",
-      "sha256": "891356375d3bf89531af905bba92a834a7550129601d65685238f31204893c7b"
+      "sha256": "8f62bc5dedcd24b46ab6f891f62d4b0c5d2069fcca20a940d0d739a88b1ad1fe"
     },
     "shukan.html": {
       "date": "2026-12-01",
-      "sha256": "d5d7434ae64c79e71ac0cd06e525c32e2d10f4a453176e4ae28f9943ed08ec4e"
+      "sha256": "97113a235d28901df2cc18277688b1a6e4af1e8fe04f4fff87cab0acf9bb36b3"
     },
     "shukan.en.html": {
       "date": "2026-12-01",
-      "sha256": "c8d27b67fdce7d7cea4ffd161bdc07e803526bead0a04c7ac5948e69450de85d"
+      "sha256": "155dcfc1cb26b1cdcc950438f31a100649c465a78b09d9dd69ff1f9c8c6913ed"
     },
     "ryuha.html": {
       "date": "2026-12-01",
-      "sha256": "ccd8a9dfc6d5d459c4bcf823c8ca3ef2a8b801e81ee56b8a9756ab728e980bc1"
+      "sha256": "d128d77a6e0a7c3ec09c447c80c5375316bffaae817d0fbe407eff0f61427e04"
     },
     "ryuha.en.html": {
       "date": "2026-12-01",
-      "sha256": "c2becc58eb6bf20f74fd1474bb43cfd6ff615bd09906c427e0388effa6e3b595"
+      "sha256": "a650bbd8698888ca7c67c49ec66363bb25a3725f2d90d08fb514d47693ece720"
     },
     "settei.html": {
       "date": "2026-12-01",
-      "sha256": "e1cc90ade65657308e0f7c32791efb6a74d8097b004063a6715c4b6a2814c3b8"
+      "sha256": "86f423be57fed7b074a143edba56d0cf590dcd7475042b2cec632c03daa65bce"
     },
     "settei.en.html": {
       "date": "2026-12-01",
-      "sha256": "2979a94bfc82e7d4d30d4648f1516eea13873883aa68ba1010976681deb95591"
+      "sha256": "50bb079ebfe2867552d67dbc59b9a059c38612e2c079b237a2dcdc3a17a35552"
     },
     "legal.html": {
       "date": "2026-12-01",
-      "sha256": "e2f6cf9c12c1aff66af8ff132dc939dd65bdfc091f6e3a693f89f0133d18b49d"
+      "sha256": "45054de0041a211e7998e4b70ce6078017762ecdedfc7ba5a64374c76922b242"
     },
     "legal.en.html": {
       "date": "2026-12-01",
-      "sha256": "258aea92fe3b45be061e4ff6df95b35c452d8af5b0e271ce94ef7975bfe141d2"
+      "sha256": "5b8678cdbdb7f28b347e48ef641f31bab4b5d137c136e4d7e92b50eb386cc3ce"
     },
     "terms.html": {
       "date": "2026-12-01",
-      "sha256": "eddd974ec1b131782748ff646b8df62a12929c029063d8d615cf7e3c36b2ef2f"
+      "sha256": "a8401ddee7aec5d3db824e4bbefbd76ea6db2209cce4d48b59b00acf95b5e4ba"
     },
     "terms.en.html": {
       "date": "2026-12-01",
-      "sha256": "95abd8e545be24e972466aae32fc920607d422d0899952292b78c303bb6d6a0e"
+      "sha256": "9ec1a4a859ebed8920822b6f31f321122255c21ac90d15edb6c10919642a514f"
     },
     "privacy.html": {
       "date": "2026-12-01",
-      "sha256": "7e8288e9f0d645c2864d5f7bc99b526ea66d3c511f54b8620299bfb68ee24db1"
+      "sha256": "de685a9ba1c4e0b69364c72ac2cb122cc62c509f3cc558da723f72b1e26c69fc"
     },
     "privacy.en.html": {
       "date": "2026-12-01",
-      "sha256": "f7f71b4c327ad28d4adc93074edcc09d887009dd533b0676ab80ee743c170b16"
+      "sha256": "4a941eacd895f8bf2e80c3ed687d98f00e0bb636d25d705e608873c03512a608"
     },
     "design.html": {
       "date": "2026-12-01",
-      "sha256": "32364d7df889d08ff16dfa7e8bccce5aeebf3c86b001f104171de77639e3e345"
+      "sha256": "f55c1aefea6e923ed7d6983036efba112de17c22f3901d6f3dab06cf4c74b02d"
     },
     "design.en.html": {
       "date": "2026-12-01",
-      "sha256": "88ba4264b39d70bed5d3dd2ec8d50c90688f69d221efcd501c59f98ad8e79207"
+      "sha256": "a86246aa0cc04c461f7033812ac27eab96ac4cea4008ef35f8aef865adaacc0e"
     }
   }
 }

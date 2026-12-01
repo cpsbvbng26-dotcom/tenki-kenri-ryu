@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { build, PAGES, GSC, INDEXNOW_KEY, sha256 } = require(path.join(ROOT, 'build.js'));
+const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256 } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -29,9 +29,13 @@ function tracked(root) {
   }
   return files.filter((f) => fs.existsSync(path.join(root, f)) && !fs.statSync(path.join(root, f)).isDirectory()).sort();
 }
+/* 画素のファイル（.png・.ico）は文として読まない。中身の SHA-256 を、数字の無い字（0–f を a–p に）で持つ。
+ * 文の検査が、画素の並びの偶然の字に掛からないように。 */
+const BIN = /\.(png|ico)$/;
+const binKey = (buf) => 'bin:' + require('crypto').createHash('sha256').update(buf).digest('hex').replace(/[0-9a-f]/g, (h) => 'abcdefghijklmnop'[parseInt(h, 16)]);
 function load(root) {
   const x = {};
-  for (const f of tracked(root)) x[f] = fs.readFileSync(path.join(root, f), 'utf8');
+  for (const f of tracked(root)) x[f] = BIN.test(f) ? binKey(fs.readFileSync(path.join(root, f))) : fs.readFileSync(path.join(root, f), 'utf8');
   return x;
 }
 
@@ -195,7 +199,7 @@ function checks(x, root) {
     const bad = [];
     const walk = (d) => fs.readdirSync(path.join(out, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
     const built = walk('.').map((f) => f.replace(/^\.\//, ''));
-    for (const f of built) if (fs.readFileSync(path.join(out, f), 'utf8') !== x['site/' + f]) bad.push('site/' + f + ' が組んだものと違う');
+    for (const f of built) if ((BIN.test(f) ? binKey(fs.readFileSync(path.join(out, f))) : fs.readFileSync(path.join(out, f), 'utf8')) !== x['site/' + f]) bad.push('site/' + f + ' が組んだものと違う');
     for (const f of Object.keys(x).filter((f) => f.startsWith('site/'))) if (!built.includes(f.slice(5))) bad.push(f + ' は組んだものに無い');
     fs.rmSync(out, { recursive: true, force: true });
     return bad;
@@ -218,6 +222,19 @@ function checks(x, root) {
     return bad;
   });
   t('断りの頁が、決めた文をすべて持つ（日英）', () => ['ja', 'en'].flatMap((l) => LEGAL[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
+  /* 印の画素（2026-12-01）：favicon.ico は 16・32・48 の三つ、icon-192.png と apple-touch-icon.png はその大きさ。どの頁も四つの印を指す。 */
+  t('印の画素がそろい、どの頁も印の四つを指す', () => {
+    const bad = [];
+    const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f)); } catch (e) { return null; } };
+    const ico = rd('site/favicon.ico');
+    if (!ico || ico.readUInt16LE(2) !== 1 || ico.readUInt16LE(4) !== ICONS.ico.length) bad.push('favicon.ico の頭');
+    else ICONS.ico.forEach((n, k) => { const e = 6 + 16 * k, off = ico.readUInt32LE(e + 12), png = ico.subarray(off, off + ico.readUInt32LE(e + 8)); if (ico[e] !== n % 256 || png.readUInt32BE(16) !== n || png.readUInt32BE(20) !== n) bad.push(`favicon.ico の ${n}`); });
+    for (const [f, n] of Object.entries(ICONS.png)) { const b = rd('site/' + f); if (!b || b.readUInt32BE(16) !== n || b.readUInt32BE(20) !== n) bad.push(f); }
+    const links = ['<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">', '<link rel="icon" href="assets/mark.svg" type="image/svg+xml">', '<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">'];
+    /* 404 は入れ子の道からも開かれるので、印も根からの道で指す。 */
+    for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) for (const l0 of links) { const l = /^site\/404/.test(f) ? l0.replace(/href="/, 'href="/') : l0; if (x[f].split(l).length !== 2) bad.push(`${f}：${l.slice(0, 40)}`); }
+    return bad;
+  });
   t('はじめの頁の習慣の一行が、道具も書き残すことも要らないと言い、書く物を求めない（日英）', () => [['ja', '道具も書き残すことも要らない', /書く物|筆記/], ['en', 'needing no tools and nothing written down', /something to write|writing material/i]]
     .flatMap(([l, want, bad]) => { const h = strip(page(x, 'index', l)); return [...(h.includes(want) ? [] : [`${l}：習慣の一行が「${want}」を言わない`]), ...(bad.test(h) ? [`${l}：習慣が書く物を求めている`] : [])]; }));
   t('はじめの頁が、断りの要点を持つ（日英）', () => ['ja', 'en'].flatMap((l) => TOP[l].filter((s) => !strip(page(x, 'index', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
@@ -502,6 +519,10 @@ function breaks(x) {
   const add = (f, s) => () => Object.assign({}, x, { [f]: (x[f] || '') + s });
   const NUM = cc(50, 49, 55), TWO = cc(73, 81);
   return [
+    ['favicon.ico を手で差し替える', rep('site/favicon.ico', 'bin:', 'bin:a'), 'site/ が、src/'],
+    ['頁から apple-touch-icon の印を外す', rep('site/riron.html', '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n', ''), '印の画素'],
+    ['404 の頁の印を、根からでない道に戻す', rep('site/404.html', 'href="/apple-touch-icon.png"', 'href="apple-touch-icon.png"'), '印の画素'],
+    ['頁の favicon の大きさの書きを違える', rep('site/index.en.html', 'sizes="16x16 32x32 48x48"', 'sizes="16x16"'), '印の画素'],
     ['site/ を手で直す', rep('site/terms.html', '<h2 ', '<h2 data-x="1" '), 'site/ が、src/'],
     ['はじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.html', '道具も書き残すことも要らない', '書く物のほかに道具が要らない'), '習慣の一行'],
     ['英語のはじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.en.html', 'needing no tools and nothing written down', 'nothing needed but something to write with'), '習慣の一行'],
