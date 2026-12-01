@@ -482,8 +482,9 @@ function checks(x, root) {
     if (keys.length !== 1) bad.push(`鍵のファイルが ${keys.length}`);
     if (!/Sitemap: https:\/\/tenki-kenri-ryu\.vercel\.app\/sitemap\.xml/.test(x['site/robots.txt'] || '')) bad.push('robots.txt が地図を指さない');
     for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
-      const has = x[f].includes('<meta name="google-site-verification"');
-      if (GSC ? !x[f].includes(`<meta name="google-site-verification" content="${GSC}">`) : has) bad.push(`${f}：Search Console の meta`);
+      /* 値があれば、どの頁にもその値の meta がちょうど一つ。空なら一つも無い。 */
+      const n = x[f].split('<meta name="google-site-verification"').length - 1;
+      if (GSC ? (n !== 1 || !x[f].includes(`<meta name="google-site-verification" content="${GSC}">`)) : n !== 0) bad.push(`${f}：Search Console の meta`);
     }
     return bad;
   });
@@ -590,7 +591,8 @@ function breaks(x) {
     ['lastmod の控えをずらす', rep('data/lastmod.json', '"date": "2026-12-01"', '"date": "2026-11-30"'), 'lastmod の控え'],
     ['頁を直して控えを改めない', rep('site/terms.html', '<h1>', '<h1 class="x">'), 'lastmod の控え'],
     ['鍵のファイルの中身を変える', rep('site/' + INDEXNOW_KEY + '.txt', INDEXNOW_KEY, 'x'), 'IndexNow の鍵'],
-    ['空の値のまま Search Console の meta を置く', rep('site/legal.html', '<meta name="color-scheme" content="light dark">', '<meta name="color-scheme" content="light dark">\n<meta name="google-site-verification" content="x">'), 'IndexNow の鍵'],
+    ['Search Console の meta を二つ目の値と並べる', rep('site/legal.html', '<meta name="color-scheme" content="light dark">', '<meta name="color-scheme" content="light dark">\n<meta name="google-site-verification" content="x">'), 'IndexNow の鍵'],
+    ['一つの頁から Search Console の meta を外す', rep('site/terms.html', '<meta name="google-site-verification" content="' + GSC + '">\n', ''), 'IndexNow の鍵'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
   ];
 }

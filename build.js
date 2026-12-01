@@ -19,7 +19,7 @@ const UPDATED = '2026-12-01';
 /* 名乗りの呼び方。ここ一か所で替えられる（src の {{TITLE}} に入る）。2026-12-01 に利用者が「理主」と決めた。 */
 const TITLE = { ja: '理主', en: 'Master of Reason' };
 /* Google Search Console の所有の確かめの値。空なら meta を置かない。値を受け取ったら、ここ一か所に入れる。 */
-const GSC = '';
+const GSC = 'UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8';
 /* IndexNow の鍵（2026-12-01。Claude が乱数から作った。ほかのサイトの鍵は使わない）。秘密ではない。build が site/<鍵>.txt に、中身も鍵そのものとして書く。
  * 送るのは verification/indexnow.js と .github/workflows/indexnow.yml。Google は IndexNow を読まず、sitemap を読む。 */
 const INDEXNOW_KEY = '81ed98fac40acef391c5afa4edb7dc41';
