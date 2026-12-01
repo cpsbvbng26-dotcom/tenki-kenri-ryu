@@ -18,10 +18,10 @@ const REPO = 'https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu';
 const UPDATED = '2026-12-01';
 
 /* 頁の順と名。題は頁の h1 から取る。 */
-const PAGES = ['index', 'riron', 'ryuha', 'settei', 'legal', 'terms', 'privacy', 'design'];
+const PAGES = ['index', 'riron', 'shukan', 'ryuha', 'settei', 'legal', 'terms', 'privacy', 'design'];
 const NAV = {
-  ja: [['riron', '理論'], ['ryuha', '流儀'], ['settei', '設定'], ['legal', '断り'], ['terms', '規約'], ['privacy', '個人情報'], ['design', '意匠']],
-  en: [['riron', 'Theory'], ['ryuha', 'Way'], ['settei', 'Lore'], ['legal', 'Notices'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['design', 'Design']],
+  ja: [['riron', '理論'], ['shukan', '習慣'], ['ryuha', '流儀'], ['settei', '設定'], ['legal', '断り'], ['terms', '規約'], ['privacy', '個人情報'], ['design', '意匠']],
+  en: [['riron', 'Theory'], ['shukan', 'Habits'], ['ryuha', 'Way'], ['settei', 'Lore'], ['legal', 'Notices'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['design', 'Design']],
 };
 const T = {
   ja: {
@@ -187,7 +187,7 @@ function page(name, lang, title, body) {
     `<p>${esc(t.disclose[0])}</p>`,
     `<p>${esc(t.disclose[1])}</p>`,
     `<p>${esc(t.licence)} ${esc(t.updated)}：${UPDATED}</p>`,
-    `<ul class="foot-links">${NAV[lang].slice(3).map(([n, label]) => `<li><a href="${href(n, lang)}">${esc(label)}</a></li>`).join('')}`
+    `<ul class="foot-links">${NAV[lang].slice(4).map(([n, label]) => `<li><a href="${href(n, lang)}">${esc(label)}</a></li>`).join('')}`
       + `<li><a href="${REPO}/issues/new?template=error-report.yml">${esc(t.report)}</a></li><li><a href="${REPO}">${esc(t.repo)}</a></li></ul>`,
   ].join('');
   const head = isIndex
