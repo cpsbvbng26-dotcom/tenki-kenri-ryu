@@ -115,6 +115,65 @@ function mark(inline) {
     + `<line x1="${r3(m - dx)}" y1="${m + dy}" x2="${r3(m + dx)}" y2="${m - dy}" stroke="#e8e4dc" stroke-width="5" stroke-linecap="square"/></svg>\n`;
 }
 
+/* ---- 印の画素（favicon.ico・icon-192.png・apple-touch-icon.png、2026-12-01） ----
+ * 印の SVG と同じ三つの形（墨の地・窓の帯・傾き 1/φ の線）を、一画素を 4×4 の点で数えて塗る。
+ * 外の道具を使わず、毎回同じバイトになるように、PNG は色の表（PLTE）と、圧縮しない deflate で書く。 */
+const MARK_RGB = { ground: [0x15, 0x17, 0x1a], window: [0x3b, 0x4b, 0x5c], cut: [0xe8, 0xe4, 0xdc] };
+const ICONS = { ico: [16, 32, 48], png: { 'icon-192.png': 192, 'apple-touch-icon.png': 180 } };
+function markPixels(n) {
+  const S = 64, m = 32, dy = 24, dx = dy * PHI, half = 2.5;
+  const wx0 = r3(S / PHI - 4), wx1 = wx0 + r3((S * 2) / 3 - S / PHI + 8), wy0 = 8, wy1 = S - 8;
+  const ax = m - dx, ay = m + dy, bx = m + dx, by = m - dy, ux = bx - ax, uy = by - ay, len = Math.hypot(ux, uy);
+  const counts = [];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    let g = 0, w = 0, c = 0;
+    for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) {
+      const x = ((i + (a + 0.5) / 4) * S) / n, y = ((j + (b + 0.5) / 4) * S) / n;
+      const t = ((x - ax) * ux + (y - ay) * uy) / len, d = Math.abs((x - ax) * uy - (y - ay) * ux) / len;
+      if (d <= half && t >= -half && t <= len + half) c++;
+      else if (x >= wx0 && x <= wx1 && y >= wy0 && y <= wy1) w++;
+      else g++;
+    }
+    counts.push([g, w, c]);
+  }
+  return counts;
+}
+const CRC_TABLE = Array.from({ length: 256 }, (_, k) => { let c = k; for (let i = 0; i < 8; i++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+function crc32(buf) { let c = 0xffffffff; for (const b of buf) c = CRC_TABLE[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function chunk(type, data) {
+  const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+  const td = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+  const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
+  return Buffer.concat([len, td, crc]);
+}
+function storedZlib(raw) {
+  const parts = [Buffer.from([0x78, 0x01])];
+  for (let o = 0; o < raw.length || o === 0; o += 65535) {
+    const blk = raw.subarray(o, Math.min(o + 65535, raw.length)), last = o + 65535 >= raw.length ? 1 : 0, h = Buffer.alloc(5);
+    h[0] = last; h.writeUInt16LE(blk.length, 1); h.writeUInt16LE(blk.length ^ 0xffff, 3);
+    parts.push(h, blk);
+    if (last) break;
+  }
+  let a = 1, b = 0; for (const x of raw) { a = (a + x) % 65521; b = (b + a) % 65521; }
+  const ad = Buffer.alloc(4); ad.writeUInt32BE(((b << 16) | a) >>> 0);
+  parts.push(ad);
+  return Buffer.concat(parts);
+}
+function markPng(n) {
+  const counts = markPixels(n), keys = [...new Set(counts.map((k) => k.join(',')))].sort(), index = new Map(keys.map((k, i) => [k, i]));
+  const plte = Buffer.concat(keys.map((k) => { const [g, w, c] = k.split(',').map(Number); return Buffer.from([0, 1, 2].map((ch) => Math.round((g * MARK_RGB.ground[ch] + w * MARK_RGB.window[ch] + c * MARK_RGB.cut[ch]) / 16))); }));
+  const raw = Buffer.alloc(n * (n + 1));
+  for (let j = 0; j < n; j++) { raw[j * (n + 1)] = 0; for (let i = 0; i < n; i++) raw[j * (n + 1) + 1 + i] = index.get(counts[j * n + i].join(',')); }
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(n, 0); ihdr.writeUInt32BE(n, 4); ihdr[8] = 8; ihdr[9] = 3; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('PLTE', plte), chunk('IDAT', storedZlib(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+function markIco(sizes) {
+  const pngs = sizes.map(markPng), head = Buffer.alloc(6); head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
+  let off = 6 + 16 * sizes.length;
+  const dir = Buffer.concat(sizes.map((n, k) => { const e = Buffer.alloc(16); e[0] = n % 256; e[1] = n % 256; e.writeUInt16LE(1, 4); e.writeUInt16LE(32, 6); e.writeUInt32LE(pngs[k].length, 8); e.writeUInt32LE(off, 12); off += pngs[k].length; return e; }));
+  return Buffer.concat([head, dir, ...pngs]);
+}
+
 /* ---- Markdown（このサイトが使う分だけ） ---- */
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -220,7 +279,10 @@ ${GSC ? `<meta name="google-site-verification" content="${GSC}">\n` : ''}<title>
 <link rel="alternate" hreflang="ja" href="${url(name, 'ja')}">
 <link rel="alternate" hreflang="en" href="${url(name, 'en')}">
 <link rel="alternate" hreflang="x-default" href="${url(name, 'ja')}">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:title" content="${esc(docTitle)}">
 <meta property="og:description" content="${esc(t.desc)}">
@@ -252,6 +314,7 @@ function notFound(lang) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(t.notfound[0])} | ${esc(t.site)}</title>`)
     .replace(/<main id="main" class="page-index">[\s\S]*<\/main>/, `<main id="main" class="page-404">${band()}<h1>${esc(t.notfound[0])}</h1>\n${body}\n</main>`)
     .replace(/href="assets\//g, 'href="/assets/')
+    .replace(/href="(favicon\.ico|icon-192\.png|apple-touch-icon\.png)"/g, 'href="/$1"')
     .replace(/<link rel="canonical"[^>]*>\n<link rel="alternate"[^>]*>\n<link rel="alternate"[^>]*>\n<link rel="alternate"[^>]*>\n/, '')
     .replace(/<meta property="og:url"[^>]*>\n/, '')
     .replace(/href="(\.\/|[a-z0-9-]+(?:\.en)?\.html)"/g, (m0, h) => `href="/${h === './' ? '' : h}"`);
@@ -306,6 +369,8 @@ function build(out, update = true) {
   fs.writeFileSync(path.join(out, '404.en.html'), notFound('en'));
   fs.copyFileSync(path.join(ROOT, 'assets', 'style.css'), path.join(out, 'assets', 'style.css'));
   fs.writeFileSync(path.join(out, 'assets', 'mark.svg'), mark(false));
+  fs.writeFileSync(path.join(out, 'favicon.ico'), markIco(ICONS.ico));
+  for (const [f, n] of Object.entries(ICONS.png)) fs.writeFileSync(path.join(out, f), markPng(n));
   fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap(lm));
   fs.writeFileSync(path.join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
@@ -313,4 +378,4 @@ function build(out, update = true) {
 }
 
 if (require.main === module) build(OUT);
-module.exports = { build, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
+module.exports = { build, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
