@@ -67,6 +67,7 @@ The operator also said that in everything else it differs from aikido.
 Aikido here is the name of a martial art, not of any organisation.
 What the reason of the sword is in aikido is not written here.
 That the reason of the sword is shared is the founder's own reading, not a claim about aikido.
+Sharing a reason is not sharing a lineage.
 Tenki Kenri-ryū is not derived from any aikido school or organisation, is not part of one, and is not approved by one.
 
 ## Where the experience is recorded

@@ -42,6 +42,7 @@ The Japanese text is quoted on the Japanese page.
 ## No claim of benefit
 
 No claim is made about any benefit to health, mind or spirit.
+No claim is made about strength in combat or the ability to defend oneself.
 Nothing here is a diagnosis, a treatment or advice.
 Reading this site is not promised to cause anything in body or mind.
 
