@@ -4,30 +4,47 @@
 
 Heaven's Moment, the Sword's Reason.
 
-This is the repository of the site that carries Takuya Nemoto's self-given name, Master of Reason of Tenki Kenri-ryū (天機剣理流), with its meanings, five principles, lore and notices.
+This is the repository of the site of Tenki Kenri-ryū (天機剣理流), a martial art created by Takuya Nemoto.
+It carries the founding idea, the precepts, the body art, training, theory, chivalry, a glossary, aesthetics and notices.
+The self-given name is Master of Reason of Tenki Kenri-ryū.
 The site is https://tenki-kenri-ryu.vercel.app/.
 
 ## No encouragement of violence
 
 Tenki Kenri-ryū does not encourage violence.
-The sword, cutting, the blade and the forms are metaphors for judgment and self-correction, not for harming anyone.
+The sword, the cut and the forms are words for the reason that governs the body and for training; they are not for harming anyone.
 
 ## What this is, and what it is not
 
-A text of a self-given name, with the thought and the lore attached to it.
-It is not a martial arts class, not the office of a school, and not a guide to training.
+Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
+It is not a traditional school and belongs to the lineage of no school.
+The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.
+It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.
 It has no relation to any existing school or organisation, and no one has approved it.
 No lineage, transmission document or pedigree is claimed; no members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
-The sword is a metaphor: no real blade is held, and no training with blades is recommended.
+Training is empty-handed: no real blade is held, and no training with blades is recommended.
+Training in the body art carries a risk of injury. Training with a partner, throws, ground techniques and breakfalls are done under a qualified instructor.
 No claim is made about any benefit to health, mind or spirit.
-The Lore page is fiction, not a claim of fact.
-The details are on the site's [Notices](https://tenki-kenri-ryu.vercel.app/legal.en.html) page.
+The details are on the site's [Disclaimer](https://tenki-kenri-ryu.vercel.app/legal.en.html) page.
 
 ## Where the name came from
 
 The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
 The opening line of CLAUDE.md in the repository solitary-school reads 「「独我流」天機剣理流格闘術」.
-On 2026-12-01 the name was raised as the self-given name of a school, and this site was set up.
+On 2026-12-01 the name was raised as the name of a created martial art, and this site was set up.
+
+## Pages
+
+| Page | Source | Contents |
+| --- | --- | --- |
+| Top | `src/index.en.md` | Related works, no encouragement of violence, the founding idea, the precepts (four-character plaques), the name, strength, notices first |
+| Theory | `src/riron.en.md` | What strength means, one reason, the four domains and one reason, why it cannot be copied, a critique of transmission |
+| Body art | `src/taijutsu.en.md` | Design, the three ranges, the nine fundamentals, the four domains, the line of the sword and of the body, the inner method. Figures drawn from numbers by `build.js` |
+| Training | `src/keiko.en.md` | Stages, five solo forms, five paired forms, paired practice, application, kiwami, how training is learned, daily practice |
+| Way | `src/ryuha.en.md` | The name, the founding idea, the origin of the precepts (`OKITE` in `build.js`), symbols and origins, the meaning of the characters, sources in experience |
+| Chivalry | `src/kishido.en.md` | Handbooks of chivalry, the gap between ideal and reality, Jünger, seven virtues, what is rejected, sources |
+| Glossary, Aesthetics, Questions, About | `src/yougo.en.md`, `src/bigaku.en.md`, `src/faq.en.md`, `src/about.en.md` | Definitions, beauty, common questions, where to start and how it is made |
+| Disclaimer, Legality, Terms, Privacy, Requests, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
 
 ## Contents
 
@@ -37,16 +54,27 @@ On 2026-12-01 the name was raised as the self-given name of a school, and this s
 - `site/`: the pages served. Generated; not edited by hand.
 - `data/lastmod.json`: the ledger of lastmod dates for the sitemap. Written by `node build.js`.
 - The Search Console verification value goes in one place, `GSC` in `build.js`; while it is empty, no meta tag is written. The IndexNow key is also in `build.js`; it is a public value.
-- `verification/`: the checks, and the copies they read (statutes, the record of experience, SHA-256 of the canonical copies).
+- `verification/`: the checks, and the copies they read (statutes and service terms, the legality table, identifiers of related works, the record of experience, SHA-256 of the canonical copies).
+- `tools/live.js`, `tools/ua.js`: the tool comparing the live site with main; identical, byte for byte, to the files of the same name in cpsbvbng26-dotcom. What it compares is set in `tools/live.json`.
+- `docs/legal-audit-2026-12-01.md`: the record of the legal audit.
+- The share card (`site/og.png`) and the change feed (`site/feed.xml`) are also made by `build.js`.
 
 ## Building and checking
 
 ```
 node build.js                              # rebuild site/ from src/
-node verification/check.js                 # text, notices, the lore block, counts, copies, generated files (--break)
-node verification/check.js --online        # match the quotations of experience against the records on GitHub
+node verification/check.js                 # text, notices, precepts, counts, statutes, sources, copies, generated files (--break)
+node verification/check.js --online        # match quotations, statute and terms copies, and identifiers against the records on GitHub
 node verification/check_browser.js         # open every page in Chromium (--break)
+node tools/live.js                         # compare the live site with main
 ```
+
+| Job | When | What it checks |
+| --- | --- | --- |
+| Checks (`check.yml`) | every push and PR | `check.js` (--break, --online) and `check_browser.js` (--break) |
+| Live site (`live.yml`) | after a push to main, and daily | whether the live site serves what `site/` on main holds; opens an issue on a difference and closes it when they match |
+| IndexNow (`indexnow.yml`) | after a push to main | announces changed pages |
+| Intake (`checked-intake.yml`, `empty-issue.yml`) | on each issue | copies identical to the canonical files in cpsbvbng26-dotcom |
 
 ## Use of a language model
 

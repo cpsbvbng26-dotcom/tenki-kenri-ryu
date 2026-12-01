@@ -5,35 +5,47 @@ Last updated: 2026-12-01.
 ## The idea
 
 The colours are paper, ink and an indigo-tinged steel. Only calm colours are used.
-The head of each page carries one cut line and the window of the moment.
-The window is the narrow stretch from 1/φ to 2/3 on a line that runs the discount value from 0 to 1.
-The cut line passes through the middle of that window, with a slope of 1/φ.
-The window and the cut are the characters Tenki and Kenri, given form as they are.
+The head of the page is an ink plate printed with one cut line and the window of the moment.
+The window is the narrow interval from 1/φ to 2/3 on the line of discount values from 0 to 1.
+The cut line passes through the middle of that window, with slope 1/φ.
+The window and the cut line give direct form to the meanings of tenki and kenri.
+The precepts are printed large, four characters each, on ink plaques.
+
+## Depth
+
+Depth comes from one rule: light falls from above, in one direction.
+There are four heights: the ground; the paper on it (the sheet of the text); the cards on the paper (one for each form, essential or precept); and on top the ink plate (the top bar, the head of the page, the plaques of the precepts).
+The depth of the shading is set separately for each colour scheme.
+The checks confirm the contrast of the colour pairs (WCAG ratios) in both schemes.
 
 ## Where the shapes come from
 
 Every shape is drawn from numbers by `build.js` in this repository.
-The ends of the window are 1/φ and 2/3, where φ is (1+√5)/2.
+The ends of the window are 1/φ and 2/3, with φ = (1+√5)/2.
 The slope of the cut line is also 1/φ.
-The ornaments of the pages are only lines and flat colour.
+The height of the head plate is 1/φ³ of its width.
+The five figures of the body art (the centre line, posture, body movement, distance, the three ranges) are drawn from numbers by the same script.
+The proportions follow φ for the sake of how they look; this is not a claim that φ is the best proportion for moving the body.
 
 ## What is not used
 
-No font files from elsewhere, no image assets, no icon fonts and no images made by generative models are used.
-Nothing imitates the techniques or school designs of manga, anime or games, the crest of any real school, or any trademark or sign.
-Text is shown in the fonts already on the reader's device.
-The pages request nothing from any other server.
+No external font files, stock images, icon fonts or images made by generative models are used.
+Nothing imitates the techniques or school designs of manga, anime or games, the crest of any real school, or any trademark or signboard.
+Text is shown in the fonts on the reader's device.
+The pages request nothing from any outside server.
 
-## The mark as pixels
+## The mark as pixels, and the share card
 
-The icons for browser tabs, search results and home screens (favicon.ico at 16, 32 and 48, icon-192.png and apple-touch-icon.png) are drawn by the build script, which counts the pixels from the same three shapes as the mark.
-No outside tool or image is used.
+The marks for browser tabs, search results and home screens (favicon.ico at 16, 32 and 48, icon-192.png, apple-touch-icon.png) are drawn by the build script, which counts pixels from the same three shapes as the mark.
+The share card (og.png, 1200×630) is drawn the same way, with the window and cut line of the head plate.
+The card carries no text, because turning text into pixels needs a font, and fonts carry their own rights.
+No outside tools or images are used.
 
 ## Motion
 
-Only when the reader has not asked for reduced motion is the cut line drawn, once.
-With reduced motion, it appears already drawn.
-In print, the picture at the head is not shown.
+Only when the reader has not asked for reduced motion is the cut line drawn once, and the cards lift slightly.
+With reduced motion, the finished shape is shown and nothing moves.
+In print, the head picture and the bands are left out, the shading is removed, and only ink lines on paper are printed.
 
 ## Rights
 

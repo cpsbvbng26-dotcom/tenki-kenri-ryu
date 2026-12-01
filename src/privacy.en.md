@@ -19,6 +19,13 @@ The site is served by Vercel (United States).
 To deliver the pages, Vercel handles the requests it receives (including IP addresses) under its own rules.
 The operator does not obtain or use those records.
 
+## Training by the hosting provider
+
+This site is served on Vercel's free Hobby plan.
+Vercel's terms of service (section 3) provide that Vercel may use content served on the Hobby plan to train artificial intelligence and machine learning, and may give it to third parties for that purpose.
+The content of this site is only text and figures written by the operator.
+Nothing written by anyone else, and no information collected from readers, is part of the content of this site.
+
 ## Issues
 
 Error reports are received as issues on GitHub (United States).
