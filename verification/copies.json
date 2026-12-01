@@ -1,0 +1,16 @@
+{
+  "_": [
+    "cpsbvbng26-dotcom の正本と一字一句同じに置く写しの SHA-256。正本が変われば、ここと写しを同じ PR で改める。"
+  ],
+  "from": {
+    "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom",
+    "commit": "d2c014d54c4b848efd3256f3c01bc16258b728a3"
+  },
+  "files": {
+    "SECURITY.md": "973a9630e16e0e5f91efa9ebb870ed3bfb51cd4a2e53693c94e68e321187785d",
+    ".github/ISSUE_TEMPLATE/error-report.yml": "a2ea5cb043c2784103437f1a7a4bb54911313af48d08b7a20987102bc9410dd3",
+    ".github/workflows/empty-issue.yml": "8a5ce275946c4e9258d2775be2cccd0ee39d8c54bf16baf97885a1aef4d3b072",
+    ".github/checked-intake/verify.js": "640a886749427c3a92ddde825ad93b9f616541b14c47ca1f49a3adcf3cb1ab8c",
+    ".github/workflows/checked-intake.yml": "66a93337e8a56c3ab35a4045764fe54350b165ba97c0139ce5d9ed6b9f669a5d"
+  }
+}

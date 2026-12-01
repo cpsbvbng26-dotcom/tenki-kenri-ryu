@@ -1,0 +1,51 @@
+{
+  "_": [
+    "流儀の頁の「経験の典拠」が引く、運営者の公開の記録の一字一句そのままの写し。repository と commit の時点の file に、text がそのまま含まれる。",
+    "node verification/check.js --online が GitHub から取り寄せて確かめる。"
+  ],
+  "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom",
+  "commit": "d2c014d54c4b848efd3256f3c01bc16258b728a3",
+  "read": "2026-12-01",
+  "quotes": {
+    "coi-teacher": {
+      "file": "docs/conflicts-of-interest.md",
+      "text": "私は、氣の原理・統一体・体技・合氣剣・合氣杖・合氣短刀を、師範に 4 年間師事して学んだ当事者です。"
+    },
+    "tkr-not-school": {
+      "file": "notes/solitary-school.html",
+      "text": "これは流派ではない。"
+    },
+    "tkr-no-rank": {
+      "file": "notes/solitary-school.html",
+      "text": "<p><b>位も称号も持たない。教えない。名乗りもしない。</b>継承者もいない。"
+    },
+    "tkr-others": {
+      "file": "notes/solitary-school.html",
+      "text": "<p><b>武術は、他者の前でしか検証されない。</b>"
+    },
+    "tkr-alone": {
+      "file": "notes/solitary-school.html",
+      "text": "<p><b>しかし稽古の大半は、一人で行われる。</b>"
+    },
+    "tkr-unverified": {
+      "file": "notes/solitary-school.html",
+      "text": "<b>相手がいても、検証は成立していない。</b>"
+    },
+    "tkr-errata": {
+      "file": "README.md",
+      "text": "公開したものの誤りは、消さずに正誤表と[訂正の記録](https://github.com/cpsbvbng26-dotcom/self-correction)に残しています。"
+    },
+    "tkr-window": {
+      "file": "README.md",
+      "text": "名前は黄金比の窓の予想（Golden-window conjecture）で、窓は割引因子の 1/φ から 2/3 までを指します。"
+    },
+    "tkr-solved": {
+      "file": "README.md",
+      "text": "予想は解決済みです。"
+    },
+    "tkr-ten": {
+      "file": "CLAUDE.md",
+      "text": "**合っているかを、最低 10 回確かめる。**"
+    }
+  }
+}

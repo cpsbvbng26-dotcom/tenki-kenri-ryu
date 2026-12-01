@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "天機剣理流 (Tenki Kenri-ryū)"
+message: >-
+  このリポジトリは、根本卓哉の名乗り「天機剣理流開祖」と、その字義・五つの理・設定・断りを置くサイトです。
+  暴力を推奨するものではありません。設定の頁は創作で、事実の主張ではありません。
+  文と図は CC BY 4.0、コードは MIT です。DOI はありません。
+  言語モデル Claude Code（Anthropic）を使いました。Claude は著者ではありません。
+type: software
+authors:
+  - family-names: Nemoto
+    given-names: Takuya
+    orcid: https://orcid.org/0009-0000-1406-0547
+repository-code: https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu
+url: https://tenki-kenri-ryu.vercel.app/
+license:
+  - CC-BY-4.0
+  - MIT
+date-released: "2026-12-01"
