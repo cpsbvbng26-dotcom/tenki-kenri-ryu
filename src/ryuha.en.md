@@ -2,9 +2,10 @@
 
 ## The self-given name
 
-Takuya Nemoto, founder of Tenki Kenri-ryū
+Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 
-Takuya Nemoto takes the name of founder of Tenki Kenri-ryū (天機剣理流).
+Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
+{{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
 Tenki Kenri-ryū is a name that stands for Takuya Nemoto as a person.
 It is treated as Takuya Nemoto's own original, sublimated from experience accumulated over time.
@@ -52,7 +53,7 @@ No real blade is held, pointed at anyone or recommended.
 ### Giving no rank
 
 No rank, certificate or succession is given.
-The founder is for one generation only and has no successor.
+There is no predecessor and no successor, and nothing is handed on.
 
 ## Taking in Dokuga-ryū
 
@@ -67,7 +68,7 @@ On 2026-12-01 the operator said that, in the reason of the sword, Tenki Kenri-ry
 The operator also said that in everything else it differs from aikido.
 Aikido here is the name of a martial art, not of any organisation.
 What the reason of the sword is in aikido is not written here.
-That the reason of the sword is shared is the founder's own reading, not a claim about aikido.
+That the reason of the sword is shared is the bearer's own reading, not a claim about aikido.
 Sharing a reason is not sharing a lineage.
 Tenki Kenri-ryū is not derived from any aikido school or organisation, is not part of one, and is not approved by one.
 

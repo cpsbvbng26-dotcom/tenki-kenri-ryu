@@ -90,5 +90,5 @@ The ties are cut, not claimed.
 ## Sharing a reason
 
 Sharing a reason is not sharing a lineage.
-That it is the same as aikido in the reason of the sword is the founder's own reading: an abstract reason is shared.
+That it is the same as aikido in the reason of the sword is the bearer's own reading: an abstract reason is shared.
 No tie to any school or organisation is claimed.

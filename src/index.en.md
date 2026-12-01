@@ -7,9 +7,10 @@ The sword, cutting, the blade and the forms are metaphors for judgment and self-
 
 ## The self-given name
 
-Takuya Nemoto, founder of Tenki Kenri-ryū
+Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 
-Takuya Nemoto takes the name of founder of Tenki Kenri-ryū (天機剣理流).
+Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
+{{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
 Tenki Kenri-ryū is a name that stands for Takuya Nemoto as a person.
 It is treated as Takuya Nemoto's own original, sublimated from experience accumulated over time.
@@ -28,7 +29,7 @@ Strength rests on [habits](shukan.en.html), not on talent or bodily strength.
 - Not drawing the sword.
 - Giving no rank.
 
-The meanings and the principles are on the [Way](ryuha.en.html) page; the founder's two kinds of knowing are on the [Lore](settei.en.html) page.
+The meanings and the principles are on the [Way](ryuha.en.html) page; the bearer's two kinds of knowing are on the [Lore](settei.en.html) page.
 
 ## What is said first
 
@@ -45,7 +46,7 @@ The details are on the [Notices](legal.en.html) page.
 - [Theory](riron.en.html): what strength means here, the five criteria and how they work, the critique of transmission
 - [Habits](shukan.en.html): the five habits strength rests on (each about a minute, nothing needed but something to write with)
 - [Way](ryuha.en.html): the self-given name, where the name came from, the meanings, the five principles, the record of experience
-- [Lore](settei.en.html): the founder's two kinds of knowing, how training is done
+- [Lore](settei.en.html): the bearer's two kinds of knowing, how training is done
 - [Notices](legal.en.html): the legal frame, statutes, the name search, social media
 - [Terms of use](terms.en.html)
 - [Privacy](privacy.en.html)
