@@ -37,7 +37,10 @@ The sword is a metaphor.
 No real blade is held, and no training with blades is recommended.
 The lore and the habits concern how the mind is placed and how one thinks; none is a procedure for moving the body.
 The Minor Offenses Act, Article 1, item 2 punishes a person who carries, concealed and without justifiable grounds, a blade or another instrument that could be used to take a life or seriously injure a person.
-The Japanese text is quoted on the Japanese page.
+The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.
+A proviso in the same article excludes certain scissors, folding knives and other blades of eight centimetres or less specified by Cabinet Order.
+The Japanese texts are quoted on the Japanese page.
+This site recommends neither holding nor carrying a blade.
 
 ## No claim of benefit
 
@@ -63,6 +66,11 @@ The statutory text is taken from a copy that another of the operator's repositor
 
 ## The name search
 
+The name was searched so as not to be confused with anyone else's name.
+The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition the use of an indication identical or similar to another's widely known indication that causes confusion with the other's goods or business.
+Item 2 of the same paragraph treats as unfair competition the use, as one's own indication, of an indication identical or similar to another's famous indication.
+The Japanese texts are quoted on the Japanese page.
+Tenki Kenri-ryū is neither goods nor a business, but the name was searched so as to stay clear of these two items.
 A web search on 2026-12-01 found no school named Tenki Kenri-ryū.
 The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.
 The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.
