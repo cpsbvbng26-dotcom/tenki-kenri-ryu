@@ -106,7 +106,7 @@ const RIRON = {
     'Tenki Kenri-ryū has no lineage, no teacher, no succession and nothing inherited.', 'Sharing a reason is not sharing a lineage.',
     'Tenki Kenri-ryū puts verification in place of transmission, the record in place of rank, and errata in place of lineage.'],
 };
-/* 習慣（2026-12-01）。強さは習慣に拠り、どの習慣も一分ほどで、書く物のほかに道具が要らない。 */
+/* 習慣（2026-12-01）。強さは習慣に拠り、どの習慣も一分ほどで、道具も書き残すことも要らない。 */
 const HABIT = {
   ja: { head: '五つの習慣', fields: ['きっかけ：', 'やること：', '鍛えるもの：', '確かめ方：'], says: ['習慣は 5 つです。', 'どれも、数秒から一分で終わり、道具が要りません。',
     '相手も場所も要らず、座ったままでき、体を動かす手間はありません。', '何かを書き残す必要もありません。', '習慣は、健康・医療・心理の助言ではありません。', '続けても、心身の何かが良くなるとは主張しません。'],
@@ -218,6 +218,8 @@ function checks(x, root) {
     return bad;
   });
   t('断りの頁が、決めた文をすべて持つ（日英）', () => ['ja', 'en'].flatMap((l) => LEGAL[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
+  t('はじめの頁の習慣の一行が、道具も書き残すことも要らないと言い、書く物を求めない（日英）', () => [['ja', '道具も書き残すことも要らない', /書く物|筆記/], ['en', 'needing no tools and nothing written down', /something to write|writing material/i]]
+    .flatMap(([l, want, bad]) => { const h = strip(page(x, 'index', l)); return [...(h.includes(want) ? [] : [`${l}：習慣の一行が「${want}」を言わない`]), ...(bad.test(h) ? [`${l}：習慣が書く物を求めている`] : [])]; }));
   t('はじめの頁が、断りの要点を持つ（日英）', () => ['ja', 'en'].flatMap((l) => TOP[l].filter((s) => !strip(page(x, 'index', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
   t('SNS だけは緩く運用している旨の五つの文が、断りの頁にある（日英）', () => ['ja', 'en'].flatMap((l) => SNS[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 14)}`)));
   t('設定の頁が囲みを持ち、囲みの頭が創作であることと何も証明しないことを言う（日英）', () => ['ja', 'en'].flatMap((l) => {
@@ -500,6 +502,8 @@ function breaks(x) {
   const NUM = cc(50, 49, 55), TWO = cc(73, 81);
   return [
     ['site/ を手で直す', rep('site/terms.html', '<h2 ', '<h2 data-x="1" '), 'site/ が、src/'],
+    ['はじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.html', '道具も書き残すことも要らない', '書く物のほかに道具が要らない'), '習慣の一行'],
+    ['英語のはじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.en.html', 'needing no tools and nothing written down', 'nothing needed but something to write with'), '習慣の一行'],
     ['はじめの頁の頭から暴力の断りを外す', rep('src/index.md', '天機剣理流は、暴力を推奨するものではありません。', ''), '暴力を推奨しない'],
     ['英語の下の欄の暴力の断りを崩す', rep('site/privacy.en.html', 'Tenki Kenri-ryū does not encourage violence.', 'Tenki Kenri-ryū encourages nothing.'), '暴力を推奨しない'],
     ['README から暴力の断りを外す', rep('README.md', '天機剣理流は、暴力を推奨するものではありません。', ''), '暴力を推奨しない'],
