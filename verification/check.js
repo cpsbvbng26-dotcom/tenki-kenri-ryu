@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { build, PAGES } = require(path.join(ROOT, 'build.js'));
+const { build, PAGES, GSC, INDEXNOW_KEY, sha256 } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -44,20 +44,20 @@ const LEGAL = {
   ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。', '既存の流派から派生したものではなく、どの団体の承認も受けていません。',
     '運営者が稽古した合氣道の団体も、ここに含みます。', 'その団体の名を、このサイトには書きません。', '氣について、何も主張しません。肯定も否定もしません。',
     '系譜も伝書も伝承も由緒も、何も名乗りません。', '会員を募らず、費用を取らず、免状を出さず、教えず、継がせません。',
-    '開祖の名乗りは一代限りで、根本卓哉の後に開祖は立ちません。', '剣は比喩です。', '実の刃物を持たず、刃物を使う稽古も勧めません。',
-    '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。', '開祖の名乗りは、法令が定める称号ではありません。',
+    '名乗りは根本卓哉ひとりのもので、前にも後にも、同じ名乗りの者は立ちません。', '剣は比喩です。', '実の刃物を持たず、刃物を使う稽古も勧めません。',
+    '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。', 'この名乗りは、法令が定める称号ではありません。',
     'この読みは、弁護士の確認を受けていません。', '2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。',
     '字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。', '商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。',
-    '剣の理が合気道と同じだというのは開祖自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。'],
+    '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, transmission document, transmission or pedigree is claimed.', 'No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
-    "The founder's title is for one generation only; no founder comes after Takuya Nemoto.", 'The sword is a metaphor.', 'No real blade is held, and no training with blades is recommended.',
-    'No claim is made about any benefit to health, mind or spirit.', 'The Lore page is fiction, not a claim of fact.', "The founder's title is not a title set by law.",
+    "The title belongs to Takuya Nemoto alone; no one before or after holds it.", 'The sword is a metaphor.', 'No real blade is held, and no training with blades is recommended.',
+    'No claim is made about any benefit to health, mind or spirit.', 'The Lore page is fiction, not a claim of fact.', "This title is not a title set by law.",
     'This reading has not been checked by a lawyer.', 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
     'The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.',
     'The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.',
-    "That the reason of the sword is shared with aikido is the founder's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.'],
+    "That the reason of the sword is shared with aikido is the bearer's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.'],
 };
 const TOP = {
   ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。どこの承認も受けていません。', '剣は比喩です。実の刃物を持たず、刃物を使う稽古も勧めません。',
@@ -123,15 +123,20 @@ const PLAIN = {
     en: [/ultimate/i, /deadly/i, /forbidden/i, /\bsecret/i, /\bdark/i, /blood/i, /death/i, /\bdoom/i, /\bfate/i, /sealed/i, /legendary/i, /invincible/i] },
 };
 const PLAIN_OK = ['剣・斬る・太刀・型は、判断と自己訂正の比喩で、誰かを傷つけることの比喩ではありません。'];
+/* 呼び方（2026-12-01）。利用者が「理主」と決めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
+ * 理主は、名乗りの「天機剣理流理主」と、その言葉を説く一文の中だけに出る。 */
+const TITLES = { ja: ['開祖', '宗主', '始祖', '初代', '一代'], en: [/founder/i, /grand ?master/i, /headmaster/i, /patriarch/i, /first generation/i, /sole bearer/i] };
+const RISHU_OK = ['理主は、剣理の理から作った言葉で、流派の理を担う者を指し、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '理主は、剣理の理から作った言葉で、位でも系譜の呼び方でもありません。', '天機剣理流理主'];
+const MASTER_OK = ["Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", 'Master of Reason of Tenki Kenri-ryū'];
 const HEAVEN = { ja: '天は、自分では動かせない外の条件のことで、力を持つ天や神のことではありません。', en: "Heaven here means the conditions outside one's control, not heaven or a god as a power." };
 const DISCLOSE = { ja: 'Claude は著者ではありません。', en: 'Claude is not an author.' };
 const NOLLM = { ja: '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', en: 'Nothing written by anyone other than the operator is given to any language model.' };
 /* 設定の語。設定の頁の囲みの外に出たら落ちる。 */
 const SETTEI_TERMS = ['身体の知', '頭脳の知', 'knowing body', 'knowing mind'];
 /* 位と権威の語。断りの頁の、置かないと言う一文の中だけに許す。 */
-const AUTH = { ja: ['宗家', '流祖', '師範', '免許皆伝', '段位', '入門', '月謝'], en: ['head of a house', 'founder of a lineage', 'master instructor', 'full licence', 'dan rank', 'admission', 'monthly fee'] };
+const AUTH = { ja: ['宗家', '流祖', '師範', '免許皆伝', '段位', '入門', '月謝'], en: ['head of a house', 'lineage originator', 'master instructor', 'full licence', 'dan rank', 'admission', 'monthly fee'] };
 const AUTH_OK = { ja: '宗家・流祖・師範・免許皆伝・段位・入門・月謝の、どれも置きません。',
-  en: 'None of the following is held: head of a house, founder of a lineage, master instructor, full licence, dan rank, admission, monthly fee.' };
+  en: 'None of the following is held: head of a house, lineage originator, master instructor, full licence, dan rank, admission, monthly fee.' };
 /* 借りない名：作品と実在の流派の技・流派の名の、控えめな一覧。天然理心流は、名の調べの一文の中だけに許す。 */
 const DENY = ['飛天御剣流', '九頭龍閃', '天翔龍閃', '牙突', '北辰一刀流', '示現流', '二天一流', '柳生新陰流', '小野派一刀流', '鹿島新當流', '香取神道流', '水の呼吸', '卍解', '螺旋丸', '燕返し', '一刀両断剣',
   'Hiten Mitsurugi', 'Kuzu Ryusen', 'Amakakeru', 'Gatotsu', 'Hokushin', 'Jigen-ryu', 'Niten Ichi', 'Yagyu Shinkage', 'Bankai', 'Rasengan', 'Tsubame Gaeshi'];
@@ -170,7 +175,7 @@ function checks(x, root) {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tkr-build-'));
     const save = {};
     for (const f of Object.keys(x).filter((f) => f.startsWith('src/') || f.startsWith('assets/'))) { save[f] = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), x[f]); }
-    try { build(out); } finally { for (const f of Object.keys(save)) if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), save[f]); }
+    try { build(out, false); } finally { for (const f of Object.keys(save)) if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), save[f]); }
     const bad = [];
     const walk = (d) => fs.readdirSync(path.join(out, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
     const built = walk('.').map((f) => f.replace(/^\.\//, ''));
@@ -315,6 +320,22 @@ function checks(x, root) {
     }
     return bad;
   });
+  t('開祖などの呼び方を置かず、理主は名乗りとその一文の中だけに出る', () => {
+    const bad = [];
+    for (const [f, text] of Object.entries(x)) {
+      if (f.startsWith('verification/') || f === 'CLAUDE.md') continue;
+      const body = f.endsWith('.html') ? strip(text) : text;
+      for (const w of TITLES.ja) if (body.includes(w)) bad.push(`${f}：${w}`);
+      for (const re of TITLES.en) if (re.test(body)) bad.push(`${f}：${re.source}`);
+      if (f.startsWith('src/') || f === 'build.js') continue; /* src は {{TITLE}} を持ち、組んだ頁で見る。build.js は呼び方の置き場 */
+      let rest = body; for (const ok of RISHU_OK.concat(MASTER_OK)) rest = rest.split(ok).join('');
+      if (rest.includes('理主')) bad.push(`${f}：名乗りの外の理主`);
+      let rest2 = body; for (const ok of MASTER_OK.concat(RISHU_OK)) rest2 = rest2.split(ok).join('');
+      if (/master of reason/i.test(rest2)) bad.push(`${f}：名乗りの外の Master of Reason`);
+    }
+    for (const l of ['ja', 'en']) for (const n of ['index', 'ryuha']) if (!strip(page(x, n, l)).includes(l === 'ja' ? RISHU_OK[0] : MASTER_OK[0])) bad.push(`${l} ${n}：呼び方の一文が無い`);
+    return bad;
+  });
   t('散文の数が、見出しの数と合う（定め・読み・理・習慣）', () => ['ja', 'en'].flatMap((l) => COUNTS[l].flatMap(([n, title, k, sentence]) => {
     const h = page(x, n, l), got = sectionH3(h, title);
     const bad = got === k ? [] : [`${l} ${n}：「${title}」の見出しが ${got}（${k} のはず）`];
@@ -345,7 +366,7 @@ function checks(x, root) {
     const q = JSON.parse(x['verification/sources.json']).quotes;
     return ['ja', 'en'].flatMap((l) => [...src(x, 'ryuha', l).matchAll(/`((?:tkr|coi)-[a-z-]+)`/g)].map((m) => m[1]).filter((id) => !q[id]).map((id) => `${l}：${id}`));
   });
-  t('名乗りが、決めた場所の外に無い', () => Object.keys(x).filter((f) => !f.startsWith('verification/') && !NANORI_OK.includes(f) && (x[f].includes('天機剣理流開祖') || /founder of Tenki Kenri/.test(x[f]))));
+  t('名乗りが、決めた場所の外に無い', () => Object.keys(x).filter((f) => !f.startsWith('verification/') && !NANORI_OK.includes(f) && (x[f].includes('天機剣理流理主') || x[f].includes('天機剣理流{{TITLE}}') || /(Master of Reason|\{\{TITLE\}\}) of Tenki Kenri/.test(x[f]))));
   t('開示と、言語モデルに渡さない旨が、どの頁にも README にもある', () => {
     const bad = [];
     for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
@@ -405,6 +426,29 @@ function checks(x, root) {
     if (Math.abs(mid - wm) > 0.01) bad.push('斬り筋が窓の真ん中を通らない');
     return bad;
   });
+  t('lastmod の控えが全頁を持ち、中身の SHA-256 が頁と合い、地図の lastmod が控えの日と同じ', () => {
+    const lm = JSON.parse(x['data/lastmod.json'] || '{"pages":{}}').pages, bad = [];
+    for (const f of Object.keys(x).filter((f) => /^site\/[a-z]+(\.en)?\.html$/.test(f) && !/404/.test(f))) {
+      const k = f.slice(5), e = lm[k];
+      if (!e) { bad.push(`${k}：控えに無い`); continue; }
+      if (e.sha256 !== sha256(x[f])) bad.push(`${k}：中身が控えと違う（node build.js で控えを改める）`);
+      const loc = 'https://tenki-kenri-ryu.vercel.app/' + (k === 'index.html' ? '' : k);
+      if (!(x['site/sitemap.xml'] || '').includes(`<loc>${loc}</loc><lastmod>${e.date}</lastmod>`)) bad.push(`${k}：地図の lastmod が控えと違う`);
+    }
+    return bad;
+  });
+  t('IndexNow の鍵のファイルが鍵そのものを持ち、Search Console の確かめの値は空なら置かない', () => {
+    const bad = [];
+    if (!/^[0-9a-f]{32}$/.test(INDEXNOW_KEY) || x[`site/${INDEXNOW_KEY}.txt`] !== INDEXNOW_KEY) bad.push('鍵のファイル');
+    const keys = Object.keys(x).filter((f) => /^site\/[0-9a-f]{32}\.txt$/.test(f));
+    if (keys.length !== 1) bad.push(`鍵のファイルが ${keys.length}`);
+    if (!/Sitemap: https:\/\/tenki-kenri-ryu\.vercel\.app\/sitemap\.xml/.test(x['site/robots.txt'] || '')) bad.push('robots.txt が地図を指さない');
+    for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
+      const has = x[f].includes('<meta name="google-site-verification"');
+      if (GSC ? !x[f].includes(`<meta name="google-site-verification" content="${GSC}">`) : has) bad.push(`${f}：Search Console の meta`);
+    }
+    return bad;
+  });
   t('サイトの地図が、全頁を日英の組で持つ', () => {
     const sm = x['site/sitemap.xml'] || '';
     const n = (sm.match(/<loc>/g) || []).length;
@@ -447,7 +491,7 @@ function breaks(x) {
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['条文を作り出す', rep('site/legal.html', '学位その他法令により定められた称号', '学位その他の称号'), '条文'],
     ['典拠の札を作り出す', add('src/ryuha.md', '\n- 作り出した典拠（`tkr-made`）。\n'), '典拠の札'],
-    ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣理流開祖が扱います。\n'), '名乗りが'],
+    ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣理流理主が扱います。\n'), '名乗りが'],
     ['下の欄から開示を外す', rep('site/design.html', 'Claude は著者ではありません。', ''), '開示'],
     ['外の画像を読む', rep('site/index.html', '</main>', '<img src="https://example.com/a.png" alt="">\n</main>'), '外へ何も要求'],
     ['スクリプトを置く', rep('site/ryuha.html', '</body>', '<script src="x.js"></script>\n</body>'), '外へ何も要求'],
@@ -485,6 +529,17 @@ function breaks(x) {
     ['必殺の名を置く', add('README.md', '\n必殺の一手です。\n'), '忍者らしさ'],
     ['英語で大げさに言う', add('src/ryuha.en.md', '\nThe ultimate deadly art.\n'), '忍者らしさ'],
     ['太刀を比喩の一文の外で使う', add('src/riron.md', '\n太刀を振ります。\n'), '忍者らしさ'],
+    ['開祖を名乗る', add('src/index.md', '\n根本卓哉は開祖です。\n'), '開祖などの呼び方'],
+    ['宗主を置く', add('README.md', '\n宗主の頁です。\n'), '開祖などの呼び方'],
+    ['英語で founder と呼ぶ', add('src/ryuha.en.md', '\nThe founder speaks.\n'), '開祖などの呼び方'],
+    ['一代を置く', add('README.md', '\n一代の決まりです。\n'), '開祖などの呼び方'],
+    ['理主を名乗りの外で使う', add('CHANGELOG.md', '\n- 理主が決めました。\n'), '開祖などの呼び方'],
+    ['英語で Master of Reason を名乗りの外で使う', rep('site/legal.en.html', '<h1>Notices</h1>', '<h1>Notices</h1><p>The Master of Reason decides.</p>'), '開祖などの呼び方'],
+    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
+    ['lastmod の控えをずらす', rep('data/lastmod.json', '"date": "2026-12-01"', '"date": "2026-11-30"'), 'lastmod の控え'],
+    ['頁を直して控えを改めない', rep('site/terms.html', '<h1>', '<h1 class="x">'), 'lastmod の控え'],
+    ['鍵のファイルの中身を変える', rep('site/' + INDEXNOW_KEY + '.txt', INDEXNOW_KEY, 'x'), 'IndexNow の鍵'],
+    ['空の値のまま Search Console の meta を置く', rep('site/legal.html', '<meta name="color-scheme" content="light dark">', '<meta name="color-scheme" content="light dark">\n<meta name="google-site-verification" content="x">'), 'IndexNow の鍵'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
   ];
 }
