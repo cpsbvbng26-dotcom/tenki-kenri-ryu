@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><title>天機剣理流 変更の記録</title><id>https://tenki-kenri-ryu.vercel.app/feed.xml</id><updated>2026-12-01T00:00:00+09:00</updated><link rel="self" href="https://tenki-kenri-ryu.vercel.app/feed.xml"/><link rel="alternate" href="https://tenki-kenri-ryu.vercel.app/"/><author><name>根本卓哉</name><uri>https://orcid.org/0009-0000-1406-0547</uri></author>
-<entry><title>変更の記録 2026-12-01</title><id>tag:tenki-kenri-ryu.vercel.app,2026-12-01:changelog</id><updated>2026-12-01T00:00:00+09:00</updated><link rel="alternate" href="https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md"/><content type="text">- 中身の頁の文を、流として語る形（である調）にそろえ、日本語を一文ずつ読み直して 38 か所を直しました。中身の頁の本文で運営者と言わないことを、検査が見ます。
+<entry><title>変更の記録 2026-12-01</title><id>tag:tenki-kenri-ryu.vercel.app,2026-12-01:changelog</id><updated>2026-12-01T00:00:00+09:00</updated><link rel="alternate" href="https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md"/><content type="text">- 刑法第204条・第208条・第222条・第61条・第62条、医師法第17条、医薬品医療機器等法第66条・第68条の写しを、cpsbvbng26-dotcom の条文の表（コミット b3234a4。e-Gov 法令 API から 2026-12-01 に取り寄せたもの）から写し、適法性の表と点検の記録に条文の句を置きました。商標の登録簿は確かめておらず、2026-12-01 に試みて断られたことと、運営者が確かめないと決めたことを、名称と権利の頁と点検の記録に書きました。
+- 中身の頁の文を、流として語る形（である調）にそろえ、日本語を一文ずつ読み直して 38 か所を直しました。中身の頁の本文で運営者と言わないことを、検査が見ます。
 - 天機剣理流を、根本卓哉が創った創作武術として書き直しました。設定の頁を外し、作り話の断りを置かないことにしました。
 - 理念「私の象徴としての剣」を置き、流の掟を四字の五箇条（正中不譲・独立自足・機前先測・不握而断・断過存己）にしました。掟は `build.js` の一か所で持ち、はじめの頁では墨の額に大きく刷ります。
 - 体術の頁（三つの間・基本の要九項・四つの技域）と、稽古の頁（稽古の段・一人型五本・相対型五本・極・稽古の学び方・日々の稽古）を置きました。習慣の頁は、稽古の頁に替えました。
