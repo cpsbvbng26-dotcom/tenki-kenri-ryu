@@ -24,7 +24,7 @@ No claim is made about ki, either for or against.
 
 ## No lineage and no rank
 
-No lineage, scroll of transmission, transmission or pedigree is claimed.
+No lineage, transmission document, transmission or pedigree is claimed.
 None of the following is held: head of a house, founder of a lineage, master instructor, full licence, dan rank, admission, monthly fee.
 No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
 The founder's title is for one generation only; no founder comes after Takuya Nemoto.
@@ -35,7 +35,7 @@ Anyone who claims to do so has no relation to this site.
 
 The sword is a metaphor.
 No real blade is held, and no training with blades is recommended.
-The postures and forms of the lore are ways of placing the mind and moving thought; none is a procedure for moving the body.
+The lore and the habits concern how the mind is placed and how one thinks; none is a procedure for moving the body.
 The Minor Offenses Act, Article 1, item 2 punishes a person who carries, concealed and without justifiable grounds, a blade or another instrument that could be used to take a life or seriously injure a person.
 The Japanese text is quoted on the Japanese page.
 

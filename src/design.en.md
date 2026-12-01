@@ -4,7 +4,7 @@ Last updated: 2026-12-01.
 
 ## The idea
 
-The colours are ink, steel and a single line of vermilion.
+The colours are paper, ink and an indigo-tinged steel. Only calm colours are used.
 The head of each page carries one cut line and the window of the moment.
 The window is the narrow stretch from 1/φ to 2/3 on a line that runs the discount value from 0 to 1.
 The cut line passes through the middle of that window, with a slope of 1/φ.
