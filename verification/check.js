@@ -4,7 +4,7 @@
  *
  *   node verification/check.js            確かめる
  *   node verification/check.js --break    写しを壊して、それぞれの検査が落ちることを確かめる
- *   node verification/check.js --online   経験の典拠の引用を、GitHub の記録と突き合わせる（外への接続が要る）
+ *   node verification/check.js --online   経験の典拠の引用と条文の写しを、GitHub の記録と突き合わせる（外への接続が要る）
  *
  * 決めた語のうち、出してはならない語は、この台本の中にも字のまま書かない。字の番号から組む。 */
 const fs = require('fs');
@@ -48,7 +48,9 @@ const LEGAL = {
     '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。', 'この名乗りは、法令が定める称号ではありません。',
     'この読みは、弁護士の確認を受けていません。', '2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。',
     '字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。', '商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。',
-    '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。'],
+    '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。',
+    'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', '同じ条のただし書きは、刃体の長さが八センチメートル以下のはさみや折りたたみ式のナイフなどで、政令で定めるものを除いています。', '名を調べたのは、ほかの人の名と混同させないためです。',
+    '天機剣理流は商品でも営業でもありませんが、この二つの号に近づかないよう、名を調べました。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, transmission document, transmission or pedigree is claimed.', 'No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
@@ -57,8 +59,22 @@ const LEGAL = {
     'This reading has not been checked by a lawyer.', 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
     'The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.',
     'The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.',
-    "That the reason of the sword is shared with aikido is the bearer's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.'],
+    "That the reason of the sword is shared with aikido is the bearer's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.',
+    'This site recommends neither holding nor carrying a blade.', 'A proviso in the same article excludes certain scissors, folding knives and other blades of eight centimetres or less specified by Cabinet Order.', "The name was searched so as not to be confused with anyone else's name.",
+    'Tenki Kenri-ryū is neither goods nor a business, but the name was searched so as to stay clear of these two items.',
+    'The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.',
+    'The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition'],
 };
+/* 規約の「損害について」（2026-12-01）。責任は法令に従う。全部を免れるとは書かない。 */
+const DAMAGE = {
+  ja: { must: ['このサイトを使ったことで生じた損害について、運営者は責任を負いません。', 'ただし、法令がこの免除を認めない場合は、この限りではありません。運営者の故意または重大な過失による場合を含みます。',
+    'この決まりは、法令が認める以上に運営者の責任を軽くしません。'], never: /一切の責任|いかなる(場合|損害)|すべての損害/ },
+  en: { must: ['The operator is not liable for damage arising from use of this site.',
+    'This does not apply where the law does not allow such an exclusion, including where the operator acted intentionally or with gross negligence.',
+    "These terms do not reduce the operator's liability beyond what the law allows."], never: /under no circumstances|any and all|in no event/i },
+};
+/* 断りの頁が引く条文。法令の名から写しの鍵を引く。「同じ項」は直前の法令を指す。 */
+const STATUTE_QUOTES = { '軽犯罪法 第1条': 2, '不正競争防止法 第2条': 2, '銃砲刀剣類所持等取締法 第22条': 1 };
 const TOP = {
   ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。どこの承認も受けていません。', '剣は比喩です。実の刃物を持たず、刃物を使う稽古も勧めません。',
     '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。'],
@@ -356,12 +372,32 @@ function checks(x, root) {
   })));
   t('断りの頁の条文が、写しの文の一部である', () => {
     const st = JSON.parse(x['verification/statutes-texts.json']);
-    const law = Object.values(st.texts).map((v) => v['文']).join(' ');
-    const quotes = [...strip(page(x, 'legal', 'ja')).matchAll(/軽犯罪法第1条第\d+号は、「([^」]+)」/g)].map((m) => m[1]);
-    const bad = quotes.length === 2 ? [] : [`引用が ${quotes.length} つ（2 つのはず）`];
-    for (const q of quotes) if (!law.includes(q)) bad.push('写しに無い：' + q.slice(0, 20));
+    const text = strip(page(x, 'legal', 'ja'));
+    const bad = [];
+    const all = (text.match(/「/g) || []).length;
+    const want = Object.values(STATUTE_QUOTES).reduce((a, b) => a + b, 0);
+    if (all !== want) bad.push(`鉤括弧が ${all} つ（条文の引用の ${want} つのはず）`);
+    const seen = {};
+    let last = null;
+    for (const m of text.matchAll(/(軽犯罪法第1条|不正競争防止法第2条|銃砲刀剣類所持等取締法第22条|同じ項)[^「」。]*「([^」]+)」/g)) {
+      const key = m[1] === '同じ項' ? last : m[1].replace(/^(.+?)(第\d+条)$/, '$1 $2');
+      last = key;
+      seen[key] = (seen[key] || 0) + 1;
+      const v = st.texts[key];
+      if (!v) bad.push('写しの無い法令：' + m[1]);
+      else if (!v['文'].includes(m[2])) bad.push(`${key} の写しに無い：` + m[2].slice(0, 20));
+    }
+    for (const [k, n] of Object.entries(STATUTE_QUOTES)) if ((seen[k] || 0) !== n) bad.push(`${k} の引用が ${seen[k] || 0} つ（${n} つのはず）`);
+    const keys = (st.source || {}).keys || [];
+    for (const k of Object.keys(STATUTE_QUOTES)) if (!keys.includes(k) || !st.texts[k]) bad.push('写しの出どころに無い：' + k);
     return bad;
   });
+  t('規約の「損害について」が、法令に従う形で書かれ、全部の免除を書かない（日英）', () => ['ja', 'en'].flatMap((l) => {
+    const text = strip(page(x, 'terms', l));
+    const bad = DAMAGE[l].must.filter((s) => !text.includes(s)).map((s) => `${l}：${s.slice(0, 20)}`);
+    if (DAMAGE[l].never.test(text)) bad.push(`${l}：全部を免れる書き方がある`);
+    return bad;
+  }));
   t('経験の典拠の札が、引用の写しにある', () => {
     const q = JSON.parse(x['verification/sources.json']).quotes;
     return ['ja', 'en'].flatMap((l) => [...src(x, 'ryuha', l).matchAll(/`((?:tkr|coi)-[a-z-]+)`/g)].map((m) => m[1]).filter((id) => !q[id]).map((id) => `${l}：${id}`));
@@ -490,6 +526,17 @@ function breaks(x) {
     ['はじめの頁の理を一つ外す', rep('site/index.html', '<li>位を与えない。</li>', ''), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['条文を作り出す', rep('site/legal.html', '学位その他法令により定められた称号', '学位その他の称号'), '条文'],
+    ['刀剣の法の条文を作り出す', rep('site/legal.html', '六センチメートルをこえる刃物', '五センチメートルをこえる刃物'), '条文'],
+    ['不正競争の条文を作り出す', rep('site/legal.html', '他人の商品又は営業と混同を生じさせる行為', '他人の営業と混同させる行為'), '条文'],
+    ['不正競争の第2号の引用を消す', rep('site/legal.html', '同じ項の第2号は、「自己の商品等表示として他人の著名な商品等表示と同一若しくは類似のものを使用し」などの行為を', '同じ項の第2号は、著名な表示を使う行為を'), '条文'],
+    ['条文を別の法令の名で引く', rep('site/legal.html', '銃砲刀剣類所持等取締法第22条は、', '軽犯罪法第1条は、'), '条文'],
+    ['写しから刀剣の法を外す', rep('verification/statutes-texts.json', '"銃砲刀剣類所持等取締法 第22条": {', '"銃砲刀剣類所持等取締法 第23条": {'), '条文'],
+    ['損害の免除を全部にする', rep('site/terms.html', 'このサイトを使ったことで生じた損害について、運営者は責任を負いません。', 'このサイトを使ったことで生じた一切の損害について、運営者は一切の責任を負いません。'), '損害について'],
+    ['損害の但し書きを消す', rep('site/terms.html', 'ただし、法令がこの免除を認めない場合は、この限りではありません。運営者の故意または重大な過失による場合を含みます。', ''), '損害について'],
+    ['英語で損害の但し書きを消す', rep('site/terms.en.html', 'This does not apply where the law does not allow such an exclusion, including where the operator acted intentionally or with gross negligence.', ''), '損害について'],
+    ['英語で全部の免除を書く', rep('site/terms.en.html', 'The operator is not liable for damage arising from use of this site.', 'The operator is not liable for damage arising from use of this site under any and all circumstances.'), '損害について'],
+    ['刃物を勧めない文を消す', rep('site/legal.html', 'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', ''), '断りの頁'],
+    ['名を調べた理由を消す（英）', rep('site/legal.en.html', "The name was searched so as not to be confused with anyone else's name.", ''), '断りの頁'],
     ['典拠の札を作り出す', add('src/ryuha.md', '\n- 作り出した典拠（`tkr-made`）。\n'), '典拠の札'],
     ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣理流理主が扱います。\n'), '名乗りが'],
     ['下の欄から開示を外す', rep('site/design.html', 'Claude は著者ではありません。', ''), '開示'],
@@ -554,6 +601,16 @@ async function online() {
     if (cache[u] === null) bad.push(`${id}：読めない`);
     else if (!cache[u].includes(text)) bad.push(`${id}：記録に無い`);
   }
+  const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'verification', 'statutes-texts.json'), 'utf8'));
+  const s = st.source;
+  const r = await fetch(`https://raw.githubusercontent.com/${s.repository}/${s.commit}/${s.file}`);
+  if (!r.ok) bad.push('条文の写し：読めない');
+  else {
+    const raw = Buffer.from(await r.arrayBuffer());
+    if (require('crypto').createHash('sha256').update(raw).digest('hex') !== s.sha256) bad.push('条文の写し：sha256 が合わない');
+    const rec = JSON.parse(raw.toString('utf8'))['条文'];
+    for (const k of s.keys) if (JSON.stringify(rec[k]) !== JSON.stringify(st.texts[k])) bad.push(`条文の写し：${k} が記録と合わない`);
+  }
   return bad;
 }
 
@@ -563,7 +620,7 @@ async function main() {
   if (arg === '--online') {
     const bad = await online();
     for (const b of bad) console.log('  落ちる ' + b);
-    console.log(bad.length ? `経験の典拠：${bad.length} 件が記録と合いません。` : '経験の典拠：引用はすべて記録にありました。');
+    console.log(bad.length ? `経験の典拠と条文の写し：${bad.length} 件が記録と合いません。` : '経験の典拠と条文の写し：どれも記録にありました。');
     process.exit(bad.length ? 1 : 0);
   }
   if (arg === '--break') {
