@@ -48,7 +48,7 @@ const LEGAL = {
     '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。', '開祖の名乗りは、法令が定める称号ではありません。',
     'この読みは、弁護士の確認を受けていません。', '2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。',
     '字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。', '商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。',
-    '剣の理が合気道と同じだというのは開祖自身の読みで、合気道についての主張ではありません。'],
+    '剣の理が合気道と同じだというのは開祖自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, scroll of transmission, transmission or pedigree is claimed.', 'No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
@@ -57,7 +57,7 @@ const LEGAL = {
     'This reading has not been checked by a lawyer.', 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
     'The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.',
     'The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.',
-    "That the reason of the sword is shared with aikido is the founder's own reading, not a claim about aikido."],
+    "That the reason of the sword is shared with aikido is the founder's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.'],
 };
 const TOP = {
   ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。どこの承認も受けていません。', '剣は比喩です。実の刃物を持たず、刃物を使う稽古も勧めません。',
@@ -73,6 +73,22 @@ const SNS = {
   en: ['Only social media is run loosely.', "The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site.",
     'Where a social media post and this site differ, this site prevails.', "Social media posts form no part of this site's terms or commitments.",
     'The looseness concerns only how strictly posts are checked; the law is observed on social media too.'],
+};
+/* 理論の頁（2026-12-01）。強さは理論の強さとしてだけ言い、比べる文は政治の立場を取らない文と組にする。 */
+const STRENGTH = {
+  ja: { word: '最強', must: '理論', def: ['このサイトが言う強さは、理論の強さです。', '天機剣理流は、戦いでの強さを、何も主張しません。',
+    '理論上最強格は、五つの定めに照らした理論としての位置の名で、体の強さや戦う力の主張ではありません。'] },
+  en: { word: 'strongest', must: 'theor', def: ['The strength this site speaks of is the strength of a theory.', 'Tenki Kenri-ryū claims no strength in combat.',
+    'Theoretically among the strongest is the name of a position as a theory, measured against the five criteria; it is not a claim of bodily strength or of the ability to fight.'] },
+};
+const MARX = { ja: ['マルクス', 'このサイトは、政治の立場を取らず、どの政治の運動も支持しません。'], en: ['Marx', 'This site takes no political position and endorses no political movement.'] };
+const RIRON = {
+  ja: ['ここで批判するのは伝承という仕組みの一般で、実在のどの流派や団体のことでもありません。', '繋がりは、名乗るのではなく、断ちます。',
+    '天機剣理流には、系譜も師も継承も、受け継いだものもありません。', '理を同じくすることは、系譜を同じくすることではありません。',
+    '天機剣理流は、伝承の代わりに検証を、位の代わりに記録を、系譜の代わりに正誤表を置きます。'],
+  en: ['What is criticised here is the institution of transmission in general, not any real school or organisation.', 'The ties are cut, not claimed.',
+    'Tenki Kenri-ryū has no lineage, no teacher, no succession and nothing inherited.', 'Sharing a reason is not sharing a lineage.',
+    'Tenki Kenri-ryū puts verification in place of transmission, the record in place of rank, and errata in place of lineage.'],
 };
 const DISCLOSE = { ja: 'Claude は著者ではありません。', en: 'Claude is not an author.' };
 const NOLLM = { ja: '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', en: 'Nothing written by anyone other than the operator is given to any language model.' };
@@ -95,10 +111,10 @@ const NEVER = [
 ];
 const COUNTS = {
   /* [頁, 節の見出し, その節の h3 の数, 文] */
-  ja: [['settei', '構え', 3, '構えは 3 つです。'], ['settei', '型', 5, '型は 5 つです。'], ['settei', '禁じ手', 3, '禁じ手は 3 つです。'], ['settei', '頭脳の知', 4, '読みは 4 つです。'], ['ryuha', '五つの理', 5, null]],
-  en: [['settei', 'Postures', 3, 'There are 3 postures.'], ['settei', 'Forms', 5, 'There are 5 forms.'], ['settei', 'Forbidden moves', 3, 'There are 3 forbidden moves.'], ['settei', 'The knowing mind', 4, 'There are 4 readings.'], ['ryuha', 'The five principles', 5, null]],
+  ja: [['riron', '五つの定めと、その仕組み', 5, null], ['settei', '構え', 3, '構えは 3 つです。'], ['settei', '型', 5, '型は 5 つです。'], ['settei', '禁じ手', 3, '禁じ手は 3 つです。'], ['settei', '頭脳の知', 4, '読みは 4 つです。'], ['ryuha', '五つの理', 5, null]],
+  en: [['riron', 'The five criteria and how they work', 5, null], ['settei', 'Postures', 3, 'There are 3 postures.'], ['settei', 'Forms', 5, 'There are 5 forms.'], ['settei', 'Forbidden moves', 3, 'There are 3 forbidden moves.'], ['settei', 'The knowing mind', 4, 'There are 4 readings.'], ['ryuha', 'The five principles', 5, null]],
 };
-const NANORI_OK = ['src/index.md', 'src/ryuha.md', 'src/index.en.md', 'src/ryuha.en.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CITATION.cff', 'CLAUDE.md', 'build.js',
+const NANORI_OK = ['site/riron.html', 'site/riron.en.html', 'src/index.md', 'src/ryuha.md', 'src/index.en.md', 'src/ryuha.en.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CITATION.cff', 'CLAUDE.md', 'build.js',
   'site/index.html', 'site/ryuha.html', 'site/index.en.html', 'site/ryuha.en.html', 'site/404.html', 'site/404.en.html',
   ...['design', 'legal', 'terms', 'privacy', 'settei'].flatMap((n) => [`site/${n}.html`, `site/${n}.en.html`])];
 
@@ -191,6 +207,37 @@ function checks(x, root) {
     }
     return bad;
   });
+  t('最強は理論の頁だけで、理論の強さとしてだけ言う（日英）', () => {
+    const bad = [];
+    for (const [f, text] of Object.entries(x)) {
+      if (f.startsWith('verification/')) continue;
+      for (const l of ['ja', 'en']) {
+        const S = STRENGTH[l];
+        const hit = l === 'ja' ? text.includes(S.word) : text.toLowerCase().includes(S.word);
+        if (!hit) continue;
+        if (!/^(src\/riron(\.en)?\.md|site\/riron(\.en)?\.html)$/.test(f)) { bad.push(`${f}：理論の頁の外に「${S.word}」`); continue; }
+        const blocks = f.endsWith('.md') ? text.split(/\n/) : text.split(/<\/(?:p|li|h[1-4]|title)>/);
+        for (const b of blocks) if ((l === 'ja' ? b.includes(S.word) : b.toLowerCase().includes(S.word)) && !b.toLowerCase().includes(S.must)) bad.push(`${f}：理論と言わない「${S.word}」`);
+      }
+    }
+    for (const l of ['ja', 'en']) for (const d of STRENGTH[l].def) if (!strip(page(x, 'riron', l)).includes(d)) bad.push(`${l}：定めの文が無い：${d.slice(0, 16)}`);
+    return bad;
+  });
+  t('マルクスとの比べは、政治の立場を取らない文と同じ節にある（日英）', () => {
+    const bad = [];
+    for (const [f, text] of Object.entries(x)) {
+      if (f.startsWith('verification/')) continue;
+      for (const l of ['ja', 'en']) {
+        if (!text.includes(MARX[l][0])) continue;
+        const parts = f.endsWith('.html') ? text.split('<section') : text.split(/^## /m);
+        for (const p of parts) if (p.includes(MARX[l][0]) && !strip(p).includes(MARX[l][1])) bad.push(`${f}：政治の立場を取らない文が無い`);
+      }
+    }
+    if (!strip(page(x, 'riron', 'ja')).includes(MARX.ja[0]) || !strip(page(x, 'riron', 'en')).includes(MARX.en[0])) bad.push('理論の頁に比べが無い');
+    return bad;
+  });
+  t('理論の頁が、伝承の一般だけを批判し、繋がりを断つと言う（日英）', () => ['ja', 'en'].flatMap((l) => RIRON[l].filter((w) => !strip(page(x, 'riron', l)).includes(w)).map((w) => `${l}：${w.slice(0, 18)}`))
+    .concat(['ja', 'en'].filter((l) => !strip(page(x, 'ryuha', l)).includes(RIRON[l][3])).map((l) => `${l}：流儀の頁に「理を同じく」が無い`)));
   t('散文の数が、見出しの数と合う（構え・型・禁じ手・読み・理）', () => ['ja', 'en'].flatMap((l) => COUNTS[l].flatMap(([n, title, k, sentence]) => {
     const h = page(x, n, l), got = sectionH3(h, title);
     const bad = got === k ? [] : [`${l} ${n}：「${title}」の見出しが ${got}（${k} のはず）`];
@@ -198,7 +245,9 @@ function checks(x, root) {
     return bad;
   })).concat(['ja', 'en'].flatMap((l) => {
     const items = (page(x, 'index', l).match(new RegExp('<h2 id="[^"]*">' + (l === 'ja' ? '五つの理' : 'The five principles') + '</h2>\\s*<ul>([\\s\\S]*?)</ul>')) || ['', ''])[1].match(/<li>/g) || [];
-    return items.length === 5 ? [] : [`${l} index：五つの理の項目が ${items.length}`];
+    const crit = (page(x, 'riron', l).match(new RegExp('<h2 id="[^"]*">' + (l === 'ja' ? '強さの定め' : 'What strength means here') + '</h2>[\\s\\S]*?<ul>([\\s\\S]*?)</ul>')) || ['', ''])[1].match(/<li>/g) || [];
+    const b2 = crit.length === 5 ? [] : [`${l} riron：五つの定めの項目が ${crit.length}`];
+    return (items.length === 5 ? [] : [`${l} index：五つの理の項目が ${items.length}`]).concat(b2);
   })).concat((() => {
     const n = PAGES.length, kan = '〇一二三四五六七八九十'[n];
     return (x['CHANGELOG.md'] || '').includes(`${kan}つで`) ? [] : [`CHANGELOG の頁の数が ${kan}つ でない`];
@@ -329,6 +378,15 @@ function breaks(x) {
     ['暗い表示の文字を沈める', rep('assets/style.css', '--muted: #b8b3aa;', '--muted: #3a3a3a;'), '色の組'],
     ['正本の写しを一字変える', add('SECURITY.md', ' '), '正本の写し'],
     ['窓を 0.6 から始める', rep('site/index.html', '<rect class="window" x="', '<rect class="window" x="1'), '頭の絵'],
+    ['最強を理論と言わずに出す', add('src/riron.md', '\n天機剣理流は最強です。\n'), '最強は理論'],
+    ['最強をはじめの頁に出す', add('src/index.md', '\n理論の上で最強です。\n'), '最強は理論'],
+    ['英語の定めの文を外す', rep('site/riron.en.html', 'Tenki Kenri-ryū claims no strength in combat.', ''), '最強は理論'],
+    ['政治の立場を取らない文を外す', rep('site/riron.html', 'このサイトは、政治の立場を取らず、どの政治の運動も支持しません。', ''), 'マルクス'],
+    ['README でマルクスと比べる', add('README.md', '\n## 比べ\n\nマルクスと比べます。\n'), 'マルクス'],
+    ['繋がりを断つ文を外す', rep('site/riron.en.html', 'The ties are cut, not claimed.', ''), '理論の頁が'],
+    ['流儀の頁から「理を同じく」を外す', rep('site/ryuha.html', '理を同じくすることは、系譜を同じくすることではありません。', ''), '理論の頁が'],
+    ['五つの定めに一つ足す', rep('site/riron.html', '<li>自分の限りを書いていること。</li>', '<li>自分の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
+    ['断りから戦いでの強さの文を外す', rep('site/legal.html', '戦いでの強さや、身を守る力を、何も主張しません。', ''), '断りの頁が'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
   ];
 }
