@@ -17,7 +17,7 @@ The sword, cutting, the blade and the forms are metaphors for judgment and self-
 A text of a self-given name, with the thought and the lore attached to it.
 It is not a martial arts class, not the office of a school, and not a guide to training.
 It has no relation to any existing school or organisation, and no one has approved it.
-No lineage, scroll or pedigree is claimed; no members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
+No lineage, transmission document or pedigree is claimed; no members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
 The sword is a metaphor: no real blade is held, and no training with blades is recommended.
 No claim is made about any benefit to health, mind or spirit.
 The Lore page is fiction, not a claim of fact.
