@@ -2,93 +2,135 @@
 
 ## What strength means here
 
-The strength this site speaks of is the strength of a theory.
-It is neither strength of body nor the ability to fight.
-Tenki Kenri-ryū claims no strength in combat.
-A theory is held to be stronger the more it meets the following five criteria.
+The strength this school speaks of is twofold: strength as a theory, and the working of the body that training aims at.
+A theory is defined as stronger the more it meets the following five criteria.
 
-- It has a way to fail, and says itself how it could fail.
-- On noticing an error, it does not treat it as if it never happened, and changes.
+- It has a way to fail. It states, itself, how it could fail.
+- On noticing an error, it corrects it instead of treating it as if it never happened.
 - It rests on no authority, no lineage and no transmission.
-- It still stands under adversarial conditions.
+- It stands under adversarial conditions.
 - It states its own limits.
+
+For the working of the body, what training aims at is set down.
+It is not leaving the centre line, measuring the distance, reading the moment, unbalancing without seizing, and rising again by breakfalls when unbalanced.
+Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.
+It compares its strength with no other martial art and with no organisation's grades or titles.
 
 ## Theoretically among the strongest
 
 Measured against these five criteria, Tenki Kenri-ryū calls itself theoretically among the strongest.
-Theoretically among the strongest is the name of a position as a theory, measured against the five criteria; it is not a claim of bodily strength or of the ability to fight.
+Theoretically among the strongest is the name of a position as a theory, measured against the five criteria; it promises no actual win or loss and no result in self-defence.
+
+## One reason {#one-reason}
+
+In Tenki Kenri-ryū, the reason of the sword, the moment and unbalancing join into one.
+
+The reason of the sword is deciding right and wrong with a single line.
+For the line of the cut to be one, the centre line must be upright.
+When the centre line is upright, the body's movement gathers into one line.
+
+The moment is the time to send that one line through.
+However right the line, it does not go through if the time is wrong.
+The window of the moment is narrow, and in an exchange that repeats, how long one can wait for what lies ahead decides the window.
+The narrow window that the golden-window conjecture set out, from a discount factor of 1/φ to 2/3, is one numerical image of the moment opening only in a narrow interval.
+
+{{FIG:kizen}}
+
+Unbalancing happens as the result of sending the right line through at the right time.
+Not leaving the centre line, measuring the distance, reading the moment and sending the line through, the other's centre of gravity leaves its support without any force being put in.
+One can unbalance without seizing because it is not force but line and time that unbalance.
+
+The five precepts of the school state this one reason from five sides.
+Yielding not the centre (正中不譲) is setting up the centre line and giving it up to no one.
+Standing alone, sufficing alone (独立自足) is leaving that line in no one else's keeping.
+Measuring before the moment opens (機前先測) is knowing, before the moment opens, when to send the line through.
+Cutting without gripping (不握而断) means that once line and time are one, cutting needs no grip.
+Cutting the error and keeping the self (断過存己) is correcting a broken line one at a time while keeping oneself.
+
+## The four domains and one reason
+
+The four domains differ in range, not in reason.
+
+- Standing techniques: leading the other's centre of gravity outside its support by line and time, and cutting. It is the reason of the sword carried through in the holding range.
+- Atemi: making the moment with one line from the centre line. It is the reason of the sword carried through in the hitting range.
+- Ground techniques: placing one's weight on the other's centre line at the right angle. It is the reason of the sword carried through in the ground range.
+- Breaking holds: taking the centre line off the line of a hold and turning that line against the holder. It is the reason of the sword carried through at the place held.
+
+In every domain, the question is the same.
+Is my centre line upright, where does the other's line run, and is the window of the moment open?
+Therefore the four domains return to one reason.
 
 ## The five criteria and how they work
 
 ### A way to fail
 
-Each check of this site has been broken on purpose to confirm that it fails.
-Errors are received from anyone through the error report form.
-The golden-window conjecture set the window at discount factors from 1/φ to 2/3, was stated in a form that could fail, and has been resolved.
+Each check on this site is confirmed to fail when deliberately broken.
+Errors are accepted from anyone through the error-report form.
+The golden-window conjecture set the window from a discount factor of 1/φ to 2/3, was stated in a form that could fail, and has been resolved.
 
 ### Correcting itself
 
-On noticing an error, it is not treated as if it never happened, and the judgement is changed.
-The principle of seeing every cut through is this.
-Writing errors down is only one means to that end, not the keystone of Tenki Kenri-ryū.
+On noticing an error, it is corrected instead of being treated as if it never happened.
+This school takes that as its very way of learning.
+The fifth precept, cut the error, keep the self (断過存己), is this.
+Training runs as a cycle: try, find the break, cut its cause down to one, correct and try again, and confirm the correction.
+Nothing needs to be written down.
 
 ### Resting on no authority
 
-Tenki Kenri-ryū gives no rank, certificate or succession.
-The page on Dokuga-ryū also says it holds no rank or title, does not teach and has no successor.
-What is right is decided by whether it passes a test, not by whom it was inherited from.
+Tenki Kenri-ryū gives no rank, no certificate and no succession.
+Rightness is decided not by whom something was inherited from, but by whether it passes the test.
 
-### Adversarial conditions
+### Adversarial conditions {#adversarial}
 
-The page on Dokuga-ryū names three things that ordinary training excludes.
+The page on Dokuga-ryū lists three things that ordinary training leaves out.
 They are betrayal, deception and surprise.
-Tenki Kenri-ryū treats these three as conditions under which a theory has to stand.
-The three are treated as things to anticipate in a situation, never as things one does.
-The moment is read as the timing of a repeated game.
-The discount factor δ is how far one can wait for what comes later, and the golden window is its narrow stretch from 1/φ to 2/3.
-The fact that survived the three papers of Trinity-Infinity is that the iteration map is a contraction mapping and converges geometrically to a unique fixed point.
-A movement that comes back to the same single point from wherever it starts is taken as the ground of judgement.
+Tenki Kenri-ryū treats these three as conditions under which the theory must stand.
+They are things to anticipate in the situation, not things one does.
+What survived the three papers of Trinity-Infinity is that the operator is a contraction mapping and converges geometrically to a unique fixed point.
+A course that returns to the same single point wherever it starts is taken as the ground for the reason of the centre line.
 
 ### Its own limits
 
-Training alone can test only moments in which the partner's intention, information and timing are given.
-The page on Dokuga-ryū says that even with a partner, verification does not take place.
-Tenki Kenri-ryū has not tested strength in a real fight and does not claim it.
-The results of mathematics and game theory give judgement a shape; they do not prove strength of body.
+Solo training can only test situations in which the other's intention, information and timing are given.
+The page on Dokuga-ryū says that even with a partner, the test is not complete.
+Tenki Kenri-ryū has not confirmed, and does not guarantee, any result in actual fighting.
+Results in mathematics and game theory only give a shape to judgement; they do not prove the strength of the body.
 
-## What cannot be copied
+## Why it cannot be copied
 
-Tenki Kenri-ryū is made so that it is extremely hard to copy.
+Tenki Kenri-ryū is made extremely hard to copy.
 That is not because anything is hidden.
-What is written on this site is all of it.
-What this site sets out is not movements or a sequence of forms, but a way of reading the moment.
-So imitating its outward forms reproduces nothing.
-The moment depends on each person's own situation, so it cannot be learned by watching.
-There is no curriculum to copy, no order of forms, and no grades.
+What this school sets down is all of it.
+The fundamentals and the forms of the body art are all written on this site.
+So imitating only its outward forms does not reproduce the moment.
+The moment is decided by the person, the other and the situation, and cannot be learned by watching.
+There is no grade or rank to copy from.
 It is hard to copy because it is a judgement made in each situation, not a hidden technique.
 
 ## A critique of transmission
 
-In a way structurally comparable to how Marx made political economy an object of critique, Tenki Kenri-ryū makes the institution of transmission itself an object of critique.
-This site takes no political position and endorses no political movement.
+In a way structurally comparable to how Marx made political economy an object of critique, Tenki Kenri-ryū makes the institution of transmission itself the object of critique.
+This school takes no political position and endorses no political movement.
 
 The object of the critique is the economy of transmission, and the way of knowing by transmission, in general.
 
-- Treating lineage as authority.
-- Handing out ranks and licences.
-- Closed training that excludes adversarial conditions.
-- Deciding what is true by succession instead of by test.
+- Making lineage an authority.
+- Handing out ranks and certificates.
+- Closed training that leaves out adversarial conditions.
+- Deciding truth by succession instead of by test.
 
-Tenki Kenri-ryū puts verification in place of transmission, the record in place of rank, and errata in place of lineage.
+Tenki Kenri-ryū puts verification in place of transmission, the quality of training in place of rank, and reason in place of lineage.
 What is criticised here is the institution of transmission in general, not any real school or organisation.
 
 ## Cutting the ties
 
 Tenki Kenri-ryū has no lineage, no teacher, no succession and nothing inherited.
 The ties are cut, not claimed.
+As a created martial art, it is built from the ground up.
 
 ## Sharing a reason
 
 Sharing a reason is not sharing a lineage.
-That it is the same as aikido in the reason of the sword is the bearer's own reading: an abstract reason is shared.
+That it is the same as aikido in the reason of the sword is the bearer's own reading, that an abstract reason is shared.
 No tie to any school or organisation is claimed.

@@ -1,0 +1,47 @@
+# Names and rights
+
+Last updated: 2026-12-01.
+
+## Where the name came from
+
+The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
+Its origin and the meaning of its characters are on the [Way](ryuha.en.html) page.
+
+## The title
+
+This title is not a title set by law.
+The word rishu is coined from the reason (理) in kenri; it is neither a rank nor a lineage title.
+The title is used only within this site.
+No one is recognised or given a rank in the name of Tenki Kenri-ryū.
+The statute on falsely assuming a title is on the [Legality](legality.en.html) page.
+
+## Telling apart people of the same name
+
+The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.
+The ORCID record is at [orcid.org/0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547).
+
+## The name search
+
+The name was searched so as not to be confused with anyone else's name.
+Tenki Kenri-ryū is neither goods nor a business, but the name was searched so as to stay clear of these two items: the Unfair Competition Prevention Act, Article 2, paragraph 1, items 1 and 2.
+A web search on 2026-12-01 found no school named Tenki Kenri-ryū.
+The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.
+The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.
+No technique name, form name or crest of an existing school or work is borrowed.
+
+## Names and trademarks
+
+The name Tenki Kenri-ryū is not registered as a trademark.
+No registration marks (® or ™) are used.
+Nothing is sold under the name, and no one is charged for using it.
+No name or trademark of another person or organisation is used as the name or mark of this site.
+
+## Licence
+
+The text and figures are under CC BY 4.0, and the code under the MIT licence.
+The licences cover the text, figures and code; they do not license the title to anyone else.
+
+## To rights holders
+
+If you believe the name, text or figures of this site touch your rights, please tell us in the way set out on the [Requests](requests.en.html) page.
+On receiving a notice, the part concerned is taken down first, then checked and corrected.

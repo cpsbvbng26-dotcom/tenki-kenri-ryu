@@ -1,16 +1,60 @@
-# Notices
+# Disclaimer
 
 Last updated: 2026-12-01.
 
+## About this page
+
+This page sets out what the site and repository of Tenki Kenri-ryū promise and do not promise.
+The relation to the law is on the [Legality](legality.en.html) page, the handling of the name and title on [Names and rights](names.en.html), and the rules on the [Terms](terms.en.html).
+This reading has not been checked by a lawyer.
+
 ## What this is, and what it is not
 
-This site is a text of Takuya Nemoto's self-given name, with the thought and the lore attached to it.
-It is not a martial arts class, not the office of a school, and not a guide to training.
+Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
+It is not a traditional school and belongs to the lineage of no school.
+This site records its reason, its body art and its way of training.
+It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.
+It is not a religion. It asks for no faith and has no rites, no members and no believers.
+It is not an organisation; it is the self-given name of Takuya Nemoto alone.
+The Takuya Nemoto of this site is the holder of [ORCID 0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547), and is unrelated to anyone else of the same name.
+It takes no political position and endorses no political movement.
+It criticises no real person or organisation by name.
+It compares its strength with no other martial art and with the grades or titles of no organisation.
 
 ## No encouragement of violence
 
 Tenki Kenri-ryū does not encourage violence.
-The sword, cutting, the blade and the forms are metaphors for judgment and self-correction, not for harming anyone.
+The sword, the cut and the forms are words for the reason that governs the body and for training; they are not for harming anyone.
+The body art is not to be used to harm anyone or to start a quarrel.
+
+## Safety {#safety}
+
+Training in the body art carries a risk of injury.
+Training that moves the body is done within the limits of one's own condition, in a flat place that is not slippery.
+Training with a partner, throws, ground techniques and breakfalls are done under a qualified instructor, on a suitable floor such as tatami.
+Breakfalls are not part of the daily solo training.
+Atemi is stopped short of the partner.
+Techniques that choke the neck, lock joints or hit vital points are not dealt with on this site.
+Training stops at the first pain or discomfort.
+Anyone with a chronic condition or injury, or unsure of their condition, consults a doctor before training.
+Minors train with a guardian's consent and under a guardian's watch.
+What this site describes is a way of thinking about training, not instruction fitted to any individual's body.
+Responsibility for injury or loss in training follows the section on damages in the Terms, and the operator's liability is not reduced beyond what the law allows.
+
+## No guarantee of results
+
+No claim is made about any benefit to health, mind or spirit.
+No result in fighting or in self-defence is guaranteed by training.
+Nothing here is a diagnosis, a treatment or advice.
+Reading this site is not promised to cause anything in body or mind.
+No claim is made about the abilities of the operator.
+The knowing body and the knowing mind are what training aims to grow; they are not a claim about anyone's abilities.
+
+## Not instruction
+
+This site sets out a way of thinking about training; it is neither a class nor a course.
+It is no place to find a training partner and gives no guide to places of training.
+The operator does not see the training of anyone who trains after reading this site.
 
 ## No relation to any school or organisation
 
@@ -31,50 +75,24 @@ The title belongs to Takuya Nemoto alone; no one before or after holds it.
 No one is recognised or given a rank in the name of Tenki Kenri-ryū.
 Anyone who claims to do so has no relation to this site.
 
-## The sword is a metaphor
+## The sword and blades
 
-The sword is a metaphor.
+The sword is held as a reason and a symbol, not as a weapon.
+Training is done empty-handed.
 No real blade is held, and no training with blades is recommended.
-The lore and the habits concern how the mind is placed and how one thinks; none is a procedure for moving the body.
-The Minor Offenses Act, Article 1, item 2 punishes a person who carries, concealed and without justifiable grounds, a blade or another instrument that could be used to take a life or seriously injure a person.
-The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.
-A proviso in the same article excludes certain scissors, folding knives and other blades of eight centimetres or less specified by Cabinet Order.
-The Japanese texts are quoted on the Japanese page.
 This site recommends neither holding nor carrying a blade.
+The statutes on blades are on the [Legality](legality.en.html) page.
 
-## No claim of benefit
+## Links to other places
 
-No claim is made about any benefit to health, mind or spirit.
-No claim is made about strength in combat or the ability to defend oneself.
-Nothing here is a diagnosis, a treatment or advice.
-Reading this site is not promised to cause anything in body or mind.
+This site links to GitHub, ORCID, the pages that DOIs resolve to and the operator's other sites.
+What is there, and how it is handled, follows the rules of each operator.
+If a linked page changes or disappears, this site gives no guarantee about it.
 
-## The lore is fiction
+## Translations
 
-The Lore page is fiction, not a claim of fact.
-Its abilities are not measured.
-No claim is made about the real abilities of the operator.
-
-## The title is not a title set by law
-
-This title is not a title set by law.
-The Minor Offenses Act, Article 1, item 15 punishes a person who falsely assumes a public office, a court rank or decoration, an academic degree or another title set by law, or a foreign equivalent, or who wears a uniform or insignia set by law without being entitled to it.
-The Japanese text is quoted on the Japanese page.
-This title is none of these.
-This reading has not been checked by a lawyer.
-The statutory text is taken from a copy that another of the operator's repositories fetched from the e-Gov Laws API; it is kept, with its source, in this repository's `verification/statutes-texts.json`.
-
-## The name search
-
-The name was searched so as not to be confused with anyone else's name.
-The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition the use of an indication identical or similar to another's widely known indication that causes confusion with the other's goods or business.
-Item 2 of the same paragraph treats as unfair competition the use, as one's own indication, of an indication identical or similar to another's famous indication.
-The Japanese texts are quoted on the Japanese page.
-Tenki Kenri-ryū is neither goods nor a business, but the name was searched so as to stay clear of these two items.
-A web search on 2026-12-01 found no school named Tenki Kenri-ryū.
-The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.
-The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.
-No technique name, form name or crest of an existing school or work is borrowed.
+The Japanese pages are the originals, and the English pages are translations.
+Where the two differ, the Japanese page prevails.
 
 ## Social media
 
@@ -84,8 +102,13 @@ Where a social media post and this site differ, this site prevails.
 Social media posts form no part of this site's terms or commitments.
 The looseness concerns only how strictly posts are checked; the law is observed on social media too.
 
-## Reporting an error
+## Accuracy
 
-Errors are received through the repository's [error report form](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml).
-An issue is public and is handled by GitHub (United States) under its own rules.
+When an error is found, it is corrected without being erased, and the correction is recorded in the [change log](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md).
+How error reports are received is on the [Requests](requests.en.html) page.
+
+## How this was made
+
+The text and code of this site were written by the operator with the help of Claude Code (Anthropic).
+Claude is not an author.
 Nothing written by anyone other than the operator is given to any language model.

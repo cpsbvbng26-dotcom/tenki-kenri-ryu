@@ -3,75 +3,139 @@
   "pages": {
     "index.html": {
       "date": "2026-12-01",
-      "sha256": "ce7dd75cef734879950b843a991b3aad4afb8df3a68c3a4e4a7406ea0020d93e"
+      "sha256": "31342efa0ea10e4ab90c1b049fde610e671889c6d90058bd8ce09c29c62a7335"
     },
     "index.en.html": {
       "date": "2026-12-01",
-      "sha256": "2924a68116d2335d527abc6e955dc0119fccdee90148201fbf3648c759aa158c"
+      "sha256": "c356a38b6889ff7bdbdeb8b89e622b5da7ceee5c23e1a4a40a20603a19e201a7"
     },
     "riron.html": {
       "date": "2026-12-01",
-      "sha256": "49c0c828d05ce9991da48b20c822726fe4bb8e386e912ca276a852b15c1ad4c1"
+      "sha256": "4fd53a56a292b77801b94b88be73e941677cb4155bcd1fb6d08171f1919ab93d"
     },
     "riron.en.html": {
       "date": "2026-12-01",
-      "sha256": "8f62bc5dedcd24b46ab6f891f62d4b0c5d2069fcca20a940d0d739a88b1ad1fe"
+      "sha256": "f8e5dd74060b4064a011f436824fd52e5298f28ac623b03f66cf12a4dea6d2a3"
     },
-    "shukan.html": {
+    "taijutsu.html": {
       "date": "2026-12-01",
-      "sha256": "97113a235d28901df2cc18277688b1a6e4af1e8fe04f4fff87cab0acf9bb36b3"
+      "sha256": "19fd17c2785a4cb2c08cc8327c0bf4290b8cc7f90f8c5e96971576149a0731d0"
     },
-    "shukan.en.html": {
+    "taijutsu.en.html": {
       "date": "2026-12-01",
-      "sha256": "155dcfc1cb26b1cdcc950438f31a100649c465a78b09d9dd69ff1f9c8c6913ed"
+      "sha256": "e1e80b007000dcf447b5b9b5777ff54cedc0085136d4c3399843e463dc6a9cf4"
+    },
+    "keiko.html": {
+      "date": "2026-12-01",
+      "sha256": "bd59bb1a6849c54f3bd2f5ac252dfec6684781f3ed864f72129470f41ad1d7c7"
+    },
+    "keiko.en.html": {
+      "date": "2026-12-01",
+      "sha256": "b45e7e057a9e6b7f6f8cf99134cd46ea56f0e3f355ce27c4af653a2050e67527"
     },
     "ryuha.html": {
       "date": "2026-12-01",
-      "sha256": "d128d77a6e0a7c3ec09c447c80c5375316bffaae817d0fbe407eff0f61427e04"
+      "sha256": "b6c070b52bdd26582970bb61b2f85dd2d8c3a317e7ab3140e8b584b130376720"
     },
     "ryuha.en.html": {
       "date": "2026-12-01",
-      "sha256": "a650bbd8698888ca7c67c49ec66363bb25a3725f2d90d08fb514d47693ece720"
+      "sha256": "c7d2611b3963e372a22c18ca21a1f160acdec2e0274208fd7e67c669155eabf4"
     },
-    "settei.html": {
+    "kishido.html": {
       "date": "2026-12-01",
-      "sha256": "86f423be57fed7b074a143edba56d0cf590dcd7475042b2cec632c03daa65bce"
+      "sha256": "8bb0a57593912394e7d73638184b669b18848d7c519631f892619f593502bab2"
     },
-    "settei.en.html": {
+    "kishido.en.html": {
       "date": "2026-12-01",
-      "sha256": "50bb079ebfe2867552d67dbc59b9a059c38612e2c079b237a2dcdc3a17a35552"
+      "sha256": "46e50487ac0c41fb63b70aa4882c0d6553c7dd4453f0378e95bac2680a47e0c3"
+    },
+    "yougo.html": {
+      "date": "2026-12-01",
+      "sha256": "d62fde4280e7844d67a2f4347ca7c22ae560e9d163c1e42cf881fcb45e360146"
+    },
+    "yougo.en.html": {
+      "date": "2026-12-01",
+      "sha256": "faac878e410ac08b667018bec9335351b184d65405c27536d84f8c093f3de2c0"
+    },
+    "bigaku.html": {
+      "date": "2026-12-01",
+      "sha256": "95b3a667956551633f2a360b7fb4dbb51340469463f876ccac5daa6b0619537f"
+    },
+    "bigaku.en.html": {
+      "date": "2026-12-01",
+      "sha256": "05f6d7ef3455ce090e9cb221ea73f31b5b3e5af8e0a4937305709b73ad04f7b7"
+    },
+    "faq.html": {
+      "date": "2026-12-01",
+      "sha256": "71f9b7c062ef83fd5101c5ad313148ed5c34b7cd42774cf100b7815bb62809f3"
+    },
+    "faq.en.html": {
+      "date": "2026-12-01",
+      "sha256": "864d9d73f70683b1fb224f9353e5e8ac9c1a6a3816eb2688b958f3dc1cf7bbc5"
+    },
+    "about.html": {
+      "date": "2026-12-01",
+      "sha256": "a5a7805fa867fc03a1491d1a91960b28e82fc33f4f09027278f8be0c5e9231ad"
+    },
+    "about.en.html": {
+      "date": "2026-12-01",
+      "sha256": "d267d3627dbd232c41b126771269af087bb718e6e960de036f3e24ad10585cb3"
     },
     "legal.html": {
       "date": "2026-12-01",
-      "sha256": "45054de0041a211e7998e4b70ce6078017762ecdedfc7ba5a64374c76922b242"
+      "sha256": "9e408e79027aaa32e413338b115b0b864dc059b0f358e66d64917bf5d2b0a5ee"
     },
     "legal.en.html": {
       "date": "2026-12-01",
-      "sha256": "5b8678cdbdb7f28b347e48ef641f31bab4b5d137c136e4d7e92b50eb386cc3ce"
+      "sha256": "557eb0a1efe8cc8d4193de6a2559f9826bf500864408264b6648121982e3573d"
+    },
+    "legality.html": {
+      "date": "2026-12-01",
+      "sha256": "75499a16b22ff2aebd7b604222deda8bccc082a0408d672ed36444d85a0c5c5a"
+    },
+    "legality.en.html": {
+      "date": "2026-12-01",
+      "sha256": "fc5ab71dd10337f8f17cf3c2b15f353294a79c478cd4caaf4074ccb66066a37a"
     },
     "terms.html": {
       "date": "2026-12-01",
-      "sha256": "a8401ddee7aec5d3db824e4bbefbd76ea6db2209cce4d48b59b00acf95b5e4ba"
+      "sha256": "65a187626e826410e36d1fc5f801cdfb60a4f8dd3e78328765fa42df5d4c5ccb"
     },
     "terms.en.html": {
       "date": "2026-12-01",
-      "sha256": "9ec1a4a859ebed8920822b6f31f321122255c21ac90d15edb6c10919642a514f"
+      "sha256": "51671bd099adf620859ef7ca54ed911f88f3846abbfa45880d86baee422edb64"
     },
     "privacy.html": {
       "date": "2026-12-01",
-      "sha256": "de685a9ba1c4e0b69364c72ac2cb122cc62c509f3cc558da723f72b1e26c69fc"
+      "sha256": "3dfd1eb00fbdae6caf872ab46fb965d0a380c2c204dc5e420e6aa7bda55093b5"
     },
     "privacy.en.html": {
       "date": "2026-12-01",
-      "sha256": "4a941eacd895f8bf2e80c3ed687d98f00e0bb636d25d705e608873c03512a608"
+      "sha256": "0dc922e5d20a9d2da47ec71fd32f9c708bbc8adbeb949cc4a2fd0fd8f4736ebc"
+    },
+    "requests.html": {
+      "date": "2026-12-01",
+      "sha256": "9fe063f54aaccedc64b209bb93f8e04e33e75fed8586af7bc6973ba49c1fa928"
+    },
+    "requests.en.html": {
+      "date": "2026-12-01",
+      "sha256": "bff000fb3da831f2f294c0f671895d2d27a670bc52e21ae9707751d5f7795dd9"
+    },
+    "names.html": {
+      "date": "2026-12-01",
+      "sha256": "671076a6f137ead16aad0204c652676c0d6a0cc37f7400f293bf6d3edaa762f6"
+    },
+    "names.en.html": {
+      "date": "2026-12-01",
+      "sha256": "ce0e24309bdbe58b60328f4e4fb12aa4c1799830e2e665e275edd5ba46846091"
     },
     "design.html": {
       "date": "2026-12-01",
-      "sha256": "f55c1aefea6e923ed7d6983036efba112de17c22f3901d6f3dab06cf4c74b02d"
+      "sha256": "de2ed211017c461807de35c32e17ebc69fc432d4b8dda1249c34d473ffb87f94"
     },
     "design.en.html": {
       "date": "2026-12-01",
-      "sha256": "a86246aa0cc04c461f7033812ac27eab96ac4cea4008ef35f8aef865adaacc0e"
+      "sha256": "cec66ec352312ff9463dcec6fabcbb213b88e5961ac4d6bb34cec12473215a91"
     }
   }
 }

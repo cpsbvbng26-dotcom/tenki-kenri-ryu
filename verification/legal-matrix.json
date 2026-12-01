@@ -1,0 +1,493 @@
+{
+  "_": "適法性の説明の表（2026-12-01）。法令ごとに、当てはまるために要る事柄（要件）を並べ、そのうちこのサイトに無いもの（denied）と、それを保つ頁の文（by）を挙げる。条文の句（quotes）は verification/statutes-texts.json の文の一部でなければならない。写しの無い法令は quotes を空にし、note に書く。build.js が適法性の頁をこの表から組み、check.js が、denied が要件の一つであること、by の文が頁にあること、句が写しにあることを見る。",
+  "laws": [
+    {
+      "head": {
+        "ja": "刃物の携帯（銃砲刀剣類所持等取締法第22条、軽犯罪法第1条第2号）",
+        "en": "Carrying blades (Firearms and Swords Control Act, Article 22; Minor Offenses Act, Article 1, item 2)"
+      },
+      "elements": {
+        "ja": [
+          "刃物を携帯すること",
+          "業務その他正当な理由がないこと"
+        ],
+        "en": [
+          "carrying a blade",
+          "without work or another justifiable reason"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "legal",
+          "ja": "稽古は素手で行います。",
+          "en": "Training is done empty-handed."
+        },
+        {
+          "page": "legal",
+          "ja": "このサイトは、刃物を持つことも、持ち歩くことも勧めません。",
+          "en": "This site recommends neither holding nor carrying a blade."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "銃砲刀剣類所持等取締法 第22条",
+          "text": "何人も、業務その他正当な理由による場合を除いては、内閣府令で定めるところにより計つた刃体の長さが六センチメートルをこえる刃物を携帯してはならない。"
+        },
+        {
+          "key": "軽犯罪法 第1条",
+          "text": "正当な理由がなくて刃物、鉄棒その他人の生命を害し、又は人の身体に重大な害を加えるのに使用されるような器具を隠して携帯していた者"
+        }
+      ],
+      "note": {
+        "ja": "同じ条のただし書きは、刃体の長さが八センチメートル以下のはさみや折りたたみ式のナイフなどで、政令で定めるものを除いています。",
+        "en": "A proviso in the same article excludes certain scissors, folding knives and other blades of eight centimetres or less specified by Cabinet Order."
+      }
+    },
+    {
+      "head": {
+        "ja": "称号の詐称（軽犯罪法第1条第15号）",
+        "en": "Falsely assuming a title (Minor Offenses Act, Article 1, item 15)"
+      },
+      "elements": {
+        "ja": [
+          "法令により定められた称号、または外国におけるこれに準ずるもの",
+          "詐称すること"
+        ],
+        "en": [
+          "a title set by law, or a foreign equivalent",
+          "falsely assuming it"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "names",
+          "ja": "この名乗りは、法令が定める称号ではありません。",
+          "en": "This title is not a title set by law."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "軽犯罪法 第1条",
+          "text": "官公職、位階勲等、学位その他法令により定められた称号若しくは外国におけるこれらに準ずるものを詐称し"
+        }
+      ],
+      "note": null
+    },
+    {
+      "head": {
+        "ja": "暴行・傷害・脅迫と、その教唆と幇助（刑法第204条・第208条・第222条・第61条・第62条）",
+        "en": "Assault, injury and intimidation, and incitement or aiding of them (Penal Code, Articles 204, 208, 222, 61 and 62)"
+      },
+      "elements": {
+        "ja": [
+          "人の身体や自由に向けた行い",
+          "その行いを勧めること、または助けること"
+        ],
+        "en": [
+          "an act against a person's body or freedom",
+          "encouraging or helping that act"
+        ]
+      },
+      "denied": 1,
+      "by": [
+        {
+          "page": "legal",
+          "ja": "天機剣理流は、暴力を推奨するものではありません。",
+          "en": "Tenki Kenri-ryū does not encourage violence."
+        },
+        {
+          "page": "legal",
+          "ja": "体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。",
+          "en": "The body art is not to be used to harm anyone or to start a quarrel."
+        },
+        {
+          "page": "legal",
+          "ja": "当身は、相手に当てずに止めます。",
+          "en": "Atemi is stopped short of the partner."
+        }
+      ],
+      "quotes": [],
+      "note": {
+        "ja": "これらの条の写しは、このリポジトリにありません。条の名だけを挙げ、文は引きません。",
+        "en": "Copies of these articles are not in this repository. Only the articles are named; their text is not quoted."
+      }
+    },
+    {
+      "head": {
+        "ja": "名誉と信用（刑法第230条・第230条の2・第233条、民法第709条）",
+        "en": "Honour and credit (Penal Code, Articles 230, 230-2 and 233; Civil Code, Article 709)"
+      },
+      "elements": {
+        "ja": [
+          "特定の人や団体についての事実の摘示、または虚偽の風説",
+          "その人や団体の名誉や信用を損なうこと"
+        ],
+        "en": [
+          "stating facts about, or spreading false rumours of, a specific person or organisation",
+          "harming that person's or organisation's honour or credit"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "legal",
+          "ja": "実在の人や団体を、名指しで批判しません。",
+          "en": "It criticises no real person or organisation by name."
+        },
+        {
+          "page": "legal",
+          "ja": "ほかの武術や、どの団体の段や称号とも、強さを比べません。",
+          "en": "It compares its strength with no other martial art and with the grades or titles of no organisation."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "刑法 第230条",
+          "text": "公然と事実を摘示し、人の名誉を毀損した者は"
+        },
+        {
+          "key": "刑法 第233条",
+          "text": "虚偽の風説を流布し、又は偽計を用いて、人の信用を毀損し"
+        },
+        {
+          "key": "民法 第709条",
+          "text": "故意又は過失によって他人の権利又は法律上保護される利益を侵害した者は"
+        }
+      ],
+      "note": null
+    },
+    {
+      "head": {
+        "ja": "混同と商標（不正競争防止法第2条第1項第1号・第2号、商標法第2条）",
+        "en": "Confusion and trademarks (Unfair Competition Prevention Act, Article 2, paragraph 1, items 1 and 2; Trademark Act, Article 2)"
+      },
+      "elements": {
+        "ja": [
+          "他人の広く知られた表示や著名な表示と同じか似た表示",
+          "商品や営業に使うこと"
+        ],
+        "en": [
+          "an indication identical or similar to another's well-known or famous indication",
+          "using it for goods or a business"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "names",
+          "ja": "2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。",
+          "en": "A web search on 2026-12-01 found no school named Tenki Kenri-ryū."
+        },
+        {
+          "page": "names",
+          "ja": "天機剣理流の名を、商標として登録していません。",
+          "en": "The name Tenki Kenri-ryū is not registered as a trademark."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "不正競争防止法 第2条",
+          "text": "他人の商品又は営業と混同を生じさせる行為"
+        },
+        {
+          "key": "不正競争防止法 第2条",
+          "text": "自己の商品等表示として他人の著名な商品等表示と同一若しくは類似のものを使用し"
+        },
+        {
+          "key": "商標法 第2条",
+          "text": "業として役務を提供し、又は証明する者がその役務について使用をするもの"
+        }
+      ],
+      "note": null
+    },
+    {
+      "head": {
+        "ja": "著作権と引用（著作権法第13条・第32条）",
+        "en": "Copyright and quotation (Copyright Act, Articles 13 and 32)"
+      },
+      "elements": {
+        "ja": [
+          "他人の著作物を写すこと",
+          "引用の要件の外で写すこと"
+        ],
+        "en": [
+          "copying another's work",
+          "copying it outside the conditions of quotation"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "kishido",
+          "ja": "この頁の文は、典拠の言い換えであり、典拠の文を写したものではない。",
+          "en": "The text of this page paraphrases its sources and copies none of their text."
+        },
+        {
+          "page": "kishido",
+          "ja": "この頁は、ユンガーの文を引かず、主題を指すだけである。",
+          "en": "This page quotes none of Jünger's text and only points to the themes."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "著作権法 第32条",
+          "text": "公正な慣行に合致するものであり"
+        },
+        {
+          "key": "著作権法 第13条",
+          "text": "憲法その他の法令"
+        }
+      ],
+      "note": {
+        "ja": "条文は、第13条により、著作権の目的となりません。このサイトは条文の句を、出所を示して引きます。",
+        "en": "Under Article 13, statutes are not the subject of copyright. This site quotes statutory phrases with their source."
+      }
+    },
+    {
+      "head": {
+        "ja": "医業と効能の表示（医師法第17条、医薬品医療機器等法第66条・第68条）",
+        "en": "Medical practice and claims of efficacy (Medical Practitioners Act, Article 17; Pharmaceuticals and Medical Devices Act, Articles 66 and 68)"
+      },
+      "elements": {
+        "ja": [
+          "診断や治療を業として行うこと、または効能をうたうこと",
+          "人の体に働くと示すこと"
+        ],
+        "en": [
+          "practising diagnosis or treatment, or claiming efficacy",
+          "presenting something as acting on the body"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "legal",
+          "ja": "健康・心身・霊的な面での働きを、何も主張しません。",
+          "en": "No claim is made about any benefit to health, mind or spirit."
+        },
+        {
+          "page": "legal",
+          "ja": "診断も治療も助言もしません。",
+          "en": "Nothing here is a diagnosis, a treatment or advice."
+        }
+      ],
+      "quotes": [],
+      "note": {
+        "ja": "これらの条の写しは、このリポジトリにありません。条の名だけを挙げ、文は引きません。",
+        "en": "Copies of these articles are not in this repository. Only the articles are named; their text is not quoted."
+      }
+    },
+    {
+      "head": {
+        "ja": "取引に関わる法令（景品表示法第5条、特定商取引法第2条、消費者契約法第2条・第8条）",
+        "en": "Laws on transactions (Act against Unjustifiable Premiums and Misleading Representations, Article 5; Act on Specified Commercial Transactions, Article 2; Consumer Contract Act, Articles 2 and 8)"
+      },
+      "elements": {
+        "ja": [
+          "事業者として商品や役務を供給すること",
+          "表示や契約の条項"
+        ],
+        "en": [
+          "supplying goods or services as a business",
+          "representations or contract terms"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "terms",
+          "ja": "このサイトは、誰からも料金を取りません。",
+          "en": "This site takes no fee from anyone."
+        },
+        {
+          "page": "terms",
+          "ja": "営利のためのものではありません。",
+          "en": "It is not run for profit."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "景品表示法 第5条",
+          "text": "事業者は、自己の供給する商品又は役務の取引について"
+        },
+        {
+          "key": "特定商取引法 第2条",
+          "text": "役務を有償で提供する契約"
+        },
+        {
+          "key": "消費者契約法 第2条",
+          "text": "事業として又は事業のために契約の当事者となる場合における個人"
+        },
+        {
+          "key": "消費者契約法 第8条",
+          "text": "責任の全部を免除し"
+        }
+      ],
+      "note": {
+        "ja": "このサイトは取引をしないので、これらの法令の要件に当たりません。損害の責任は、利用規約の損害についての節のとおり、法令が認める以上に軽くしません。",
+        "en": "This site makes no transactions, so it meets no element of these laws. Liability for damage follows the section on damages in the Terms and is not reduced beyond what the law allows."
+      }
+    },
+    {
+      "head": {
+        "ja": "個人情報（個人情報保護法第2条・第28条）",
+        "en": "Personal information (Act on the Protection of Personal Information, Articles 2 and 28)"
+      },
+      "elements": {
+        "ja": [
+          "生存する個人に関する情報を取得すること",
+          "外国にある第三者へ提供すること"
+        ],
+        "en": [
+          "obtaining information about a living individual",
+          "providing it to a third party in a foreign country"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "privacy",
+          "ja": "サイトは、何も集めません。",
+          "en": "The site collects nothing."
+        },
+        {
+          "page": "privacy",
+          "ja": "運営者のほかの人が書いたもの（issue の題・本文・コメント、メールの中身）は、どの言語モデルにも渡しません。",
+          "en": "Nothing written by anyone other than the operator (the title, text and comments of an issue, or the content of an email) is given to any language model."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "個人情報保護法 第2条",
+          "text": "生存する個人に関する情報であって"
+        },
+        {
+          "key": "個人情報保護法 第28条",
+          "text": "外国にある第三者への提供の制限"
+        }
+      ],
+      "note": null
+    },
+    {
+      "head": {
+        "ja": "電気通信事業と発信者情報（電気通信事業法第2条・第164条、情報流通プラットフォーム対処法第2条）",
+        "en": "Telecommunications business and sender information (Telecommunications Business Act, Articles 2 and 164; Information Distribution Platform Act, Article 2)"
+      },
+      "elements": {
+        "ja": [
+          "他人の通信を媒介すること",
+          "不特定の者に受信される場を、ほかの人の発信のために提供すること"
+        ],
+        "en": [
+          "intermediating the communications of others",
+          "providing a place received by unspecified persons for others to post"
+        ]
+      },
+      "denied": 1,
+      "by": [
+        {
+          "page": "requests",
+          "ja": "このサイトには、ほかの人が書き込む場がありません。",
+          "en": "This site has no place where others can post."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "電気通信事業法 第2条",
+          "text": "電気通信設備を用いて他人の通信を媒介し"
+        },
+        {
+          "key": "電気通信事業法 第164条",
+          "text": "他人の通信を媒介する電気通信役務以外の電気通信役務"
+        },
+        {
+          "key": "情報流通プラットフォーム対処法 第2条",
+          "text": "不特定の者によって受信されることを目的とする電気通信"
+        }
+      ],
+      "note": null
+    },
+    {
+      "head": {
+        "ja": "管轄と準拠法（民事訴訟法第3条の7・第11条、法の適用に関する通則法第17条）",
+        "en": "Jurisdiction and governing law (Code of Civil Procedure, Articles 3-7 and 11; Act on General Rules for Application of Laws, Article 17)"
+      },
+      "elements": {
+        "ja": [
+          "管轄の合意",
+          "書面でされていること"
+        ],
+        "en": [
+          "an agreement on jurisdiction",
+          "made in writing"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "terms",
+          "ja": "この決まりは、日本の法令に従って読みます。",
+          "en": "These terms are read under the laws of Japan."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "民事訴訟法 第11条",
+          "text": "書面でしなければ、その効力を生じない"
+        },
+        {
+          "key": "法の適用に関する通則法 第17条",
+          "text": "加害行為の結果が発生した地の法による"
+        }
+      ],
+      "note": {
+        "ja": "利用規約は読む人との契約ではなく、管轄の合意を置きません。不法行為の準拠法は、通則法第17条の定めによります。",
+        "en": "The Terms are not a contract with the reader and contain no agreement on jurisdiction. The law governing torts follows Article 17 of the Act on General Rules."
+      }
+    },
+    {
+      "head": {
+        "ja": "使っているサービスの規約（GitHub の利用規約 D.5、Vercel の利用規約 第3節・第4節）",
+        "en": "Terms of the services used (GitHub Terms of Service D.5; Vercel Terms of Service, sections 3 and 4)"
+      },
+      "elements": {
+        "ja": [
+          "サービスの規約に反する使い方"
+        ],
+        "en": [
+          "use contrary to a service's terms"
+        ]
+      },
+      "denied": 0,
+      "by": [
+        {
+          "page": "privacy",
+          "ja": "このサイトは、Vercel の無償の Hobby の計画で配信しています。",
+          "en": "This site is served on Vercel's free Hobby plan."
+        },
+        {
+          "page": "terms",
+          "ja": "営利のためのものではありません。",
+          "en": "It is not run for profit."
+        }
+      ],
+      "quotes": [
+        {
+          "key": "GitHub の利用規約 D.5",
+          "text": "By making a repository public, you grant other Users a nonexclusive, worldwide license"
+        },
+        {
+          "key": "Vercel の利用規約 第3節",
+          "text": "we may use Your Content to train our artificial intelligence"
+        },
+        {
+          "key": "Vercel の利用規約 第4節",
+          "text": "You shall only use the Services under a Hobby plan for your personal or non-commercial use."
+        }
+      ],
+      "note": null
+    }
+  ]
+}

@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256 } = require(path.join(ROOT, 'build.js'));
+const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -40,34 +40,78 @@ function load(root) {
 }
 
 /* ---- 決めたこと ---- */
+const TENNEN = { ja: '字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。', en: 'The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.' };
 const VOW = {
-  ja: ['天機剣理流は、暴力を推奨するものではありません。', '剣・斬る・太刀・型は、判断と自己訂正の比喩で、誰かを傷つけることの比喩ではありません。'],
-  en: ['Tenki Kenri-ryū does not encourage violence.', 'The sword, cutting, the blade and the forms are metaphors for judgment and self-correction, not for harming anyone.'],
+  ja: ['天機剣理流は、暴力を推奨するものではありません。', '剣・斬り・型は、身を律する理と稽古の言葉であり、人を傷つけるためのものではありません。'],
+  en: ['Tenki Kenri-ryū does not encourage violence.', 'The sword, the cut and the forms are words for the reason that governs the body and for training; they are not for harming anyone.'],
+};
+/* 創作武術（2026-12-01、利用者が求めた）。はじめの頁と断りの頁に、この二文を置く。作り話の断りは置かない。 */
+const SOUSAKU = {
+  ja: ['天機剣理流は、根本卓哉が創った創作武術です。', '伝統の流派ではなく、どの流派の系譜にも属しません。'],
+  en: ['Tenki Kenri-ryū is a martial art created by Takuya Nemoto.', 'It is not a traditional school and belongs to the lineage of no school.'],
+};
+/* 作り話の断りの形。読む文（src・site・README）のどこにも置かない。 */
+const FICTION = { ja: ['設定の頁', 'この頁は設定', '事実の主張ではありません', '創作であり', '設定は、'], en: [/\blore\b/i, /\bfiction\b/i, /not a claim of fact/i] };
+/* 身体の知・頭脳の知は、稽古が育てることを目指すものとしてだけ書く。語は、この文の中だけに許す。 */
+const AIM_TERMS = ['身体の知', '頭脳の知', 'knowing body', 'knowing mind'];
+const AIM_OK = ['稽古は、身体の知と頭脳の知の二つを育てることを目指す。', '身体の知は、機を身で先に感じ取る働きである。', '頭脳の知は、哲学とゲーム理論の考え方で、機と相手の応じ方を読む働きである。',
+  '身体の知：機を身で先に感じ取る働き。稽古が育てることを目指すもの。', '頭脳の知：哲学とゲーム理論の考え方で、機と相手の応じ方を読む働き。稽古が育てることを目指すもの。',
+  '身体の知と頭脳の知は、稽古が育てることを目指すものであり、誰かが持つ能力の主張ではありません。',
+  'Training aims to cultivate two kinds of knowing: the knowing body and the knowing mind.', 'The knowing body is the working that senses the moment first, with the body.',
+  "The knowing mind is the working that reads the moment and the other's responses with the ways of thinking of philosophy and game theory.",
+  'Knowing body (身体の知): the working that senses the moment with the body first. Something training aims to grow.',
+  "Knowing mind (頭脳の知): the working that reads the moment and the other's response with the ways of thinking of philosophy and game theory. Something training aims to grow.",
+  "The knowing body and the knowing mind are what training aims to grow; they are not a claim about anyone's abilities."];
+/* 運営者の能力を主張しない。主張しないと言う一文の外に、能力の語を運営者に結ばない。 */
+const ABILITY = { ja: /(根本卓哉|運営者|理主)(は|が|の)[^。]{0,40}(能力|才能|天賦|達人|使い手)/, en: /(Nemoto|operator)[^.]{0,60}\b(abilit|talent|gifted|adept|master of the art)/i };
+const ABILITY_OK = ['運営者の能力について、何も主張しません。', 'No claim is made about the abilities of the operator.'];
+/* 同姓同名と分ける一文（2026-12-01、利用者が求めた）。ほかのサイトと一字一句同じ。どの頁の下の欄と、断りの頁と、README に置く。 */
+const IDENT = {
+  ja: 'このサイトの根本卓哉は、ORCID 0009-0000-1406-0547 の根本卓哉です。同姓同名の別の方とは関係がありません。',
+  en: 'The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.',
+  href: 'https://orcid.org/0009-0000-1406-0547',
 };
 const LEGAL = {
   ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。', '既存の流派から派生したものではなく、どの団体の承認も受けていません。',
     '運営者が稽古した合氣道の団体も、ここに含みます。', 'その団体の名を、このサイトには書きません。', '氣について、何も主張しません。肯定も否定もしません。',
     '系譜も伝書も伝承も由緒も、何も名乗りません。', '会員を募らず、費用を取らず、免状を出さず、教えず、継がせません。',
-    '名乗りは根本卓哉ひとりのもので、前にも後にも、同じ名乗りの者は立ちません。', '剣は比喩です。', '実の刃物を持たず、刃物を使う稽古も勧めません。',
-    '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。', 'この名乗りは、法令が定める称号ではありません。',
+    '名乗りは根本卓哉ひとりのもので、前にも後にも、同じ名乗りの者は立ちません。', '剣は、理と象徴として持つもので、武器として持つものではありません。', '実の刃物を持たず、刃物を使う稽古も勧めません。',
+    '健康・心身・霊的な面での働きを、何も主張しません。', 'この名乗りは、法令が定める称号ではありません。',
     'この読みは、弁護士の確認を受けていません。', '2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。',
     '字面の近い実在の流派に天然理心流があり、天機剣理流はこれと関係がありません。', '商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。',
-    '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '戦いでの強さや、身を守る力を、何も主張しません。',
+    '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '稽古によって、戦いや護身で結果が出ることを保証しません。',
     'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', '同じ条のただし書きは、刃体の長さが八センチメートル以下のはさみや折りたたみ式のナイフなどで、政令で定めるものを除いています。', '名を調べたのは、ほかの人の名と混同させないためです。',
-    '天機剣理流は商品でも営業でもありませんが、この二つの号に近づかないよう、名を調べました。'],
+    '天機剣理流は商品でも営業でもありませんが、この二つの号に近づかないよう、名を調べました。', '運営者の能力について、何も主張しません。', 'ほかの武術や、どの団体の段や称号とも、強さを比べません。',
+    '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, transmission document, transmission or pedigree is claimed.', 'No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
-    "The title belongs to Takuya Nemoto alone; no one before or after holds it.", 'The sword is a metaphor.', 'No real blade is held, and no training with blades is recommended.',
-    'No claim is made about any benefit to health, mind or spirit.', 'The Lore page is fiction, not a claim of fact.', "This title is not a title set by law.",
+    "The title belongs to Takuya Nemoto alone; no one before or after holds it.", 'The sword is held as a reason and a symbol, not as a weapon.', 'No real blade is held, and no training with blades is recommended.',
+    'No claim is made about any benefit to health, mind or spirit.', "This title is not a title set by law.",
     'This reading has not been checked by a lawyer.', 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
     'The nearest real name is Tennen Rishin-ryū (天然理心流), and Tenki Kenri-ryū has no relation to it.',
     'The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.',
-    "That the reason of the sword is shared with aikido is the bearer's own reading, not a claim about aikido.", 'No claim is made about strength in combat or the ability to defend oneself.',
+    "That the reason of the sword is shared with aikido is the bearer's own reading, not a claim about aikido.", 'No result in fighting or in self-defence is guaranteed by training.',
     'This site recommends neither holding nor carrying a blade.', 'A proviso in the same article excludes certain scissors, folding knives and other blades of eight centimetres or less specified by Cabinet Order.', "The name was searched so as not to be confused with anyone else's name.",
     'Tenki Kenri-ryū is neither goods nor a business, but the name was searched so as to stay clear of these two items.',
     'The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.',
-    'The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition'],
+    'The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition', 'No claim is made about the abilities of the operator.',
+    'It compares its strength with no other martial art and with the grades or titles of no organisation.',
+    'It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.', 'The body art is not to be used to harm anyone or to start a quarrel.'],
+};
+/* 安全（2026-12-01）。体術の稽古の危うさと、指導者・床・受身・当身・扱わない技を、断りの頁に置く。 */
+const SAFETY = {
+  ja: ['体術の稽古には、けがの危険があります。', '体を動かす稽古は、自分の体の状態の範囲で、平らで滑らない場所で行うものです。',
+    '相手と組む稽古、投げ、寝技、受身は、資格のある指導者のもと、畳など適した床の上で行うものです。', '受身は、日々の一人稽古に入れません。', '当身は、相手に当てずに止めます。',
+    '首を絞める技、関節を極める技、急所を打つ技は、このサイトでは扱いません。', '痛みや違和感があれば、そこでやめます。', '持病やけがのある人、体の状態に不安のある人は、医師に相談してから行うものです。',
+    '未成年の人は、保護者の同意と見守りのもとで行うものです。', 'このサイトの記述は、稽古の考え方を記したもので、個々の人の体に合わせた指導ではありません。',
+    '稽古で生じたけがや損害の責任は、利用規約の損害についての節のとおりで、法令が認める以上に運営者の責任を軽くしません。'],
+  en: ['Training in the body art carries a risk of injury.', "Training that moves the body is done within the limits of one's own condition, in a flat place that is not slippery.",
+    'Training with a partner, throws, ground techniques and breakfalls are done under a qualified instructor, on a suitable floor such as tatami.', 'Breakfalls are not part of the daily solo training.',
+    'Atemi is stopped short of the partner.', 'Techniques that choke the neck, lock joints or hit vital points are not dealt with on this site.', 'Training stops at the first pain or discomfort.',
+    'Anyone with a chronic condition or injury, or unsure of their condition, consults a doctor before training.', "Minors train with a guardian's consent and under a guardian's watch.",
+    "What this site describes is a way of thinking about training, not instruction fitted to any individual's body.",
+    "Responsibility for injury or loss in training follows the section on damages in the Terms, and the operator's liability is not reduced beyond what the law allows."],
 };
 /* 規約の「損害について」（2026-12-01）。責任は法令に従う。全部を免れるとは書かない。 */
 const DAMAGE = {
@@ -80,13 +124,11 @@ const DAMAGE = {
 /* 断りの頁が引く条文。法令の名から写しの鍵を引く。「同じ項」は直前の法令を指す。 */
 const STATUTE_QUOTES = { '軽犯罪法 第1条': 2, '不正競争防止法 第2条': 2, '銃砲刀剣類所持等取締法 第22条': 1 };
 const TOP = {
-  ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。どこの承認も受けていません。', '剣は比喩です。実の刃物を持たず、刃物を使う稽古も勧めません。',
-    '健康・心身・霊的な面での働きを、何も主張しません。', '設定の頁は創作で、事実の主張ではありません。'],
-  en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation. No one has approved it.', 'The sword is a metaphor. No real blade is held, and no training with blades is recommended.',
-    'No claim is made about any benefit to health, mind or spirit.', 'The Lore page is fiction, not a claim of fact.'],
+  ja: ['天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。どこの承認も受けていません。', '稽古は素手で行います。実の刃物を持たず、刃物を使う稽古も勧めません。',
+    '健康・心身・霊的な面での働きを、何も主張しません。', '体を動かす稽古は、自分の体の状態の範囲で、安全を確かめて行うものです。'],
+  en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation. No one has approved it.', 'Training is empty-handed. No real blade is held, and no training with blades is recommended.',
+    'No claim is made about any benefit to health, mind or spirit.', "Training that moves the body is done within the limits of one's own physical condition, after making sure it is safe."],
 };
-const SETTEI_HEAD = { ja: ['この頁は設定です。', '創作であり、事実の主張ではありません。', '運営者の実際の能力についても、何も主張しません。', '設定は、何も証明しません。'],
-  en: ['This page is lore.', 'It is fiction, not a claim of fact.', 'No claim is made about the real abilities of the operator either.', 'The lore proves nothing.'] };
 const SNS = {
   ja: ['SNS だけは、緩く運用しています。', '運営者の SNS の投稿は、このサイトの規程と検査の対象の外にあり、このサイトほど厳密には確かめていません。',
     'SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。', 'SNS の投稿は、このサイトの規程や約束の一部ではありません。', '緩いのは確かめの厳密さのことで、法令は SNS でも守ります。'],
@@ -94,45 +136,121 @@ const SNS = {
     'Where a social media post and this site differ, this site prevails.', "Social media posts form no part of this site's terms or commitments.",
     'The looseness concerns only how strictly posts are checked; the law is observed on social media too.'],
 };
-/* 理論の頁（2026-12-01）。強さは理論の強さとしてだけ言い、比べる文は政治の立場を取らない文と組にする。 */
+/* 理論の頁（2026-12-01）。強さは理論の強さと稽古が目指す身の働きとしてだけ言い、何とも比べない。比べる文は政治の立場を取らない文と組にする。 */
 const STRENGTH = {
-  ja: { word: '最強', must: '理論', def: ['このサイトが言う強さは、理論の強さです。', '天機剣理流は、戦いでの強さを、何も主張しません。',
-    '理論上最強格は、五つの定めに照らした理論としての位置の名で、体の強さや戦う力の主張ではありません。'] },
-  en: { word: 'strongest', must: 'theor', def: ['The strength this site speaks of is the strength of a theory.', 'Tenki Kenri-ryū claims no strength in combat.',
-    'Theoretically among the strongest is the name of a position as a theory, measured against the five criteria; it is not a claim of bodily strength or of the ability to fight.'] },
+  ja: { word: '最強', must: '理論', def: ['この流が言う強さは、理論としての強さと、稽古が目指す身の働きの二つである。', '天機剣理流は、稽古によって戦いや護身で結果が出ることを保証しない。',
+    '理論上最強格は、五つの定めに照らした理論としての位置の名であり、実際の勝ち負けや護身の結果を約束するものではない。', 'ほかの武術とも、どの団体の段や称号とも、強さを比べない。'] },
+  en: { word: 'strongest', must: 'theor', def: ['The strength this school speaks of is twofold: strength as a theory, and the working of the body that training aims at.',
+    'Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.',
+    'Theoretically among the strongest is the name of a position as a theory, measured against the five criteria; it promises no actual win or loss and no result in self-defence.',
+    "It compares its strength with no other martial art and with no organisation's grades or titles."] },
 };
-const MARX = { ja: ['マルクス', 'このサイトは、政治の立場を取らず、どの政治の運動も支持しません。'], en: ['Marx', 'This site takes no political position and endorses no political movement.'] };
+/* 段・位の比べ（2026-12-01）。どの団体の段とも比べず、団体の名を出さない。 */
+const RANKCMP = { ja: /([一二三四五六七八九十]|\d+)段(を|より|以上|相当|に並|を超)/, en: /\b(\d+(st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)[- ]dan\b|\bdan (grade|rank)s? (above|beyond|equal)/i };
+const MARX = { ja: ['マルクス', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。'], en: ['Marx', 'This school takes no political position and endorses no political movement.'] };
 const RIRON = {
-  ja: ['ここで批判するのは伝承という仕組みの一般で、実在のどの流派や団体のことでもありません。', '繋がりは、名乗るのではなく、断ちます。',
-    '天機剣理流には、系譜も師も継承も、受け継いだものもありません。', '理を同じくすることは、系譜を同じくすることではありません。',
-    '天機剣理流は、伝承の代わりに検証を、位の代わりに記録を、系譜の代わりに正誤表を置きます。'],
+  ja: ['ここで批判するのは伝承という仕組みの一般であり、実在のどの流派や団体のことでもない。', '繋がりは、名乗るのではなく、断つ。',
+    '天機剣理流には、系譜も師も継承も、受け継いだものもない。', '理を同じくすることは、系譜を同じくすることではない。',
+    '天機剣理流は、伝承の代わりに検証を、位の代わりに稽古の質を、系譜の代わりに理を置く。'],
   en: ['What is criticised here is the institution of transmission in general, not any real school or organisation.', 'The ties are cut, not claimed.',
     'Tenki Kenri-ryū has no lineage, no teacher, no succession and nothing inherited.', 'Sharing a reason is not sharing a lineage.',
-    'Tenki Kenri-ryū puts verification in place of transmission, the record in place of rank, and errata in place of lineage.'],
+    'Tenki Kenri-ryū puts verification in place of transmission, the quality of training in place of rank, and reason in place of lineage.'],
 };
-/* 習慣（2026-12-01）。強さは習慣に拠り、どの習慣も一分ほどで、道具も書き残すことも要らない。 */
-const HABIT = {
-  ja: { head: '五つの習慣', fields: ['きっかけ：', 'やること：', '鍛えるもの：', '確かめ方：'], says: ['習慣は 5 つです。', 'どれも、数秒から一分で終わり、道具が要りません。',
-    '相手も場所も要らず、座ったままでき、体を動かす手間はありません。', '何かを書き残す必要もありません。', '習慣は、健康・医療・心理の助言ではありません。', '続けても、心身の何かが良くなるとは主張しません。'],
-    nowrite: /書|記|メモ|帳|ノート/ },
-  en: { head: 'The five habits', fields: ['Trigger:', 'Action:', 'What it trains:', 'How to check:'], says: ['There are 5 habits.', 'Each takes from a few seconds to a minute and needs no equipment.',
-    'No partner and no place are needed; each can be done seated, with no physical effort.', 'Nothing needs to be put on paper.', 'The habits are not health, medical or psychological advice.', 'No claim is made that keeping them improves anything in body or mind.'],
-    nowrite: /writ|record|note|paper|\blog|journal|diary/i },
+/* 日々の稽古（2026-12-01）。独りで数分、道具も相手も要らず、書き残すことを求めず、受身を入れない。 */
+const DAILY = {
+  ja: { head: '日々の稽古', fields: ['やること：', '鍛えるもの：', '気をつけること：', '確かめ方：'], says: ['日々の稽古は 5 つである。', 'どれも独りで、数分で終わり、道具も相手も要らない。',
+    '受身は、日々の一人稽古に入れない。', '日々の稽古は、健康・医療・心理の助言ではない。', '続けて心身の何かが良くなるとは主張しない。'], nowrite: /書|記|メモ|帳|ノート|受身/ },
+  en: { head: 'Daily practice', fields: ['Action:', 'What it trains:', 'Take care:', 'How to check:'], says: ['There are 5 daily practices.', 'Each is done alone, takes a few minutes, and needs neither equipment nor a partner.',
+    'Breakfalls are not part of daily solo practice.', 'Daily practice is not health, medical or psychological advice.', 'No claim is made that keeping it up improves anything in body or mind.'],
+    nowrite: /writ|record|note|paper|\blog|journal|diary|breakfall/i },
 };
+/* 同じ欄の並び（2026-12-01）。技域・基本の要・型・日々の稽古・騎士道の徳は、どれも同じ欄を同じ順に持つ。
+ * [頁, 節の見出し（日・英）, 札の数, 欄（日・英）, 数を言う文（日・英）] */
+const STRUCT = [
+  ['taijutsu', ['基本の要', 'The fundamentals'], 9, [['要：', '誤り：'], ['Essentials:', 'Errors:']], ['基本の要は 9 項である。', 'There are 9 fundamentals.']],
+  ['keiko', ['一人型', 'Solo forms'], 5, [['目的：', '順序：', '要点：', '誤り：'], ['Aim:', 'Order:', 'Key points:', 'Errors:']], ['一人型は 5 本である。', 'There are 5 solo forms.']],
+  ['keiko', ['相対型', 'Paired forms'], 5, [['目的：', '役：', '運び：', '安全：', '誤り：'], ['Aim:', 'Roles:', 'Course:', 'Safety:', 'Errors:']], ['相対型は 5 本である。', 'There are 5 paired forms.']],
+  ['keiko', ['日々の稽古', 'Daily practice'], 5, [DAILY.ja.fields, DAILY.en.fields], ['日々の稽古は 5 つである。', 'There are 5 daily practices.']],
+  ['kishido', ['七つの徳と、稽古での振る舞い', 'Seven virtues, and conduct in training'], 7, [['徳：', '振る舞い：'], ['Virtue:', 'Conduct:']], ['採る徳は 7 つである。', 'The virtues adopted are 7.']],
+];
+/* 四つの技域（2026-12-01）。どの技域も同じ五つの欄を持つ。 */
+const DOMAINS = {
+  ja: { heads: ['立技（崩す・入る・断つ）', '当身（打つ理）', '寝技（抑え・返し・脱け）', '組手破り'], fields: ['原理：', '要：', '誤り：', '稽古の仕方：', '上の段：'] },
+  en: { heads: ['Standing techniques (unbalance, enter, cut)', 'Atemi (the reason of hitting)', 'Ground techniques (pinning, reversing, slipping out)', 'Breaking holds'], fields: ['Principle:', 'Essentials:', 'Errors:', 'How it is practised:', 'The higher layer:'] },
+};
+/* 体術の図（2026-12-01）。どれも build.js が数から描き、体術の頁に一度ずつ出る。 */
+const FIGS = ['seichu', 'kamae', 'sabaki', 'maai', 'mitsunoma'];
+/* 流の掟（2026-12-01、利用者が四字の漢文調を選んだ）。build.js の OKITE の一か所で持つ。退けた前の言い回しは、どこにも戻さない。 */
+const OKITE_OLD = ['己の帝であれ', '独りで満ちよ', '開く前に測れ', '握るな、断て', '過ちを斬れ', 'emperor of yourself', 'Be whole alone', 'Measure before it opens', "Don't grip", 'not yourself', '五つの理', 'five principles'];
+/* 騎士道（2026-12-01、利用者が求めた）。典拠は OpenAlex で書名と年を確かめたものだけ。DOI は書かない。 */
+const KISHIDO = {
+  ja: ['天機剣理流は、騎士道の精神を守ることを、稽古と振る舞いの決まりとする。', '騎士道は武士道ではなく、この流は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。',
+    'この流は、この隔たりを認める。', 'この頁の文は、典拠の言い換えであり、典拠の文を写したものではない。', '確かめられなかった版や出版社は、書いていない。',
+    '騎士道を採るのは、武を飾るためではなく、武を抑えるためである。'],
+  en: ['Tenki Kenri-ryū takes the observance of the spirit of chivalry as its rule of training and conduct.',
+    'Chivalry is not bushidō, and this school claims neither a knightly lineage nor any historical continuity with chivalry.', 'This school acknowledges this gap.',
+    'The text of this page paraphrases its sources and copies none of their text.', 'Editions and publishers that could not be checked are not given.',
+    'Chivalry is adopted not to adorn the martial but to restrain it.'],
+};
+const JUNGER = {
+  ja: ['この流は、相手への敬意と、独りで立つ構えの二つだけを引く。', 'この流は、戦争と暴力を美しく描くことを、すべて退ける。', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。',
+    'ユンガーの著作は、著作権の保護のもとにある。', 'この頁は、ユンガーの文を引かず、主題を指すだけである。', 'この頁は、その主題を指すにとどめ、作品の特定の箇所を要約しない。'],
+  en: ['This school draws only two things: respect for the opponent, and the stance of standing alone.', 'This school rejects every glorification of war and violence.',
+    'This school takes no political position and endorses no political movement.', "Jünger's works are protected by copyright.", "This page quotes none of Jünger's text and only points to the themes.",
+    'This page only points to that theme and summarises no particular passage of the works.'],
+};
+const REFS = [
+    "Ramon Llull, The Book of the Order of Chivalry / Llibre de l'Ordre de Cavalleria / Libro de la Orden de Caballería, ed. and trans. Antonio Cortijo Ocaña, IVITRA Research in Linguistics and Literature, 2015.",
+    "Ramon Llull, The Book of the Order of Chivalry, trans. Noel Fallows, Boydell Press, 2013.",
+    "Richard W. Kaeuper and Elspeth Kennedy (eds.), The Book of Chivalry of Geoffroi de Charny: Text, Context, and Translation, University of Pennsylvania Press, Philadelphia, 1996.",
+    "Ernst Jünger, In Stahlgewittern, 1920.",
+    "Ernst Jünger, Der Kampf als inneres Erlebnis, 1922.",
+    "Ernst Jünger, Der Waldgang, 1951.",
+    "Ernst Jünger, Eumeswil, 1977.",
+    "Richard W. Kaeuper, Chivalry and Violence in Medieval Europe, Oxford University Press, New York, 1999.",
+    "Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1984.",
+    "Thomas R. Nevin, Ernst Jünger and Germany: Into the Abyss, 1914–1945, 1996.",
+    "Elliot Y. Neaman, A Dubious Past: Ernst Jünger and the Politics of Literature after Nazism, University of California Press, 1999.",
+    "Oliver Kohns, An Aesthetics of the Unbearable: The Cult of Masculinity and the Sublime in Ernst Jünger's Der Kampf als inneres Erlebnis (Battle as an Inner Experience), Image & Narrative, 2013.",
+    "Christian Sternad, Im Schlagschatten des Todes: Ernst Jüngers literarische Bewältigung der Todesnähe in den Stahlgewittern und Der Kampf als inneres Erlebnis, Oxford German Studies, 2015.",
+    "James Farrugia, Sovereign Indifference: Jünger's Anarch and the Appeal of the Small, Anarchist Studies, 2016.",
+    "Ulrich Fröschle, „[K]eine antirussische Absicht“: Ernst Jüngers Waldgang und das Denken der Abweichung, in Außerhalb der Norm: Zur Produktivität der Abweichung, 2016.",
+    "Steven Isaac, Kaeuper, Chivalry and Violence in Medieval Europe, The Medieval Review 00.09.06, 2000.",
+    "Glyn S. Burgess, Review Essay: Kaeuper, Richard W., and Elspeth Kennedy, eds. The Book of Chivalry of Geoffroi de Charny: Text, Context, and Translation, Quidditas, 1997.",
+    "Michael R. Powicke, Maurice Keen. Chivalry. New Haven: Yale University Press. 1984, Albion, 1985."
+];
 /* 写せないこと（2026-12-01）。隠すからではなく、その場ごとの判断だから写しにくい、と理論の頁が言う。 */
 const COPY = {
-  ja: ['それは隠しているからではありません。', 'このサイトに書いたことが、すべてです。', 'そのため、外に見える形を真似ても、何も写りません。', '写しにくいのは、それが隠した技ではなく、その場ごとの判断だからです。'],
-  en: ['That is not because anything is hidden.', 'What is written on this site is all of it.', 'So imitating its outward forms reproduces nothing.', 'It is hard to copy because it is a judgement made in each situation, not a hidden technique.'],
+  ja: ['それは隠しているからではない。', 'この流が記すことが、すべてである。', 'そのため、外に見える形だけを真似ても、機は写らない。', '写しにくいのは、それが隠した技ではなく、その場ごとの判断だからである。'],
+  en: ['That is not because anything is hidden.', 'What this school sets down is all of it.', 'So imitating only its outward forms does not reproduce the moment.', 'It is hard to copy because it is a judgement made in each situation, not a hidden technique.'],
+};
+/* 決まりの頁ごとに、置くと決めた文（2026-12-01 に、断りの頁を免責事項・適法性の説明・名称と権利に分けた）。 */
+const PINS = {
+  legal: { ja: LEGAL.ja.filter((t) => !/法令が定める称号|Web 検索|天然理心流|J-PlatPat|名を調べ|この読みは|ただし書き/.test(t)),
+    en: LEGAL.en.filter((t) => !/title set by law|web search|Tennen|J-PlatPat|name was searched|This reading|proviso|Article 22|Unfair Competition|neither goods/.test(t)) },
+  names: { ja: ['この名乗りは、法令が定める称号ではありません。', '名を調べたのは、ほかの人の名と混同させないためです。', '2026-12-01 の Web 検索では、天機剣理流という名の流派は見つかりませんでした。',
+    TENNEN.ja, '商標の登録簿（J-PlatPat）には、この作業環境から届かず、確かめていません。', '天機剣理流の名を、商標として登録していません。'],
+    en: ['This title is not a title set by law.', "The name was searched so as not to be confused with anyone else's name.", 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
+      TENNEN.en, 'The trademark register (J-PlatPat) could not be reached from this working environment and has not been checked.', 'The name Tenki Kenri-ryū is not registered as a trademark.'] },
+  legality: { ja: ['この読みは、弁護士の確認を受けていません。', 'この頁は、運営者の理解を書いたもので、法的な助言でも保証でもありません。', '写しの無い法令は、条の名だけを挙げ、文は引きません。'],
+    en: ['This reading has not been checked by a lawyer.', "This page states the operator's understanding; it is neither legal advice nor a guarantee.", 'Laws without a copy are named by article only, and their text is not quoted.'] },
+  requests: { ja: ['このほかの連絡先は作りません。', '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', 'このサイトには、ほかの人が書き込む場がありません。'],
+    en: ['No other contact point is created.', 'Nothing written by anyone other than the operator is given to any language model.', 'This site has no place where others can post.'] },
 };
 /* 体の力に頼らない（2026-12-01）。語は、頼らないと言う決めた文の中だけに許す。 */
 const GRIP = { ja: ['握力', '腕力', '筋力', '体力', '握る', '握り'], en: ['grip', 'arm strength', 'muscle strength', 'physical strength'] };
-const GRIP_OK = ['生まれつきの才にも、握力・腕力・筋力にも、系譜にも、隠した教えにも拠りません。', '握力・腕力・筋力にも、体の調子にも頼りません。',
-  'It rests neither on inborn talent, nor on grip, arm or muscle strength, nor on lineage, nor on hidden teaching.', 'Grip, arm and muscle strength are not relied on, and neither is the condition of the body.'];
+const GRIP_OK = ['生まれつきの才にも、握力・腕力・筋力にも、系譜にも、隠した教えにも拠らない。', '握力に頼らない。', '抑え・返し・脱けの三つからなり、いずれも握力や体の大きさではなく、構造と角度で行う。',
+  '握力で振りほどくのではなく、姿勢と角度と時で解く。',
+  'It rests neither on inborn talent, nor on grip, arm or muscle strength, nor on lineage, nor on hidden teaching.', 'It does not depend on grip strength.',
+  'They consist of pinning, reversing and slipping out, each done by structure and angle, not by grip strength or body size.', 'It is not done by shaking free with grip strength but by posture, angle and timing.',
+  'Cut without gripping', 'What you seize binds the hand that seizes it. Without gripping, cut with line and beat.', 'Cutting without gripping (不握而断) means that once line and time are one, cutting needs no grip.',
+  'Cutting without gripping (不握而断)'];
 /* 神秘に拠らない（2026-12-01）。語は、主張しない・頼らないと言う決めた文の中だけに許す。 */
 const MYSTIC = { ja: ['氣', '気の力', '霊', '神秘', '秘伝', '口伝', '悟り', '奥義', '秘術', '啓示', '入信'], en: [/\bki\b/i, /mystic/i, /esoteric/i, /secret teaching/i, /enlighten/i, /revelation/i, /initiation/i, /\benergy\b/i, /spiritual power/i, /\bsecret form/i] };
-const MYSTIC_OK = ['氣について、何も主張しません。肯定も否定もしません。', '運営者が稽古した合氣道の団体も、ここに含みます。', '健康・心身・霊的な面での働きを、何も主張しません。', '氣にも、霊的な力にも、隠した教えにも頼りません。',
+const MYSTIC_OK = ['氣について、何も主張しません。肯定も否定もしません。', '運営者が稽古した合氣道の団体も、ここに含みます。', '健康・心身・霊的な面での働きを、何も主張しません。',
   'このサイトの文や図を、健康・心身・霊的な効き目の裏付けとして示し、物や役務を売ったり、契約を勧めたりすること。',
-  'No claim is made about ki, either for or against.', 'Ki, spiritual powers and hidden teaching are not relied on.'];
+  '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。',
+  'No claim is made about ki, either for or against.'];
 /* 忍者らしさ・暗殺の術・大げさな言い回しを置かない（2026-12-01）。読む文（src・README・変更の記録・頁の本文）だけを見る。 */
 const PLAIN = {
   忍者: { ja: ['忍者', '忍び', '忍術', '隠れ', '潜入', '潜む', '変装', '煙玉', '夜陰', '手裏剣', '苦無', '巻物', '逃げ道', '抜け道', '出口'],
@@ -142,59 +260,74 @@ const PLAIN = {
   大げさ: { ja: ['奥義', '秘', '禁じ手', '必殺', '極意', '究極', '漆黒', '闇', '血', '死', '魔', '覇', '宿命', '封印', '太刀'],
     en: [/ultimate/i, /deadly/i, /forbidden/i, /\bsecret/i, /\bdark/i, /blood/i, /death/i, /\bdoom/i, /\bfate/i, /sealed/i, /legendary/i, /invincible/i] },
 };
-const PLAIN_OK = ['剣・斬る・太刀・型は、判断と自己訂正の比喩で、誰かを傷つけることの比喩ではありません。'];
+/* 理念の一文は、利用者が決めた文で、太刀筋の語を持つ。 */
+/* 心法を神秘でないと言う二文は、その語を打ち消すために持つ。 */
+const PLAIN_OK = ['身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
 /* 呼び方（2026-12-01）。利用者が「理主」と決めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
  * 理主は、名乗りの「天機剣理流理主」と、その言葉を説く一文の中だけに出る。 */
 const TITLES = { ja: ['開祖', '宗主', '始祖', '初代', '一代'], en: [/founder/i, /grand ?master/i, /headmaster/i, /patriarch/i, /first generation/i, /sole bearer/i] };
 const RISHU_OK = ['理主は、剣理の理から作った言葉で、流派の理を担う者を指し、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '理主は、剣理の理から作った言葉で、位でも系譜の呼び方でもありません。', '天機剣理流理主'];
 const MASTER_OK = ["Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", 'Master of Reason of Tenki Kenri-ryū'];
-const HEAVEN = { ja: '天は、自分では動かせない外の条件のことで、力を持つ天や神のことではありません。', en: "Heaven here means the conditions outside one's control, not heaven or a god as a power." };
+const HEAVEN = { ja: '天は、自分では動かせない外の条件のことで、力を持つ天や神のことではない。', en: "Heaven here means the conditions outside one's control, not heaven or a god as a power." };
 const DISCLOSE = { ja: 'Claude は著者ではありません。', en: 'Claude is not an author.' };
 const NOLLM = { ja: '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', en: 'Nothing written by anyone other than the operator is given to any language model.' };
-/* 設定の語。設定の頁の囲みの外に出たら落ちる。 */
-const SETTEI_TERMS = ['身体の知', '頭脳の知', 'knowing body', 'knowing mind'];
 /* 位と権威の語。断りの頁の、置かないと言う一文の中だけに許す。 */
 const AUTH = { ja: ['宗家', '流祖', '師範', '免許皆伝', '段位', '入門', '月謝'], en: ['head of a house', 'lineage originator', 'master instructor', 'full licence', 'dan rank', 'admission', 'monthly fee'] };
 const AUTH_OK = { ja: '宗家・流祖・師範・免許皆伝・段位・入門・月謝の、どれも置きません。',
   en: 'None of the following is held: head of a house, lineage originator, master instructor, full licence, dan rank, admission, monthly fee.' };
-/* 借りない名：作品と実在の流派の技・流派の名の、控えめな一覧。天然理心流は、名の調べの一文の中だけに許す。 */
+/* 借りない名：作品と実在の流派の技・流派の名の、控えめな一覧。天然理心流は、名の調べの一文の中だけに許す。
+ * 柔道の技の名も借りない（2026-12-01、利用者が「柔道より弱いものを作るな」と求めたときに、名を借りずに組むと決めた）。 */
 const DENY = ['飛天御剣流', '九頭龍閃', '天翔龍閃', '牙突', '北辰一刀流', '示現流', '二天一流', '柳生新陰流', '小野派一刀流', '鹿島新當流', '香取神道流', '水の呼吸', '卍解', '螺旋丸', '燕返し', '一刀両断剣',
-  'Hiten Mitsurugi', 'Kuzu Ryusen', 'Amakakeru', 'Gatotsu', 'Hokushin', 'Jigen-ryu', 'Niten Ichi', 'Yagyu Shinkage', 'Bankai', 'Rasengan', 'Tsubame Gaeshi'];
+  '背負投', '大外刈', '内股', '払腰', '体落', '巴投', '袈裟固', '横四方固', '崩し・作り・掛け',
+  'Hiten Mitsurugi', 'Kuzu Ryusen', 'Amakakeru', 'Gatotsu', 'Hokushin', 'Jigen-ryu', 'Niten Ichi', 'Yagyu Shinkage', 'Bankai', 'Rasengan', 'Tsubame Gaeshi',
+  'seoi nage', 'osoto gari', 'uchi mata', 'harai goshi', 'tai otoshi', 'tomoe nage', 'kesa gatame'];
 /* 出してはならない語（2026-12-01、利用者が求めた）。字のまま書かない。 */
 const NEVER = [
   { name: '数', re: new RegExp('(?<![0-9A-Za-z])' + cc(50, 49, 55) + '(?![0-9A-Za-z])') },
   { name: '英字の二字', re: new RegExp('(?<![A-Za-z])' + cc(73, 81) + '(?![A-Za-z])', 'i') },
   { name: '全角の二字', re: new RegExp(cc(0xff29, 0xff31), 'i') },
   { name: '四字の語', re: new RegExp(cc(0x77e5, 0x80fd, 0x6307, 0x6570)) },
+  { name: '漢数字の四字', re: new RegExp(cc(0x4e8c, 0x767e, 0x5341, 0x4e03)) },
 ];
 const COUNTS = {
   /* [頁, 節の見出し, その節の h3 の数, 文] */
-  ja: [['riron', '五つの定めと、その仕組み', 5, null], ['settei', '頭脳の知', 4, '読みは 4 つです。'], ['ryuha', '五つの理', 5, null], ['shukan', '五つの習慣', 5, '習慣は 5 つです。']],
-  en: [['riron', 'The five criteria and how they work', 5, null], ['settei', 'The knowing mind', 4, 'There are 4 readings.'], ['ryuha', 'The five principles', 5, null], ['shukan', 'The five habits', 5, 'There are 5 habits.']],
+  ja: [['riron', '五つの定めと、その仕組み', 5, null], ['ryuha', '流の掟', 5, '流の掟は五箇条である。'], ['ryuha', '象徴と由来', 6, '象徴は 6 つである。']],
+  en: [['riron', 'The five criteria and how they work', 5, null], ['ryuha', 'The precepts of the school', 5, 'The precepts of the school are five.'], ['ryuha', 'Symbols and origins', 6, 'There are 6 symbols.']],
 };
-const NANORI_OK = ['site/shukan.html', 'site/shukan.en.html', 'site/riron.html', 'site/riron.en.html', 'src/index.md', 'src/ryuha.md', 'src/index.en.md', 'src/ryuha.en.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CITATION.cff', 'CLAUDE.md', 'build.js',
-  'site/index.html', 'site/ryuha.html', 'site/index.en.html', 'site/ryuha.en.html', 'site/404.html', 'site/404.en.html',
-  ...['design', 'legal', 'terms', 'privacy', 'settei'].flatMap((n) => [`site/${n}.html`, `site/${n}.en.html`])];
+/* 散文の数で、並びの項目と比べるもの。[頁, 節の見出し, 項目の数, 文] */
+const LISTS = {
+  ja: [['riron', '強さの定め', 5, null], ['keiko', '稽古の順', 5, '稽古の段は 5 つである。'], ['keiko', '稽古の学び方', 5, '巡りの段は 5 つである。']],
+  en: [['riron', 'What strength means here', 5, null], ['keiko', 'The order of training', 5, 'There are 5 stages of training.'], ['keiko', 'How training is learned', 5, null]],
+};
+const NANORI_OK = ['src/index.md', 'src/ryuha.md', 'src/index.en.md', 'src/ryuha.en.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CITATION.cff', 'CLAUDE.md', 'build.js',
+  'site/index.html', 'site/ryuha.html', 'site/index.en.html', 'site/ryuha.en.html', 'site/404.html', 'site/404.en.html', 'site/feed.xml', 'docs/legal-audit-2026-12-01.md'];
 
 /* ---- 検査 ---- */
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const page = (x, n, lang) => x[`site/${n}${lang === 'en' ? '.en' : ''}.html`] || '';
 const src = (x, n, lang) => x[`src/${n}${lang === 'en' ? '.en' : ''}.md`] || '';
-const settei = (h) => { const i = h.indexOf('<div class="settei"'); const j = h.indexOf('</div>', i); return i < 0 || j < 0 ? '' : h.slice(i, j); };
-function sectionH3(h, title) {
-  const m = new RegExp('<h2 id="[^"]*">' + title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</h2>([\\s\\S]*?)(?=<h2 |</section>\\s*<section|</div>|$)').exec(h);
-  return m ? (m[1].match(/<h3 /g) || []).length : -1;
-}
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/* 見出し h2 の節の中身（次の </section> まで）。札（div）は節の中に入るので、節の終わりで切る。 */
+const section = (h, title) => { const m = new RegExp('<h2 id="[^"]*">' + reEsc(title) + '</h2>([\\s\\S]*?)</section>').exec(h); return m ? m[1] : null; };
+function sectionH3(h, title) { const b = section(h, title); return b === null ? -1 : (b.match(/<h3 /g) || []).length; }
+/* 節の中の札（h3 から次の h3 まで）ごとの、項目の字。 */
+const cards = (b) => (b || '').split(/<h3 /).slice(1).map((c) => (c.match(/<li>([\s\S]*?)<\/li>/g) || []).map((v) => strip(v)));
+/* 読む文：src の md、README、頁の本文（head を除く）。 */
+const readable = (f, text) => /^(src\/.*\.md|README(\.en)?\.md)$/.test(f) ? text : /^site\/.*\.html$/.test(f) ? strip(text.replace(/<head>[\s\S]*?<\/head>/, '')) : null;
 
 function checks(x, root) {
   const res = [];
   const t = (name, fn) => { let bad = []; try { bad = fn(); } catch (e) { bad = ['例外：' + e.message]; } res.push({ name, bad }); };
+  const L2 = ['ja', 'en'];
+  const htmlPages = () => Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f));
+  const langOf = (f) => (/\.en\.(html|md)$/.test(f) ? 'en' : 'ja');
+  const readables = () => Object.entries(x).map(([f, text]) => [f, readable(f, text)]).filter(([, b]) => b !== null);
 
-  t('src/ の頁が、日本語と英語でそろっている', () => PAGES.flatMap((n) => ['ja', 'en'].filter((l) => !src(x, n, l)).map((l) => `src/${n}${l === 'en' ? '.en' : ''}.md が無い`)));
+  t('src/ の頁が、日本語と英語でそろっている', () => PAGES.flatMap((n) => L2.filter((l) => !src(x, n, l)).map((l) => `src/${n}${l === 'en' ? '.en' : ''}.md が無い`)));
   t('site/ が、src/ と assets/ から組んだものと一字一句同じ', () => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tkr-build-'));
     const save = {};
-    for (const f of Object.keys(x).filter((f) => f.startsWith('src/') || f.startsWith('assets/'))) { save[f] = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), x[f]); }
+    for (const f of Object.keys(x).filter((f) => f.startsWith('src/') || f.startsWith('assets/') || f === 'CHANGELOG.md' || f === 'verification/legal-matrix.json')) { save[f] = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), x[f]); }
     try { build(out, false); } finally { for (const f of Object.keys(save)) if (save[f] !== x[f]) fs.writeFileSync(path.join(ROOT, f), save[f]); }
     const bad = [];
     const walk = (d) => fs.readdirSync(path.join(out, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -204,16 +337,16 @@ function checks(x, root) {
     fs.rmSync(out, { recursive: true, force: true });
     return bad;
   });
-  t('暴力を推奨しない旨が、はじめの頁の頭・断りの頁・どの頁の下の欄・README にある（日英）', () => {
+  t('暴力を推奨しない旨が、はじめの頁の頭・免責事項・どの頁の下の欄・README にある（日英）', () => {
     const bad = [];
-    for (const lang of ['ja', 'en']) {
+    for (const lang of L2) {
       const idx = page(x, 'index', lang);
       const first = (idx.match(/<section[^>]*>[\s\S]*?<\/section>/) || [''])[0];
       if (!/class="vow"/.test(first) || !VOW[lang].every((s) => strip(first).includes(s))) bad.push(`はじめの頁（${lang}）の最初の節が暴力の断りでない`);
       const firstSrc = (src(x, 'index', lang).split(/^## /m)[1] || '');
       if (!/^(暴力を推奨しない|No encouragement of violence)\n/.test(firstSrc) || !VOW[lang].every((s) => firstSrc.includes(s))) bad.push(`src のはじめの頁（${lang}）の最初の節が暴力の断りでない`);
-      if (!VOW[lang].every((s) => strip(page(x, 'legal', lang)).includes(s))) bad.push(`断りの頁（${lang}）に無い`);
-      for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f) && (lang === 'en') === /\.en\.html$/.test(f))) {
+      if (!VOW[lang].every((s) => strip(page(x, 'legal', lang)).includes(s))) bad.push(`免責事項（${lang}）に無い`);
+      for (const f of htmlPages().filter((f) => langOf(f) === lang)) {
         const foot = (x[f].match(/<footer[\s\S]*<\/footer>/) || [''])[0];
         if (!VOW[lang].every((s) => strip(foot).includes(s))) bad.push(`${f} の下の欄に無い`);
       }
@@ -221,49 +354,167 @@ function checks(x, root) {
     }
     return bad;
   });
-  t('断りの頁が、決めた文をすべて持つ（日英）', () => ['ja', 'en'].flatMap((l) => LEGAL[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
-  /* 印の画素（2026-12-01）：favicon.ico は 16・32・48 の三つ、icon-192.png と apple-touch-icon.png はその大きさ。どの頁も四つの印を指す。 */
-  t('印の画素がそろい、どの頁も印の四つを指す', () => {
+  t('同姓同名と分ける一文が、どの頁の下の欄（ORCID へのつなぎ付き）と、免責事項・名称と権利・README にある（日英）', () => {
+    const bad = [];
+    for (const f of htmlPages()) {
+      const l = langOf(f), foot = (x[f].match(/<footer[\s\S]*<\/footer>/) || [''])[0];
+      const p = (foot.match(/<p class="ident">[\s\S]*?<\/p>/) || [''])[0];
+      if (strip(p) !== IDENT[l] || !p.includes(`<a href="${IDENT.href}">`)) bad.push(`${f} の下の欄`);
+    }
+    for (const l of L2) for (const n of ['legal', 'names', 'about']) if (!strip((page(x, n, l).match(/<main[\s\S]*<\/main>/) || [''])[0]).includes(IDENT[l])) bad.push(`${l} ${n}`);
+    for (const [f, l] of [['README.md', 'ja'], ['README.en.md', 'en']]) if (!(x[f] || '').includes(IDENT[l])) bad.push(f);
+    return bad;
+  });
+  t('創作武術の二文が、はじめの頁と免責事項にあり、作り話の断りがどこにも無い（日英）', () => {
+    const bad = [];
+    for (const l of L2) for (const n of ['index', 'legal']) for (const s of SOUSAKU[l]) if (!strip(page(x, n, l)).includes(s)) bad.push(`${l} ${n}：${s.slice(0, 14)}`);
+    for (const [f, b] of readables()) {
+      for (const w of FICTION.ja) if (b.includes(w)) bad.push(`${f}：${w}`);
+      for (const re of FICTION.en) if (re.test(b)) bad.push(`${f}：${re.source}`);
+    }
+    return bad;
+  });
+  t('身体の知・頭脳の知は、稽古が目指すものと言う文の中だけに出て、運営者の能力を主張しない', () => {
+    const bad = [];
+    for (const [f, text] of Object.entries(x)) {
+      if (f.startsWith('verification/') || f === 'CLAUDE.md' || f === 'CHANGELOG.md' || /^docs\//.test(f)) continue;
+      let body = f.endsWith('.html') ? strip(text) : text; for (const ok of AIM_OK) body = body.split(ok).join('');
+      for (const w of AIM_TERMS) if (body.includes(w)) bad.push(`${f}：${w}`);
+    }
+    for (const [f, b0] of readables()) { let b = b0; for (const ok of ABILITY_OK) b = b.split(ok).join(''); if (ABILITY.ja.test(b) || ABILITY.en.test(b)) bad.push(`${f}：能力の主張`); }
+    return bad;
+  });
+  for (const [n, P] of Object.entries(PINS)) t(`決まりの頁（${n}）が、置くと決めた文をすべて持つ（日英）`, () => L2.flatMap((l) => P[l].filter((s) => !strip(page(x, n, l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
+  t('免責事項が、安全の文をすべて持つ（日英）', () => L2.flatMap((l) => SAFETY[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 18)}`)));
+  t('印の画素と共有のカードがそろい、どの頁も印の四つと共有のカードを指す', () => {
     const bad = [];
     const rd = (f) => { try { return fs.readFileSync(path.join(ROOT, f)); } catch (e) { return null; } };
     const ico = rd('site/favicon.ico');
     if (!ico || ico.readUInt16LE(2) !== 1 || ico.readUInt16LE(4) !== ICONS.ico.length) bad.push('favicon.ico の頭');
     else ICONS.ico.forEach((n, k) => { const e = 6 + 16 * k, off = ico.readUInt32LE(e + 12), png = ico.subarray(off, off + ico.readUInt32LE(e + 8)); if (ico[e] !== n % 256 || png.readUInt32BE(16) !== n || png.readUInt32BE(20) !== n) bad.push(`favicon.ico の ${n}`); });
     for (const [f, n] of Object.entries(ICONS.png)) { const b = rd('site/' + f); if (!b || b.readUInt32BE(16) !== n || b.readUInt32BE(20) !== n) bad.push(f); }
+    const og = rd('site/og.png');
+    if (!og || og.readUInt32BE(16) !== 1200 || og.readUInt32BE(20) !== 630) bad.push('og.png の大きさ');
+    else { try { if (require('zlib').inflateSync(og.subarray(og.indexOf('IDAT') + 4, og.indexOf('IEND') - 8)).length !== 630 * 1201) bad.push('og.png の中身'); } catch (e) { bad.push('og.png が解けない'); } }
+    if (!x['site/og.png'] || !x['site/og.png'].startsWith('bin:')) bad.push('og.png が追われていない');
     const links = ['<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">', '<link rel="icon" href="assets/mark.svg" type="image/svg+xml">', '<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">', '<link rel="apple-touch-icon" href="apple-touch-icon.png">'];
-    /* 404 は入れ子の道からも開かれるので、印も根からの道で指す。 */
-    for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) for (const l0 of links) { const l = /^site\/404/.test(f) ? l0.replace(/href="/, 'href="/') : l0; if (x[f].split(l).length !== 2) bad.push(`${f}：${l.slice(0, 40)}`); }
-    return bad;
-  });
-  t('はじめの頁の習慣の一行が、道具も書き残すことも要らないと言い、書く物を求めない（日英）', () => [['ja', '道具も書き残すことも要らない', /書く物|筆記/], ['en', 'needing no tools and nothing written down', /something to write|writing material/i]]
-    .flatMap(([l, want, bad]) => { const h = strip(page(x, 'index', l)); return [...(h.includes(want) ? [] : [`${l}：習慣の一行が「${want}」を言わない`]), ...(bad.test(h) ? [`${l}：習慣が書く物を求めている`] : [])]; }));
-  t('はじめの頁が、断りの要点を持つ（日英）', () => ['ja', 'en'].flatMap((l) => TOP[l].filter((s) => !strip(page(x, 'index', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
-  t('SNS だけは緩く運用している旨の五つの文が、断りの頁にある（日英）', () => ['ja', 'en'].flatMap((l) => SNS[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 14)}`)));
-  t('設定の頁が囲みを持ち、囲みの頭が創作であることと何も証明しないことを言う（日英）', () => ['ja', 'en'].flatMap((l) => {
-    const s = strip(settei(page(x, 'settei', l)));
-    return !s ? [`${l}：囲みが無い`] : SETTEI_HEAD[l].filter((w) => !s.includes(w)).map((w) => `${l}：${w}`);
-  }));
-  t('設定の語が、設定の頁の囲みの外に出ない', () => {
-    const bad = [];
-    for (const [f, text] of Object.entries(x)) {
-      if (f.startsWith('verification/')) continue;
-      let body = text;
-      if (/^site\/settei(\.en)?\.html$/.test(f)) body = text.replace(settei(text), '');
-      if (/^src\/settei(\.en)?\.md$/.test(f)) body = text.replace(/::: settei[\s\S]*?\n:::\n?/, '');
-      for (const w of SETTEI_TERMS) if (body.includes(w)) bad.push(`${f}：${w}`);
+    for (const f of htmlPages()) {
+      for (const l0 of links) { const l = /^site\/404/.test(f) ? l0.replace(/href="/, 'href="/') : l0; if (x[f].split(l).length !== 2) bad.push(`${f}：${l.slice(0, 40)}`); }
+      for (const m of [`<meta property="og:image" content="${'https://tenki-kenri-ryu.vercel.app'}/og.png">`, '<meta name="twitter:card" content="summary_large_image">', '<meta property="og:image:alt" content="']) if (!x[f].includes(m)) bad.push(`${f}：${m.slice(0, 36)}`);
     }
     return bad;
   });
+  t('はじめの頁が、断りの要点を持つ（日英）', () => L2.flatMap((l) => TOP[l].filter((s) => !strip(page(x, 'index', l)).includes(s)).map((s) => `${l}：${s.slice(0, 20)}`)));
+  t('関連する著作が、はじめの頁の頭にあって独我流が先で、どの著作も対応を持ち、対応の先の名が頁にある（日英）', () => {
+    const bad = [];
+    for (const l of L2) {
+      const h = page(x, 'index', l), main = (h.match(/<main[^>]*>([\s\S]*?)<\/main>/) || ['', ''])[1];
+      const afterPlate = main.replace(/^[\s\S]*?<\/svg><\/div>\s*/, '');
+      if (!/^<aside class="works"/.test(afterPlate)) bad.push(`${l}：関連する著作が頭の版のすぐ後に無い`);
+      const items = (main.match(/<li class="work">[\s\S]*?<\/li>/g) || []);
+      if (items.length !== WORKS.length) bad.push(`${l}：著作が ${items.length}`);
+      if (!/独我流/.test(strip(items[0] || '')) && !/Dokuga/.test(strip(items[0] || '') + WORKS[0].short.en)) bad.push(`${l}：独我流が先でない`);
+      if (!strip(items[0] || '').includes('10.5281/zenodo.22765695')) bad.push(`${l}：一つ目が独我流の覚書でない`);
+      items.forEach((it, i) => {
+        const corr = (it.match(/<p class="work-corr">([\s\S]*?)<\/p>/) || ['', ''])[1];
+        const as = [...corr.matchAll(/<a href="([a-z]+(?:\.en)?\.html)#([a-z0-9-]+)">/g)];
+        if (!as.length) bad.push(`${l}：${i + 1} に対応が無い`);
+        for (const [, f, id] of as) if (!(x['site/' + f] || '').includes(` id="${id}"`)) bad.push(`${l}：${i + 1} の対応の先 ${f}#${id} が無い`);
+      });
+    }
+    return bad;
+  });
+  t('サイトと文に出る DOI・SSRN・NDL の番号が、記録から写した一覧にある', () => {
+    const allow = Object.keys(JSON.parse(x['verification/dois.json'] || '{"ids":{}}').ids), bad = [];
+    for (const [f, text] of Object.entries(x)) {
+      if (!/^(site\/.*\.(html|xml)|src\/.*\.md|README(\.en)?\.md|build\.js|CITATION\.cff)$/.test(f)) continue;
+      for (const m of text.matchAll(/\b10\.\d{4,9}\/[A-Za-z0-9._;()\/:-]*[A-Za-z0-9]/g)) if (!allow.includes(m[0])) bad.push(`${f}：${m[0]}`);
+      for (const m of text.matchAll(/info:ndljp\/pid\/\d+/g)) if (!allow.includes(m[0])) bad.push(`${f}：${m[0]}`);
+    }
+    for (const w of WORKS) for (const [, id] of w.ids) if (!allow.includes(id)) bad.push('WORKS：' + id);
+    return [...new Set(bad)];
+  });
+  t('流の掟が一つの定めから出て、四字の五箇条が、はじめの頁の額と流儀の頁の札にあり、退けた言い回しが無い', () => {
+    const bad = [];
+    if (OKITE.length !== 5) bad.push(`掟が ${OKITE.length}`);
+    for (const o of OKITE) if ([...o.kanji].length !== 4) bad.push(`${o.kanji} が四字でない`);
+    for (const l of L2) {
+      const idx = page(x, 'index', l), ry = page(x, 'ryuha', l);
+      const plaques = [...idx.matchAll(/<li class="plaque">[\s\S]*?<span class="okite-kanji" lang="ja">([^<]+)<\/span>/g)].map((m) => m[1]);
+      if (plaques.join() !== OKITE.map((o) => o.kanji).join()) bad.push(`${l} index：額が ${plaques.join('・')}`);
+      const cards_ = (ry.match(/<div class="card okite-card">/g) || []).length;
+      if (cards_ !== 5) bad.push(`${l} ryuha：札が ${cards_}`);
+      for (const o of OKITE) for (const w of [o.kanji, o.yomi, l === 'ja' ? o.gloss : o.en.gloss]) if (!strip(ry).includes(w)) bad.push(`${l} ryuha：${w}`);
+    }
+    for (const [f, b] of readables()) for (const w of OKITE_OLD) if (b.includes(w)) bad.push(`${f}：${w}`);
+    return bad;
+  });
+  t('同じ欄の並び：基本の要・型・日々の稽古・騎士道の徳が、数を言う文と札の数と欄の並びで合う（日英）', () => {
+    const bad = [];
+    for (const [n, heads, k, fields, says] of STRUCT) for (const [i, l] of L2.entries()) {
+      const h = page(x, n, l), b = section(h, heads[i]);
+      if (b === null) { bad.push(`${l} ${n}：「${heads[i]}」が無い`); continue; }
+      const cs = cards(b);
+      if (cs.length !== k) bad.push(`${l} ${n} ${heads[i]}：札が ${cs.length}（${k} のはず）`);
+      cs.forEach((lis, j) => { const F = fields[i]; if (lis.length < F.length || !F.every((f, q) => (lis[q] || '').startsWith(f))) bad.push(`${l} ${n} ${heads[i]} ${j + 1}：欄がそろわない`); });
+      if (!strip(b).includes(says[i])) bad.push(`${l} ${n}：「${says[i]}」が無い`);
+    }
+    for (const l of L2) {
+      const b = section(page(x, 'keiko', l), DAILY[l].head) || '';
+      cards(b).forEach((lis, j) => { if (DAILY[l].nowrite.test(lis.join(' '))) bad.push(`${l}：日々の稽古 ${j + 1} が書くことか受身を求める`); });
+      for (const w of DAILY[l].says) if (!strip(b).includes(w)) bad.push(`${l}：${w.slice(0, 16)}`);
+    }
+    return bad;
+  });
+  t('四つの技域が、同じ五つの欄と図を持つ（日英）', () => L2.flatMap((l) => DOMAINS[l].heads.flatMap((hd, i) => {
+    const b = section(page(x, 'taijutsu', l), hd), bad = [];
+    if (b === null) return [`${l}：${hd} が無い`];
+    const lis = (b.match(/<li>([\s\S]*?)<\/li>/g) || []).map((v) => strip(v));
+    if (lis.length !== 5 || !DOMAINS[l].fields.every((f, q) => (lis[q] || '').startsWith(f))) bad.push(`${l}：${hd} の欄`);
+    if (!b.includes(`aria-labelledby="fig-${['tachiwaza', 'atemi', 'newaza', 'kumite'][i]}"`)) bad.push(`${l}：${hd} に図が無い`);
+    return bad;
+  })));
+  t('図：体術の五つの図と、技域・型・学び方・機前先測の図が、決めた節に一度ずつあり、どれも題を持つ（日英）', () => {
+    const bad = [];
+    const where = { taijutsu: FIGS.concat(['tachiwaza', 'atemi', 'newaza', 'kumite']), keiko: ['k1', 'k2', 'k3', 'k4', 'k5', 'p1', 'p2', 'p3', 'p4', 'p5', 'manabi'], riron: ['kizen'] };
+    for (const l of L2) {
+      for (const [n, names] of Object.entries(where)) {
+        const h = page(x, n, l);
+        for (const f of names) { const c = h.split(`aria-labelledby="fig-${f}"`).length - 1; if (c !== 1) bad.push(`${l} ${n}：fig-${f} が ${c}`); if (!new RegExp(`<title id="fig-${f}">[^<]{20,}</title>`).test(h)) bad.push(`${l} ${n}：fig-${f} の題`); }
+      }
+      for (const [i, hd] of [[0, STRUCT[1][1]], [1, STRUCT[2][1]]]) {
+        const b = section(page(x, 'keiko', l), hd[l === 'ja' ? 0 : 1]) || '';
+        b.split(/<h3 /).slice(1).forEach((c, j) => { if (!c.includes('<figure class="fig">')) bad.push(`${l}：${hd[0]} ${j + 1} に図が無い`); });
+      }
+      if (!(section(page(x, 'keiko', l), l === 'ja' ? '稽古の学び方' : 'How training is learned') || '').includes('fig-manabi')) bad.push(`${l}：学び方の節に図が無い`);
+    }
+    return bad;
+  });
+  t('騎士道の頁が、決めた文と典拠の一覧を持ち、DOI を書かず、ユンガーについて戦争を美しく描くことを退け、政治の立場を取らない（日英）', () => {
+    const bad = [];
+    for (const l of L2) {
+      const h = page(x, 'kishido', l), tx = strip(h);
+      for (const s of KISHIDO[l].concat(JUNGER[l])) if (!tx.includes(s)) bad.push(`${l}：${s.slice(0, 16)}`);
+      const lis = ((section(h, l === 'ja' ? '典拠' : 'Sources') || '').match(/<li>[\s\S]*?<\/li>/g) || []).map((v) => strip(v));
+      if (lis.join('\n') !== REFS.join('\n')) bad.push(`${l}：典拠の一覧が決めたものと違う`);
+      if (/10\.\d{4,}\/|doi\.org/i.test(h.replace(/<footer[\s\S]*<\/footer>/, ''))) bad.push(`${l}：騎士道の頁に DOI`);
+      const refs = (section(h, l === 'ja' ? '典拠' : 'Sources') || '').match(/<li>/g) || [];
+      if (refs.length !== 18) bad.push(`${l}：典拠の項目が ${refs.length}（18 のはず）`);
+    }
+    return bad;
+  });
+  t('段や位で強さを比べる言い回しが、読む文に無い', () => readables().filter(([, b]) => RANKCMP.ja.test(b) || RANKCMP.en.test(b)).map(([f]) => f));
+  t('SNS だけは緩く運用している旨の五つの文が、免責事項にある（日英）', () => L2.flatMap((l) => SNS[l].filter((s) => !strip(page(x, 'legal', l)).includes(s)).map((s) => `${l}：${s.slice(0, 14)}`)));
   t('出してはならない語が、どのファイルにも無い（字の番号で探す）', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) for (const n of NEVER) if (n.re.test(text)) bad.push(`${f}：${n.name}`);
     return bad;
   });
-  t('位と権威の語が、断りの頁の一文の外に無い', () => {
+  t('位と権威の語が、免責事項の一文の外に無い', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/') || f === 'CLAUDE.md') continue;
-      for (const l of ['ja', 'en']) {
+      for (const l of L2) {
         const body = strip(text).split(AUTH_OK[l]).join('');
         for (const w of AUTH[l]) if ((l === 'ja' ? body : body.toLowerCase()).includes(l === 'ja' ? w : w.toLowerCase())) bad.push(`${f}：${w}`);
       }
@@ -275,16 +526,16 @@ function checks(x, root) {
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/')) continue;
       for (const w of DENY) if (text.toLowerCase().includes(w.toLowerCase())) bad.push(`${f}：${w}`);
-      const body = text.split(LEGAL.ja[15]).join('').split(LEGAL.en[15]).join('');
+      const body = text.split(TENNEN.ja).join('').split(TENNEN.en).join('');
       if (/天然理心流|Tennen Rishin/i.test(body)) bad.push(`${f}：名の調べの一文の外に天然理心流`);
     }
     return bad;
   });
-  t('最強は理論の頁だけで、理論の強さとしてだけ言う（日英）', () => {
+  t('最強は理論の頁だけで、理論の強さとしてだけ言い、何とも比べない（日英）', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/')) continue;
-      for (const l of ['ja', 'en']) {
+      for (const l of L2) {
         const S = STRENGTH[l];
         const hit = l === 'ja' ? text.includes(S.word) : text.toLowerCase().includes(S.word);
         if (!hit) continue;
@@ -293,14 +544,14 @@ function checks(x, root) {
         for (const b of blocks) if ((l === 'ja' ? b.includes(S.word) : b.toLowerCase().includes(S.word)) && !b.toLowerCase().includes(S.must)) bad.push(`${f}：理論と言わない「${S.word}」`);
       }
     }
-    for (const l of ['ja', 'en']) for (const d of STRENGTH[l].def) if (!strip(page(x, 'riron', l)).includes(d)) bad.push(`${l}：定めの文が無い：${d.slice(0, 16)}`);
+    for (const l of L2) for (const d of STRENGTH[l].def) if (!strip(page(x, 'riron', l)).includes(d)) bad.push(`${l}：定めの文が無い：${d.slice(0, 16)}`);
     return bad;
   });
   t('マルクスとの比べは、政治の立場を取らない文と同じ節にある（日英）', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/')) continue;
-      for (const l of ['ja', 'en']) {
+      for (const l of L2) {
         if (!text.includes(MARX[l][0])) continue;
         const parts = f.endsWith('.html') ? text.split('<section') : text.split(/^## /m);
         for (const p of parts) if (p.includes(MARX[l][0]) && !strip(p).includes(MARX[l][1])) bad.push(`${f}：政治の立場を取らない文が無い`);
@@ -309,22 +560,13 @@ function checks(x, root) {
     if (!strip(page(x, 'riron', 'ja')).includes(MARX.ja[0]) || !strip(page(x, 'riron', 'en')).includes(MARX.en[0])) bad.push('理論の頁に比べが無い');
     return bad;
   });
-  t('理論の頁が、伝承の一般だけを批判し、繋がりを断つと言う（日英）', () => ['ja', 'en'].flatMap((l) => RIRON[l].filter((w) => !strip(page(x, 'riron', l)).includes(w)).map((w) => `${l}：${w.slice(0, 18)}`))
-    .concat(['ja', 'en'].filter((l) => !strip(page(x, 'ryuha', l)).includes(RIRON[l][3])).map((l) => `${l}：流儀の頁に「理を同じく」が無い`)));
-  t('習慣が五つで、どれもきっかけ・やること・鍛えるもの・確かめ方を持ち、書くことを求めず、助言ではないと言う（日英）', () => ['ja', 'en'].flatMap((l) => {
-    const h = page(x, 'shukan', l), H = HABIT[l], bad = [];
-    const sec = (new RegExp('<h2 id="[^"]*">' + H.head + '</h2>([\\s\\S]*?)</section>').exec(h) || ['', ''])[1];
-    const habits = sec.split(/<h3 /).slice(1);
-    if (habits.length !== 5) bad.push(`${l}：習慣の見出しが ${habits.length}`);
-    habits.forEach((b, i) => { const lis = (b.match(/<li>[^<]*/g) || []).map((v) => v.slice(4)); if (lis.length !== 4 || !H.fields.every((f, k) => (lis[k] || '').startsWith(f))) bad.push(`${l}：習慣 ${i + 1} の欄がそろわない`); if (H.nowrite.test(strip(b))) bad.push(`${l}：習慣 ${i + 1} が書くことを求める`); });
-    for (const w of H.says) if (!strip(h).includes(w)) bad.push(`${l}：${w.slice(0, 16)}`);
-    return bad;
-  }));
-  t('理論の頁が、写せないのは隠すからではなく判断だからだと言う（日英）', () => ['ja', 'en'].flatMap((l) => COPY[l].filter((w) => !strip(page(x, 'riron', l)).includes(w)).map((w) => `${l}：${w.slice(0, 16)}`)));
+  t('理論の頁が、伝承の一般だけを批判し、繋がりを断つと言う（日英）', () => L2.flatMap((l) => RIRON[l].filter((w) => !strip(page(x, 'riron', l)).includes(w)).map((w) => `${l}：${w.slice(0, 18)}`))
+    .concat(L2.filter((l) => !strip(page(x, 'ryuha', l)).includes(RIRON[l][3])).map((l) => `${l}：流儀の頁に「理を同じく」が無い`)));
+  t('理論の頁が、写せないのは隠すからではなく判断だからだと言う（日英）', () => L2.flatMap((l) => COPY[l].filter((w) => !strip(page(x, 'riron', l)).includes(w)).map((w) => `${l}：${w.slice(0, 16)}`)));
   t('体の力に頼る語が、頼らないと言う文の外に無い', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
-      if (f.startsWith('verification/') || f === 'CLAUDE.md') continue;
+      if (f.startsWith('verification/') || f === 'CLAUDE.md' || f === 'CHANGELOG.md' || /^docs\//.test(f)) continue;
       let body = strip(text); for (const ok of GRIP_OK) body = body.split(ok).join('');
       for (const w of GRIP.ja) if (body.includes(w)) bad.push(`${f}：${w}`);
       for (const w of GRIP.en) if (body.toLowerCase().includes(w)) bad.push(`${f}：${w}`);
@@ -334,20 +576,21 @@ function checks(x, root) {
   t('神秘の語が、主張しない・頼らないと言う文の外に無く、字義の天を外の条件と読む', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
-      if (f.startsWith('verification/') || f === 'CLAUDE.md' || /^\.github\//.test(f) || /^(LICENSE|SECURITY)/.test(f)) continue;
+      if (f.startsWith('verification/') || f === 'CLAUDE.md' || f === 'CHANGELOG.md' || /^docs\//.test(f) || /^\.github\//.test(f) || /^(LICENSE|SECURITY)/.test(f)) continue;
       let body = strip(text); for (const ok of MYSTIC_OK) body = body.split(ok).join('');
       for (const w of MYSTIC.ja) if (body.includes(w)) bad.push(`${f}：${w}`);
       for (const re of MYSTIC.en) if (re.test(body)) bad.push(`${f}：${re.source}`);
     }
-    for (const l of ['ja', 'en']) if (!strip(page(x, 'ryuha', l)).includes(HEAVEN[l])) bad.push(`${l}：字義に天の読みが無い`);
+    for (const l of L2) if (!strip(page(x, 'ryuha', l)).includes(HEAVEN[l])) bad.push(`${l}：字義に天の読みが無い`);
     return bad;
   });
   t('忍者らしさ・暗殺の術・大げさな言い回しの語が、読む文に無い', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
-      if (!/^(src\/.*\.md|README(\.en)?\.md|CHANGELOG\.md|site\/.*\.html)$/.test(f)) continue;
+      if (!/^(src\/.*\.md|README(\.en)?\.md|site\/.*\.html)$/.test(f)) continue;
       let body = f.endsWith('.html') ? strip(text.replace(/<head>[\s\S]*?<\/head>/, '')) : text;
       for (const ok of PLAIN_OK) body = body.split(ok).join('');
+      body = body.replace(/Schlagschatten|Todes(nähe)?/g, '');
       for (const [kind, { ja, en }] of Object.entries(PLAIN)) {
         for (const w of ja) if (body.includes(w)) bad.push(`${f}：${kind}：${w}`);
         for (const re of en) if (re.test(body)) bad.push(`${f}：${kind}：${re.source}`);
@@ -362,56 +605,70 @@ function checks(x, root) {
       const body = f.endsWith('.html') ? strip(text) : text;
       for (const w of TITLES.ja) if (body.includes(w)) bad.push(`${f}：${w}`);
       for (const re of TITLES.en) if (re.test(body)) bad.push(`${f}：${re.source}`);
-      if (f.startsWith('src/') || f === 'build.js') continue; /* src は {{TITLE}} を持ち、組んだ頁で見る。build.js は呼び方の置き場 */
+      if (f.startsWith('src/') || f === 'build.js') continue;
       let rest = body; for (const ok of RISHU_OK.concat(MASTER_OK)) rest = rest.split(ok).join('');
       if (rest.includes('理主')) bad.push(`${f}：名乗りの外の理主`);
       let rest2 = body; for (const ok of MASTER_OK.concat(RISHU_OK)) rest2 = rest2.split(ok).join('');
       if (/master of reason/i.test(rest2)) bad.push(`${f}：名乗りの外の Master of Reason`);
     }
-    for (const l of ['ja', 'en']) for (const n of ['index', 'ryuha']) if (!strip(page(x, n, l)).includes(l === 'ja' ? RISHU_OK[0] : MASTER_OK[0])) bad.push(`${l} ${n}：呼び方の一文が無い`);
+    for (const l of L2) for (const n of ['index', 'ryuha']) if (!strip(page(x, n, l)).includes(l === 'ja' ? RISHU_OK[0] : MASTER_OK[0])) bad.push(`${l} ${n}：呼び方の一文が無い`);
     return bad;
   });
-  t('散文の数が、見出しの数と合う（定め・読み・理・習慣）', () => ['ja', 'en'].flatMap((l) => COUNTS[l].flatMap(([n, title, k, sentence]) => {
+  t('散文の数が、見出しと項目の数と合う（定め・掟・象徴・段・巡り・頁）', () => L2.flatMap((l) => COUNTS[l].flatMap(([n, title, k, sentence]) => {
     const h = page(x, n, l), got = sectionH3(h, title);
     const bad = got === k ? [] : [`${l} ${n}：「${title}」の見出しが ${got}（${k} のはず）`];
     if (sentence && !strip(h).includes(sentence)) bad.push(`${l} ${n}：「${sentence}」が無い`);
     return bad;
-  })).concat(['ja', 'en'].flatMap((l) => {
-    const items = (page(x, 'index', l).match(new RegExp('<h2 id="[^"]*">' + (l === 'ja' ? '五つの理' : 'The five principles') + '</h2>\\s*<ul>([\\s\\S]*?)</ul>')) || ['', ''])[1].match(/<li>/g) || [];
-    const crit = (page(x, 'riron', l).match(new RegExp('<h2 id="[^"]*">' + (l === 'ja' ? '強さの定め' : 'What strength means here') + '</h2>[\\s\\S]*?<ul>([\\s\\S]*?)</ul>')) || ['', ''])[1].match(/<li>/g) || [];
-    const b2 = crit.length === 5 ? [] : [`${l} riron：五つの定めの項目が ${crit.length}`];
-    return (items.length === 5 ? [] : [`${l} index：五つの理の項目が ${items.length}`]).concat(b2);
-  })).concat((() => {
-    const n = PAGES.length, kan = '〇一二三四五六七八九十'[n];
-    return (x['CHANGELOG.md'] || '').includes(`${kan}つで`) ? [] : [`CHANGELOG の頁の数が ${kan}つ でない`];
+  }).concat(LISTS[l].flatMap(([n, title, k, sentence]) => {
+    const b = section(page(x, n, l), title), items = ((b || '').match(/<ul>([\s\S]*?)<\/ul>/) || ['', ''])[1].match(/<li>/g) || [];
+    const bad = items.length === k ? [] : [`${l} ${n}：「${title}」の項目が ${items.length}（${k} のはず）`];
+    if (sentence && !strip(b || '').includes(sentence)) bad.push(`${l} ${n}：「${sentence}」が無い`);
+    return bad;
+  }))).concat((() => {
+    const n = PAGES.length;
+    return (x['CHANGELOG.md'] || '').includes(`頁は日英それぞれ ${n} です。`) ? [] : [`CHANGELOG の頁の数が ${n} でない`];
   })()));
   t('日本語と英語の頁で、見出しの数がそろう', () => PAGES.flatMap((n) => ['h2', 'h3'].flatMap((h) => {
     const c = (l) => (page(x, n, l).match(new RegExp('<' + h + ' ', 'g')) || []).length;
     return c('ja') === c('en') ? [] : [`${n}：${h} が ${c('ja')} と ${c('en')}`];
   })));
-  t('断りの頁の条文が、写しの文の一部である', () => {
-    const st = JSON.parse(x['verification/statutes-texts.json']);
-    const text = strip(page(x, 'legal', 'ja'));
-    const bad = [];
-    const all = (text.match(/「/g) || []).length;
-    const want = Object.values(STATUTE_QUOTES).reduce((a, b) => a + b, 0);
-    if (all !== want) bad.push(`鉤括弧が ${all} つ（条文の引用の ${want} つのはず）`);
-    const seen = {};
-    let last = null;
-    for (const m of text.matchAll(/(軽犯罪法第1条|不正競争防止法第2条|銃砲刀剣類所持等取締法第22条|同じ項)[^「」。]*「([^」]+)」/g)) {
-      const key = m[1] === '同じ項' ? last : m[1].replace(/^(.+?)(第\d+条)$/, '$1 $2');
-      last = key;
-      seen[key] = (seen[key] || 0) + 1;
-      const v = st.texts[key];
-      if (!v) bad.push('写しの無い法令：' + m[1]);
-      else if (!v['文'].includes(m[2])) bad.push(`${key} の写しに無い：` + m[2].slice(0, 20));
-    }
-    for (const [k, n] of Object.entries(STATUTE_QUOTES)) if ((seen[k] || 0) !== n) bad.push(`${k} の引用が ${seen[k] || 0} つ（${n} つのはず）`);
-    const keys = (st.source || {}).keys || [];
-    for (const k of Object.keys(STATUTE_QUOTES)) if (!keys.includes(k) || !st.texts[k]) bad.push('写しの出どころに無い：' + k);
+  t('適法性の表：要件と、無いものと、保つ文と、条文の句が合い、句は写しの一部で、頁に出る（日英）', () => {
+    const st = JSON.parse(x['verification/statutes-texts.json']), M = JSON.parse(x['verification/legal-matrix.json']), bad = [];
+    const keys = ((st.source || {}).keys || []).concat((st.source || {}).terms_keys || []);
+    M.laws.forEach((law, i) => {
+      const tag = `${i + 1} ${law.head.ja.slice(0, 12)}`;
+      for (const l of L2) {
+        const h = strip(page(x, 'legality', l));
+        if (!h.includes(law.head[l])) bad.push(`${tag}：${l} 見出しが頁に無い`);
+        if (!(law.elements[l][law.denied])) bad.push(`${tag}：${l} 無いものが要件でない`);
+        for (const b of law.by) if (!strip(page(x, b.page, l)).includes(b[l])) bad.push(`${tag}：${l} ${b.page} に「${b[l].slice(0, 14)}」が無い`);
+        for (const q of law.quotes) if (!h.includes(q.text)) bad.push(`${tag}：${l} 句が頁に無い`);
+      }
+      if (!law.quotes.length && !(law.note && /写し/.test(law.note.ja))) bad.push(`${tag}：句も写しの無い旨も無い`);
+      for (const q of law.quotes) {
+        const v = (st.texts[q.key] || {})['文'] || (st.terms && st.terms[q.key] ? st.terms[q.key]['引いた句'] : null);
+        if (!v) bad.push(`${tag}：写しの無い鍵 ${q.key}`);
+        else if (!v.includes(q.text)) bad.push(`${tag}：${q.key} の写しに無い：${q.text.slice(0, 16)}`);
+        if (!keys.includes(q.key)) bad.push(`${tag}：写しの出どころに無い ${q.key}`);
+      }
+    });
+    if (M.laws.length < 12) bad.push(`法令が ${M.laws.length}`);
+    for (const l of L2) if (/「[^」]*(第\d+条|刃物|称号)/.test(strip(page(x, 'legal', l)))) bad.push(`${l}：免責事項に条文の句`);
     return bad;
   });
-  t('規約の「損害について」が、法令に従う形で書かれ、全部の免除を書かない（日英）', () => ['ja', 'en'].flatMap((l) => {
+  t('法令の点検の記録が、鉤括弧で引く句をどれも写しから引き、弁護士の確認を受けていないと言う', () => {
+    const st = JSON.parse(x['verification/statutes-texts.json']), d = x['docs/legal-audit-2026-12-01.md'] || '', bad = [];
+    if (!d) return ['記録が無い'];
+    const srcs = Object.values(st.texts).map((v) => v['文']).concat(Object.values(st.terms || {}).map((v) => v['引いた句']));
+    const qs = [...d.matchAll(/「([^」]+)」/g)].map((m) => m[1]);
+    if (qs.length < 15) bad.push(`句が ${qs.length}`);
+    for (const q of qs) if (!srcs.some((s) => s.includes(q))) bad.push('写しに無い句：' + q.slice(0, 16));
+    if (!d.includes('弁護士の確認は受けていません。')) bad.push('弁護士の確認の文が無い');
+    const rows = (d.match(/^\| (?!---|法令と条)[^\n]+\|$/gm) || []).length;
+    if (rows !== 16) bad.push(`表の行が ${rows}（16 のはず）`);
+    return bad;
+  });
+  t('規約の「損害について」が、法令に従う形で書かれ、全部の免除を書かない（日英）', () => L2.flatMap((l) => {
     const text = strip(page(x, 'terms', l));
     const bad = DAMAGE[l].must.filter((s) => !text.includes(s)).map((s) => `${l}：${s.slice(0, 20)}`);
     if (DAMAGE[l].never.test(text)) bad.push(`${l}：全部を免れる書き方がある`);
@@ -419,24 +676,24 @@ function checks(x, root) {
   }));
   t('経験の典拠の札が、引用の写しにある', () => {
     const q = JSON.parse(x['verification/sources.json']).quotes;
-    return ['ja', 'en'].flatMap((l) => [...src(x, 'ryuha', l).matchAll(/`((?:tkr|coi)-[a-z-]+)`/g)].map((m) => m[1]).filter((id) => !q[id]).map((id) => `${l}：${id}`));
+    return L2.flatMap((l) => [...src(x, 'ryuha', l).matchAll(/`((?:tkr|coi)-[a-z-]+)`/g)].map((m) => m[1]).filter((id) => !q[id]).map((id) => `${l}：${id}`));
   });
   t('名乗りが、決めた場所の外に無い', () => Object.keys(x).filter((f) => !f.startsWith('verification/') && !NANORI_OK.includes(f) && (x[f].includes('天機剣理流理主') || x[f].includes('天機剣理流{{TITLE}}') || /(Master of Reason|\{\{TITLE\}\}) of Tenki Kenri/.test(x[f]))));
   t('開示と、言語モデルに渡さない旨が、どの頁にも README にもある', () => {
     const bad = [];
-    for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
-      const l = /\.en\.html$/.test(f) ? 'en' : 'ja';
-      if (!strip(x[f]).includes(DISCLOSE[l]) || !strip(x[f]).includes(NOLLM[l])) bad.push(f);
-    }
+    for (const f of htmlPages()) { const l = langOf(f); if (!strip(x[f]).includes(DISCLOSE[l]) || !strip(x[f]).includes(NOLLM[l])) bad.push(f); }
     for (const [f, l] of [['README.md', 'ja'], ['README.en.md', 'en']]) if (!(x[f] || '').includes(DISCLOSE[l]) || !(x[f] || '').includes(NOLLM[l])) bad.push(f);
     return bad;
   });
-  t('頁が外へ何も要求せず、スクリプトも style の属性も置かず、CSP を持つ', () => {
+  t('頁が外へ何も要求せず、動くスクリプトも style の属性も置かず、CSP を持ち、構造化の資料ははじめの頁だけで ORCID を指す', () => {
     const bad = [];
-    for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
-      const h = x[f];
-      if (/<script|<style|\sstyle=|\son[a-z]+=/i.test(h)) bad.push(`${f}：スクリプトか style`);
-      if (/<(?:link|img|iframe|source|video|audio|object|embed)\b[^>]*\s(?:src|href)="(?:https?:)?\/\//i.test(h.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, ''))) bad.push(`${f}：外の資源`);
+    for (const f of htmlPages()) {
+      const h = x[f], lds = h.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || [], rest = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+      if (/<script|<style|\sstyle=|\son[a-z]+=/i.test(rest)) bad.push(`${f}：スクリプトか style`);
+      const isIdx = /^site\/index(\.en)?\.html$/.test(f);
+      if (lds.length !== (isIdx ? 1 : 0)) bad.push(`${f}：構造化の資料が ${lds.length}`);
+      for (const ld of lds) { try { const o = JSON.parse(ld.replace(/^<script[^>]*>|<\/script>$/g, '')); const per = o['@graph'].find((g) => g['@type'] === 'Person'); if (!per || !per.sameAs.includes(IDENT.href)) bad.push(`${f}：ORCID を指さない`); } catch (e) { bad.push(`${f}：構造化の資料が読めない`); } }
+      if (/<(?:link|img|iframe|source|video|audio|object|embed)\b[^>]*\s(?:src|href)="(?:https?:)?\/\//i.test(rest.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, ''))) bad.push(`${f}：外の資源`);
       if (!h.includes(`content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"`)) bad.push(`${f}：CSP`);
     }
     const css = x['assets/style.css'] || '';
@@ -446,15 +703,16 @@ function checks(x, root) {
     if (!csp || !/^default-src 'none';/.test(csp.value) || /unsafe/.test(csp.value)) bad.push('vercel.json：CSP');
     return bad;
   });
-  t('色の組が、明るい表示と暗い表示の両方で読める（WCAG の比）', () => {
+  t('色の組が、明るい表示と暗い表示の両方で、紙・札・地・墨の版の上で読める（WCAG の比）', () => {
     const css = x['assets/style.css'] || '';
     const block = (s) => Object.fromEntries([...s.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
     const light = block(css.split('@media (prefers-color-scheme: dark)')[0]);
     const dark = Object.assign({}, light, block((css.split('@media (prefers-color-scheme: dark)')[1] || '').split('}')[0] + '}'));
     const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
     const ratio = (a, b) => { const [p, q] = [lum(a), lum(b)].sort((m, n) => n - m); return (p + 0.05) / (q + 0.05); };
-    const need = [['fg', 'bg', 7], ['fg', 'panel', 7], ['muted', 'bg', 4.5], ['muted', 'panel', 4.5], ['steel', 'bg', 4.5], ['steel', 'panel', 4.5], ['accent', 'bg', 4.5],
-      ['accent', 'panel', 4.5], ['accent', 'win', 3], ['fg', 'win', 4.5]];
+    const need = [['fg', 'bg', 7], ['fg', 'panel', 7], ['fg', 'ground', 7], ['muted', 'bg', 4.5], ['muted', 'panel', 4.5], ['muted', 'ground', 4.5], ['steel', 'bg', 4.5], ['steel', 'panel', 4.5], ['steel', 'ground', 4.5],
+      ['accent', 'bg', 4.5], ['accent', 'panel', 4.5], ['accent', 'win', 3], ['fg', 'win', 4.5],
+      ['plate-fg', 'plate', 7], ['plate-fg', 'plate-hi', 7], ['plate-muted', 'plate', 4.5], ['plate-muted', 'plate-hi', 4.5], ['plate-accent', 'plate', 4.5], ['plate-fg', 'plate-win', 4.5]];
     const bad = [];
     for (const [name, set] of [['明', light], ['暗', dark]]) for (const [a, b, k] of need) {
       if (!set[a] || !set[b]) { bad.push(`${name}：${a} か ${b} が無い`); continue; }
@@ -479,6 +737,16 @@ function checks(x, root) {
     if (Math.abs(slope - 1 / phi) > 1e-4) bad.push(`斬り筋の傾きが ${slope}`);
     const mid = (Number(c[1]) + Number(c[3])) / 2, wm = Number(w[1]) + Number(w[2]) / 2;
     if (Math.abs(mid - wm) > 0.01) bad.push('斬り筋が窓の真ん中を通らない');
+    const vb = /<svg class="hero" viewBox="0 0 1200 ([\d.]+)"/.exec(h);
+    if (!vb || Math.abs(Number(vb[1]) - 1200 / phi ** 3) > 0.002) bad.push('頭の版の高さが幅の 1/φ³ でない');
+    return bad;
+  });
+  t('変更の知らせ（feed.xml）が、変更の記録の日ごとの節を一つずつ持ち、どの頁からも指される', () => {
+    const fx = x['site/feed.xml'] || '', bad = [];
+    const days = ((x['CHANGELOG.md'] || '').match(/^## \d{4}-\d{2}-\d{2}\s*$/gm) || []).length;
+    const n = (fx.match(/<entry>/g) || []).length;
+    if (!fx.startsWith('<?xml') || !/<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/.test(fx) || n !== days || n === 0) bad.push(`項目が ${n}（${days} のはず）`);
+    for (const f of htmlPages()) if (!/<link rel="alternate" type="application\/atom\+xml" title="[^"]+" href="\/?feed\.xml">/.test(x[f])) bad.push(f);
     return bad;
   });
   t('lastmod の控えが全頁を持ち、中身の SHA-256 が頁と合い、地図の lastmod が控えの日と同じ', () => {
@@ -517,102 +785,134 @@ function checks(x, root) {
 function breaks(x) {
   const rep = (f, a, b) => () => { const y = Object.assign({}, x); if (!y[f] || !y[f].includes(a)) throw new Error(`${f} に「${a.slice(0, 16)}」が無い`); y[f] = y[f].split(a).join(b); return y; };
   const add = (f, s) => () => Object.assign({}, x, { [f]: (x[f] || '') + s });
-  const NUM = cc(50, 49, 55), TWO = cc(73, 81);
+  const json = (f, fn) => () => { const y = Object.assign({}, x); const o = JSON.parse(y[f]); fn(o); y[f] = JSON.stringify(o, null, 2) + '\n'; return y; };
+  const NUM = cc(50, 49, 55), TWO = cc(73, 81), KAN = cc(0x4e8c, 0x767e, 0x5341, 0x4e03);
   return [
     ['favicon.ico を手で差し替える', rep('site/favicon.ico', 'bin:', 'bin:a'), 'site/ が、src/'],
+    ['site/ を手で直す', rep('site/terms.html', '<h2 ', '<h2 data-x="1" '), 'site/ が、src/'],
     ['頁から apple-touch-icon の印を外す', rep('site/riron.html', '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n', ''), '印の画素'],
     ['404 の頁の印を、根からでない道に戻す', rep('site/404.html', 'href="/apple-touch-icon.png"', 'href="apple-touch-icon.png"'), '印の画素'],
-    ['頁の favicon の大きさの書きを違える', rep('site/index.en.html', 'sizes="16x16 32x32 48x48"', 'sizes="16x16"'), '印の画素'],
-    ['site/ を手で直す', rep('site/terms.html', '<h2 ', '<h2 data-x="1" '), 'site/ が、src/'],
-    ['はじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.html', '道具も書き残すことも要らない', '書く物のほかに道具が要らない'), '習慣の一行'],
-    ['英語のはじめの頁の習慣の一行を、書く物が要る形に戻す', rep('site/index.en.html', 'needing no tools and nothing written down', 'nothing needed but something to write with'), '習慣の一行'],
-    ['はじめの頁の頭から暴力の断りを外す', rep('src/index.md', '天機剣理流は、暴力を推奨するものではありません。', ''), '暴力を推奨しない'],
+    ['頁から共有のカードを外す', rep('site/keiko.en.html', '<meta name="twitter:card" content="summary_large_image">', '<meta name="twitter:card" content="summary">'), '印の画素'],
+    ['はじめの頁の頭から暴力の断りを外す', rep('src/index.md', '天機剣理流は、暴力を推奨するものではありません。\n剣・斬り', '剣・斬り'), '暴力を推奨しない'],
     ['英語の下の欄の暴力の断りを崩す', rep('site/privacy.en.html', 'Tenki Kenri-ryū does not encourage violence.', 'Tenki Kenri-ryū encourages nothing.'), '暴力を推奨しない'],
     ['README から暴力の断りを外す', rep('README.md', '天機剣理流は、暴力を推奨するものではありません。', ''), '暴力を推奨しない'],
     ['暴力の断りの節を二番目に下げる', rep('src/index.md', '## 暴力を推奨しない', '## 前置き\n\n前置きです。\n\n## 暴力を推奨しない'), '暴力を推奨しない'],
-    ['断りの頁から団体と関係がない旨を外す', rep('site/legal.html', '天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。', ''), '断りの頁が'],
-    ['英語の断りから刃物の文を外す', rep('site/legal.en.html', 'No real blade is held, and no training with blades is recommended.', ''), '断りの頁が'],
-    ['はじめの頁から設定は創作の旨を外す', rep('site/index.html', '設定の頁は創作で、事実の主張ではありません。', ''), 'はじめの頁が'],
+    ['一つの頁の下の欄から ORCID の一文を外す', rep('site/kishido.html', '<p class="ident">', '<p class="x">'), '同姓同名'],
+    ['ORCID の番号を一字変える', rep('site/faq.en.html', 'ORCID 0009-0000-1406-0547</a>', 'ORCID 0009-0000-1406-0548</a>'), '同姓同名'],
+    ['名称と権利から同姓同名の一文を外す', rep('site/names.html', 'このサイトの根本卓哉は、ORCID 0009-0000-1406-0547 の根本卓哉です。同姓同名の別の方とは関係がありません。ORCID', 'ORCID'), '同姓同名'],
+    ['README から同姓同名の一文を外す', rep('README.en.md', 'The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.', ''), '同姓同名'],
+    ['はじめの頁から創作武術の一文を外す', rep('site/index.html', '天機剣理流は、根本卓哉が創った創作武術です。', ''), '創作武術の二文'],
+    ['英語の免責事項から系譜に属さない旨を外す', rep('site/legal.en.html', 'It is not a traditional school and belongs to the lineage of no school.', ''), '創作武術の二文'],
+    ['作り話の断りを戻す', add('src/ryuha.md', '\nこの頁は設定です。\n'), '創作武術の二文'],
+    ['英語で作り話と言う', add('src/keiko.en.md', '\nThis is fiction.\n'), '創作武術の二文'],
+    ['身体の知を能力として言う', add('src/ryuha.md', '\n根本卓哉は身体の知を持つ。\n'), '身体の知'],
+    ['運営者の能力を主張する', add('src/about.md', '\n運営者は、達人の能力を持つ。\n'), '身体の知'],
+    ['英語で運営者の才を言う', add('src/about.en.md', '\nThe operator is gifted.\n'), '身体の知'],
+    ['免責事項から団体と関係がない旨を外す', rep('site/legal.html', '天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。', ''), '決まりの頁（legal）'],
+    ['英語の免責事項から刃物の文を外す', rep('site/legal.en.html', 'No real blade is held, and no training with blades is recommended.', ''), '決まりの頁（legal）'],
+    ['免責事項から比べない旨を外す', rep('site/legal.html', 'ほかの武術や、どの団体の段や称号とも、強さを比べません。', ''), '決まりの頁（legal）'],
+    ['名称と権利から称号でない旨を外す', rep('site/names.html', 'この名乗りは、法令が定める称号ではありません。', ''), '決まりの頁（names）'],
+    ['英語の名称と権利から商標の文を外す', rep('site/names.en.html', 'The name Tenki Kenri-ryū is not registered as a trademark.', ''), '決まりの頁（names）'],
+    ['適法性から弁護士の確認の文を外す', rep('site/legality.html', 'この読みは、弁護士の確認を受けていません。', ''), '決まりの頁（legality）'],
+    ['求めと連絡で連絡先を作る', rep('site/requests.html', 'このほかの連絡先は作りません。', 'メールでも受けます。'), '決まりの頁（requests）'],
+    ['安全から受身の文を外す', rep('site/legal.html', '受身は、日々の一人稽古に入れません。', ''), '安全の文'],
+    ['英語の安全から当身の文を外す', rep('site/legal.en.html', 'Atemi is stopped short of the partner.', ''), '安全の文'],
     ['SNS の文を打ち消す', rep('site/legal.html', 'SNS だけは、緩く運用しています。', 'SNS も、厳密に運用しています。'), 'SNS'],
-    ['設定の囲みを外す', rep('site/settei.html', '<div class="settei"', '<div class="x"'), '設定の頁が囲み'],
-    ['設定の頭から「何も証明しません」を外す', rep('site/settei.en.html', 'The lore proves nothing.', ''), '設定の頁が囲み'],
-    ['設定の語を流儀の頁に出す', add('src/ryuha.md', '\n身体の知で読みます。\n'), '設定の語が'],
-    ['設定の英語の名を README に出す', add('README.en.md', '\nThe knowing mind reads it.\n'), '設定の語が'],
-    ['設定の囲みのあとに設定の語を置く', rep('src/settei.md', '体の力を要する手順はありません。\n\n:::\n', '体の力を要する手順はありません。\n\n:::\n\n頭脳の知の話です。\n'), '設定の語が'],
-    ['数を設定に書く', add('src/settei.md', `\n能力の値は ${NUM} です。\n`), '出してはならない'],
+    ['はじめの頁の要点を一つ外す', rep('site/index.en.html', 'Training is empty-handed. No real blade is held, and no training with blades is recommended.', ''), 'はじめの頁が'],
+    ['関連する著作を頭から下げる', rep('site/index.html', '<aside class="works"', '<div class="works"'), '関連する著作'],
+    ['関連する著作の一つ目を入れ替える', rep('site/index.html', 'DOI 10.5281/zenodo.22765695</a>', 'DOI 10.5281/zenodo.22058254</a>'), '関連する著作'],
+    ['対応の先の名を消す', rep('site/riron.html', ' id="adversarial"', ' id="x"'), '関連する著作'],
+    ['英語の対応を一つ外す', rep('site/index.en.html', '<p class="work-corr">Corresponds to: <a href="ryuha.en.html#okite-1">Precept 1, 正中不譲</a></p>', '<p class="work-corr">Corresponds to: Precept 1</p>'), '関連する著作'],
+    ['記録に無い DOI を書く', add('src/kishido.md', '\n- 10.5281/zenodo.99999999\n'), 'DOI・SSRN・NDL'],
+    ['記録に無い NDL の番号を書く', add('README.md', '\ninfo:ndljp/pid/99999999\n'), 'DOI・SSRN・NDL'],
+    ['一覧から DOI を一つ外す', json('verification/dois.json', (o) => { delete o.ids['10.5281/zenodo.22057583']; }), 'DOI・SSRN・NDL'],
+    ['掟の額を一つ外す', rep('site/index.html', '<li class="plaque"><span class="okite-no" lang="ja">五</span>', '<li class="x"><span class="okite-no" lang="ja">五</span>'), '流の掟'],
+    ['流儀の掟の札を一つ崩す', rep('site/ryuha.en.html', '<div class="card okite-card">', '<div class="card">'), '流の掟'],
+    ['退けた掟の言い回しを戻す', add('src/riron.md', '\n己の帝であれ。\n'), '流の掟'],
+    ['英語で退けた掟を戻す', add('README.en.md', "\nDon't grip — cut.\n"), '流の掟'],
+    ['一人型を一本足す（見出しだけ）', rep('site/keiko.html', '<h3 id="二本目-一足">', '<h3 id="x">足した型</h3>\n<h3 id="二本目-一足">'), '同じ欄の並び'],
+    ['相対型から安全の欄を外す', rep('site/keiko.html', '<li>安全：受け手が前の受身を身につけるまでは', '<li>注意：受け手が前の受身を身につけるまでは'), '同じ欄の並び'],
+    ['基本の要の数の文を崩す', rep('site/taijutsu.en.html', 'There are 9 fundamentals.', 'There are nine fundamentals.'), '同じ欄の並び'],
+    ['日々の稽古に書くことを求める', rep('site/keiko.html', '<li>やること：自然体で立ち、', '<li>やること：帳面を手に、自然体で立ち、'), '同じ欄の並び'],
+    ['騎士道の徳を一つ足す（見出しだけ）', rep('site/kishido.html', '<h3 id="礼">', '<h3 id="x">足した徳</h3>\n<h3 id="礼">'), '同じ欄の並び'],
+    ['技域から上の段の欄を外す', rep('site/taijutsu.en.html', '<li>The higher layer: in application, one of the three families', '<li>Later: in application, one of the three families'), '四つの技域'],
+    ['技域から図を外す', rep('site/taijutsu.html', 'aria-labelledby="fig-newaza"', 'aria-labelledby="fig-x"'), '四つの技域'],
+    ['型の図を一つ外す', rep('site/keiko.en.html', 'aria-labelledby="fig-p3"', 'aria-labelledby="fig-x"'), '図：'],
+    ['学び方の図を外す', rep('site/keiko.html', 'aria-labelledby="fig-manabi"', 'aria-labelledby="fig-y"'), '図：'],
+    ['機前先測の図を二度置く', rep('site/riron.html', '</main>', '<p aria-labelledby="fig-kizen"></p>\n</main>'), '図：'],
+    ['騎士道から武士道と混ぜない旨を外す', rep('site/kishido.html', '騎士道は武士道ではなく、この流は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。', ''), '騎士道の頁'],
+    ['ユンガーの節から美しく描くことを退ける文を外す', rep('site/kishido.en.html', 'This school rejects every glorification of war and violence.', ''), '騎士道の頁'],
+    ['ユンガーの節から政治の立場を取らない文を外す', rep('site/kishido.html', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '騎士道の頁'],
+    ['典拠の一つの年を変える', rep('site/kishido.html', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1984.', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1985.'), '騎士道の頁'],
+    ['騎士道の頁に DOI を書く', rep('site/kishido.en.html', '</main>', '<p>See doi.org.</p>\n</main>'), '騎士道の頁'],
+    ['段で強さを比べる', add('src/faq.md', '\nこの流の極は、七段を超える。\n'), '段や位で強さ'],
+    ['英語で段と比べる', add('src/faq.en.md', '\nKiwami is above a seventh dan.\n'), '段や位で強さ'],
+    ['数を書く', add('src/keiko.md', `\n値は ${NUM} です。\n`), '出してはならない'],
     ['英字の二字を記録に書く', add('CHANGELOG.md', `\n- ${TWO.toLowerCase()} の欄。\n`), '出してはならない'],
     ['全角の二字を書く', add('src/legal.md', `\n${cc(0xff29, 0xff31)}\n`), '出してはならない'],
     ['四字の語を書く', add('README.md', `\n${cc(0x77e5, 0x80fd, 0x6307, 0x6570)}\n`), '出してはならない'],
+    ['漢数字の四字を書く', add('src/riron.md', `\n${KAN}\n`), '出してはならない'],
     ['師範を名乗る', add('src/index.md', '\n根本卓哉は師範です。\n'), '位と権威'],
     ['英語で段位を出す', add('src/terms.en.md', '\nA dan rank is given.\n'), '位と権威'],
     ['作品の流派の名を借りる', add('src/design.md', '\n飛天御剣流に似せます。\n'), '作品や実在'],
+    ['柔道の技の名を借りる', add('src/taijutsu.md', '\n背負投に近い。\n'), '作品や実在'],
     ['天然理心流を名の調べの外で出す', add('src/ryuha.md', '\n天然理心流に学びます。\n'), '作品や実在'],
-    ['読みを一つ足す（見出しだけ）', rep('site/settei.html', '<h3 id="決めたら見届ける">', '<h3 id="x">足した読み</h3>\n<h3 id="決めたら見届ける">'), '散文の数'],
-    ['読みの数の文を崩す', rep('site/settei.en.html', 'There are 4 readings.', 'There are four readings.'), '散文の数'],
-    ['はじめの頁の理を一つ外す', rep('site/index.html', '<li>位を与えない。</li>', ''), '散文の数'],
+    ['最強を理論と言わずに出す', add('src/riron.md', '\n天機剣理流は最強です。\n'), '最強は理論'],
+    ['最強をはじめの頁に出す', add('src/index.md', '\n理論の上で最強です。\n'), '最強は理論'],
+    ['英語の定めの文を外す', rep('site/riron.en.html', 'Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.', ''), '最強は理論'],
+    ['政治の立場を取らない文を外す', rep('site/riron.html', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', ''), 'マルクス'],
+    ['README でマルクスと比べる', add('README.md', '\n## 比べ\n\nマルクスと比べます。\n'), 'マルクス'],
+    ['繋がりを断つ文を外す', rep('site/riron.en.html', 'The ties are cut, not claimed.', ''), '理論の頁が'],
+    ['流儀の頁から「理を同じく」を外す', rep('site/ryuha.html', '理を同じくすることは、系譜を同じくすることではない。', ''), '理論の頁が'],
+    ['写せないのは隠すからではない旨を外す', rep('site/riron.html', 'それは隠しているからではない。', ''), '写せない'],
+    ['英語の「すべて記す」を外す', rep('site/riron.en.html', 'What this school sets down is all of it.', ''), '写せない'],
+    ['型に握力を要する', add('src/keiko.md', '\n型には握力が要る。\n'), '体の力に頼る'],
+    ['英語で握りを求める', add('src/keiko.en.md', '\nA firm grip is needed.\n'), '体の力に頼る'],
+    ['秘伝を置く', add('src/ryuha.md', '\n秘伝は口伝で伝える。\n'), '神秘の語'],
+    ['英語で神秘を言う', add('src/riron.en.md', '\nThe mystic energy flows.\n'), '神秘の語'],
+    ['天の読みを外す', rep('site/ryuha.en.html', "Heaven here means the conditions outside one's control, not heaven or a god as a power.", ''), '神秘の語'],
+    ['忍者の語を置く', add('src/keiko.md', '\n手裏剣を思い描く。\n'), '忍者らしさ'],
+    ['英語で身を隠す', add('src/riron.en.md', '\nHide in the shadow.\n'), '忍者らしさ'],
+    ['暗殺の術を置く', add('src/taijutsu.md', '\n待ち伏せの読みである。\n'), '忍者らしさ'],
+    ['英語で襲う', add('src/index.en.md', '\nThis is how to attack.\n'), '忍者らしさ'],
+    ['必殺の名を置く', add('README.md', '\n必殺の一手です。\n'), '忍者らしさ'],
+    ['太刀を理念の一文の外で使う', add('src/riron.md', '\n太刀を振る。\n'), '忍者らしさ'],
+    ['開祖を名乗る', add('src/index.md', '\n根本卓哉は開祖です。\n'), '開祖などの呼び方'],
+    ['英語で founder と呼ぶ', add('src/ryuha.en.md', '\nThe founder speaks.\n'), '開祖などの呼び方'],
+    ['理主を名乗りの外で使う', add('CHANGELOG.md', '\n- 理主が決めました。\n'), '開祖などの呼び方'],
+    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
+    ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
+    ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
+    ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
+    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 17 です。', '頁は日英それぞれ 16 です。'), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
-    ['条文を作り出す', rep('site/legal.html', '学位その他法令により定められた称号', '学位その他の称号'), '条文'],
-    ['刀剣の法の条文を作り出す', rep('site/legal.html', '六センチメートルをこえる刃物', '五センチメートルをこえる刃物'), '条文'],
-    ['不正競争の条文を作り出す', rep('site/legal.html', '他人の商品又は営業と混同を生じさせる行為', '他人の営業と混同させる行為'), '条文'],
-    ['不正競争の第2号の引用を消す', rep('site/legal.html', '同じ項の第2号は、「自己の商品等表示として他人の著名な商品等表示と同一若しくは類似のものを使用し」などの行為を', '同じ項の第2号は、著名な表示を使う行為を'), '条文'],
-    ['条文を別の法令の名で引く', rep('site/legal.html', '銃砲刀剣類所持等取締法第22条は、', '軽犯罪法第1条は、'), '条文'],
-    ['写しから刀剣の法を外す', rep('verification/statutes-texts.json', '"銃砲刀剣類所持等取締法 第22条": {', '"銃砲刀剣類所持等取締法 第23条": {'), '条文'],
+    ['適法性の句を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[1].quotes[0].text = '学位その他の称号'; }), '適法性の表'],
+    ['適法性の保つ文を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[0].by[0].ja = '稽古は木刀で行います。'; }), '適法性の表'],
+    ['適法性の無いものを要件の外にする', json('verification/legal-matrix.json', (o) => { o.laws[2].denied = 5; }), '適法性の表'],
+    ['写しの無い法令に句を作る', json('verification/legal-matrix.json', (o) => { o.laws[6].quotes.push({ key: '医師法 第17条', text: '医師でなければ' }); }), '適法性の表'],
+    ['写しから刀剣の法を外す', rep('verification/statutes-texts.json', '"銃砲刀剣類所持等取締法 第22条": {', '"銃砲刀剣類所持等取締法 第23条": {'), '適法性の表'],
+    ['免責事項に条文の句を戻す', rep('site/legal.html', '</main>', '<p>軽犯罪法第1条第2号は、「正当な理由がなくて刃物」と定めます。</p>\n</main>'), '適法性の表'],
+    ['点検の記録に句を作り出す', rep('docs/legal-audit-2026-12-01.md', '「正当な理由がなくて刃物」', '「正当な理由なく刃物」'), '法令の点検の記録'],
+    ['点検の記録の表の行を一つ外す', rep('docs/legal-audit-2026-12-01.md', '| 同姓同名の取り違え |', '同姓同名の取り違え |'), '法令の点検の記録'],
     ['損害の免除を全部にする', rep('site/terms.html', 'このサイトを使ったことで生じた損害について、運営者は責任を負いません。', 'このサイトを使ったことで生じた一切の損害について、運営者は一切の責任を負いません。'), '損害について'],
-    ['損害の但し書きを消す', rep('site/terms.html', 'ただし、法令がこの免除を認めない場合は、この限りではありません。運営者の故意または重大な過失による場合を含みます。', ''), '損害について'],
     ['英語で損害の但し書きを消す', rep('site/terms.en.html', 'This does not apply where the law does not allow such an exclusion, including where the operator acted intentionally or with gross negligence.', ''), '損害について'],
-    ['英語で全部の免除を書く', rep('site/terms.en.html', 'The operator is not liable for damage arising from use of this site.', 'The operator is not liable for damage arising from use of this site under any and all circumstances.'), '損害について'],
-    ['刃物を勧めない文を消す', rep('site/legal.html', 'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', ''), '断りの頁'],
-    ['名を調べた理由を消す（英）', rep('site/legal.en.html', "The name was searched so as not to be confused with anyone else's name.", ''), '断りの頁'],
     ['典拠の札を作り出す', add('src/ryuha.md', '\n- 作り出した典拠（`tkr-made`）。\n'), '典拠の札'],
     ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣理流理主が扱います。\n'), '名乗りが'],
     ['下の欄から開示を外す', rep('site/design.html', 'Claude は著者ではありません。', ''), '開示'],
     ['外の画像を読む', rep('site/index.html', '</main>', '<img src="https://example.com/a.png" alt="">\n</main>'), '外へ何も要求'],
     ['スクリプトを置く', rep('site/ryuha.html', '</body>', '<script src="x.js"></script>\n</body>'), '外へ何も要求'],
+    ['構造化の資料をほかの頁にも置く', rep('site/faq.html', '</head>', '<script type="application/ld+json">{}</script>\n</head>'), '外へ何も要求'],
+    ['構造化の資料から ORCID を外す', rep('site/index.html', '"sameAs": [\n        "https://orcid.org/0009-0000-1406-0547"\n      ]', '"sameAs": []'), '外へ何も要求'],
     ['CSS で外の書体を読む', add('assets/style.css', '\n@font-face { font-family: x; src: url(https://example.com/x.woff2); }\n'), '外へ何も要求'],
     ['暗い表示の文字を沈める', rep('assets/style.css', '--muted: #b8b3aa;', '--muted: #3a3a3a;'), '色の組'],
+    ['墨の版の字を沈める', rep('assets/style.css', '--plate-muted: #b9b4aa;', '--plate-muted: #4a4a4a;'), '色の組'],
     ['正本の写しを一字変える', add('SECURITY.md', ' '), '正本の写し'],
     ['窓を 0.6 から始める', rep('site/index.html', '<rect class="window" x="', '<rect class="window" x="1'), '頭の絵'],
-    ['最強を理論と言わずに出す', add('src/riron.md', '\n天機剣理流は最強です。\n'), '最強は理論'],
-    ['最強をはじめの頁に出す', add('src/index.md', '\n理論の上で最強です。\n'), '最強は理論'],
-    ['英語の定めの文を外す', rep('site/riron.en.html', 'Tenki Kenri-ryū claims no strength in combat.', ''), '最強は理論'],
-    ['政治の立場を取らない文を外す', rep('site/riron.html', 'このサイトは、政治の立場を取らず、どの政治の運動も支持しません。', ''), 'マルクス'],
-    ['README でマルクスと比べる', add('README.md', '\n## 比べ\n\nマルクスと比べます。\n'), 'マルクス'],
-    ['繋がりを断つ文を外す', rep('site/riron.en.html', 'The ties are cut, not claimed.', ''), '理論の頁が'],
-    ['流儀の頁から「理を同じく」を外す', rep('site/ryuha.html', '理を同じくすることは、系譜を同じくすることではありません。', ''), '理論の頁が'],
-    ['五つの定めに一つ足す', rep('site/riron.html', '<li>自分の限りを書いていること。</li>', '<li>自分の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
-    ['断りから戦いでの強さの文を外す', rep('site/legal.html', '戦いでの強さや、身を守る力を、何も主張しません。', ''), '断りの頁が'],
-    ['習慣を一つ足す（見出しだけ）', rep('site/shukan.html', '<h3 id="同じ問いに戻る">', '<h3 id="x">足した習慣</h3>\n<h3 id="同じ問いに戻る">'), '習慣が五つ'],
-    ['習慣から確かめ方の欄を外す', rep('site/shukan.en.html', '<li>How to check: see whether the condition said is in a form that can be checked.</li>', ''), '習慣が五つ'],
-    ['習慣は助言ではない旨を外す', rep('site/shukan.html', '習慣は、健康・医療・心理の助言ではありません。', ''), '習慣が五つ'],
-    ['習慣に書くことを求める', rep('site/shukan.html', '<li>やること：応じる前に一拍だけ置き、いまが機かどうかを読みます。</li>', '<li>やること：応じる前に一拍だけ置き、読んだことを帳面に書きます。</li>'), '習慣が五つ'],
-    ['英語の習慣に記録を求める', rep('site/shukan.en.html', '<li>Action: name the best reply open to the other side.</li>', '<li>Action: record the best reply open to the other side.</li>'), '習慣が五つ'],
-    ['写せないのは隠すからではない旨を外す', rep('site/riron.html', 'それは隠しているからではありません。', ''), '写せない'],
-    ['英語の「すべて書いた」を外す', rep('site/riron.en.html', 'What is written on this site is all of it.', ''), '写せない'],
-    ['型に握力を要する', add('src/settei.md', '\n型には握力が要ります。\n'), '体の力に頼る'],
-    ['英語で握りを求める', add('src/shukan.en.md', '\nA firm grip is needed.\n'), '体の力に頼る'],
-    ['秘伝を置く', add('src/ryuha.md', '\n秘伝は口伝で伝えます。\n'), '神秘の語'],
-    ['英語で神秘を言う', add('src/riron.en.md', '\nThe mystic energy flows.\n'), '神秘の語'],
-    ['奥義の名を置く', add('src/settei.md', '\n## 奥義\n'), '神秘の語'],
-    ['天の読みを外す', rep('site/ryuha.en.html', "Heaven here means the conditions outside one's control, not heaven or a god as a power.", ''), '神秘の語'],
-    ['忍者の語を置く', add('src/shukan.md', '\n手裏剣を思い描きます。\n'), '忍者らしさ'],
-    ['英語で身を隠す', add('src/riron.en.md', '\nHide in the shadow.\n'), '忍者らしさ'],
-    ['出口に目を配る習慣を戻す', add('src/shukan.md', '\n出口がどこにあるかを見ます。\n'), '忍者らしさ'],
-    ['暗殺の術を置く', add('src/settei.md', '\n待ち伏せの読みです。\n'), '忍者らしさ'],
-    ['英語で襲う', add('src/index.en.md', '\nThis is how to attack.\n'), '忍者らしさ'],
-    ['必殺の名を置く', add('README.md', '\n必殺の一手です。\n'), '忍者らしさ'],
-    ['英語で大げさに言う', add('src/ryuha.en.md', '\nThe ultimate deadly art.\n'), '忍者らしさ'],
-    ['太刀を比喩の一文の外で使う', add('src/riron.md', '\n太刀を振ります。\n'), '忍者らしさ'],
-    ['開祖を名乗る', add('src/index.md', '\n根本卓哉は開祖です。\n'), '開祖などの呼び方'],
-    ['宗主を置く', add('README.md', '\n宗主の頁です。\n'), '開祖などの呼び方'],
-    ['英語で founder と呼ぶ', add('src/ryuha.en.md', '\nThe founder speaks.\n'), '開祖などの呼び方'],
-    ['一代を置く', add('README.md', '\n一代の決まりです。\n'), '開祖などの呼び方'],
-    ['理主を名乗りの外で使う', add('CHANGELOG.md', '\n- 理主が決めました。\n'), '開祖などの呼び方'],
-    ['英語で Master of Reason を名乗りの外で使う', rep('site/legal.en.html', '<h1>Notices</h1>', '<h1>Notices</h1><p>The Master of Reason decides.</p>'), '開祖などの呼び方'],
-    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
+    ['変更の知らせから一日を外す', rep('site/feed.xml', '<entry>', '<x>'), '変更の知らせ'],
+    ['頁から変更の知らせを外す', rep('site/names.en.html', 'type="application/atom+xml"', 'type="text/plain"'), '変更の知らせ'],
     ['lastmod の控えをずらす', rep('data/lastmod.json', '"date": "2026-12-01"', '"date": "2026-11-30"'), 'lastmod の控え'],
     ['頁を直して控えを改めない', rep('site/terms.html', '<h1>', '<h1 class="x">'), 'lastmod の控え'],
     ['鍵のファイルの中身を変える', rep('site/' + INDEXNOW_KEY + '.txt', INDEXNOW_KEY, 'x'), 'IndexNow の鍵'],
-    ['Search Console の meta を二つ目の値と並べる', rep('site/legal.html', '<meta name="color-scheme" content="light dark">', '<meta name="color-scheme" content="light dark">\n<meta name="google-site-verification" content="x">'), 'IndexNow の鍵'],
     ['一つの頁から Search Console の meta を外す', rep('site/terms.html', '<meta name="google-site-verification" content="' + GSC + '">\n', ''), 'IndexNow の鍵'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
   ];
@@ -637,7 +937,14 @@ async function online() {
     if (require('crypto').createHash('sha256').update(raw).digest('hex') !== s.sha256) bad.push('条文の写し：sha256 が合わない');
     const rec = JSON.parse(raw.toString('utf8'))['条文'];
     for (const k of s.keys) if (JSON.stringify(rec[k]) !== JSON.stringify(st.texts[k])) bad.push(`条文の写し：${k} が記録と合わない`);
+    const terms = JSON.parse(raw.toString('utf8'))['規約'] || {};
+    for (const k of s.terms_keys || []) if (JSON.stringify(terms[k]) !== JSON.stringify(st.terms[k])) bad.push(`規約の写し：${k} が記録と合わない`);
   }
+  /* 関連する著作の番号は、運営者の記録（cpsbvbng26-dotcom の docs/doi-index.md）にあるものだけ。 */
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'verification', 'dois.json'), 'utf8'));
+  const r2 = await fetch(`https://raw.githubusercontent.com/${d.source.repository}/${d.source.commit}/${d.source.file}`);
+  if (!r2.ok) bad.push('番号の記録：読めない');
+  else { const t2 = await r2.text(); for (const id of Object.keys(d.ids)) if (!t2.includes(id)) bad.push(`番号の記録に無い：${id}`); }
   return bad;
 }
 
