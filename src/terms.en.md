@@ -42,6 +42,12 @@ The list of uses this site does not expect adds no condition to the licences.
 The text of this site is checked for accuracy, but neither its correctness nor its completeness is warranted.
 Errors are received through the form on the [Notices](legal.en.html) page, corrected and recorded.
 
+## Damage
+
+The operator is not liable for damage arising from use of this site.
+This does not apply where the law does not allow such an exclusion, including where the operator acted intentionally or with gross negligence.
+These terms do not reduce the operator's liability beyond what the law allows.
+
 ## Changes
 
 When these terms change, the date of last update is revised and the change is recorded in the repository's CHANGELOG.md.
