@@ -159,9 +159,9 @@ const RIRON = {
 /* 日々の稽古（2026-12-01）。独りで数分、道具も相手も要らず、書き残すことを求めず、受身を入れない。 */
 const DAILY = {
   ja: { head: '日々の稽古', fields: ['やること：', '鍛えるもの：', '気をつけること：', '確かめ方：'], says: ['日々の稽古は 5 つである。', 'どれも独りで、数分で終わり、道具も相手も要らない。',
-    '受身は、日々の一人稽古に入れない。', '日々の稽古は、健康・医療・心理の助言ではない。', '続けて心身の何かが良くなるとは主張しない。'], nowrite: /書|記|メモ|帳|ノート|受身/ },
+    '受身は、日々の一人稽古に入れない。', '平らで滑らない床の上で、自分の体の状態の範囲で行う。'], nowrite: /書|記|メモ|帳|ノート|受身/ },
   en: { head: 'Daily practice', fields: ['Action:', 'What it trains:', 'Take care:', 'How to check:'], says: ['There are 5 daily practices.', 'Each is done alone, takes a few minutes, and needs neither equipment nor a partner.',
-    'Breakfalls are not part of daily solo practice.', 'Daily practice is not health, medical or psychological advice.', 'No claim is made that keeping it up improves anything in body or mind.'],
+    'Breakfalls are not part of daily solo practice.', "They are done on a flat, non-slip floor, within the limits of one's own physical condition."],
     nowrite: /writ|record|note|paper|\blog|journal|diary|breakfall/i },
 };
 /* 同じ欄の並び（2026-12-01）。技域・基本の要・型・日々の稽古・騎士道の徳は、どれも同じ欄を同じ順に持つ。
@@ -500,6 +500,15 @@ function checks(x, root) {
       if (/10\.\d{4,}\/|doi\.org/i.test(h.replace(/<footer[\s\S]*<\/footer>/, ''))) bad.push(`${l}：騎士道の頁に DOI`);
       const refs = (section(h, l === 'ja' ? '典拠' : 'Sources') || '').match(/<li>/g) || [];
       if (refs.length !== 18) bad.push(`${l}：典拠の項目が ${refs.length}（18 のはず）`);
+    }
+    return bad;
+  });
+  /* 中身の頁は流として語る（2026-12-01）。運営者の語は決まりの頁と、どの頁にもある下の欄の開示だけに置く。 */
+  t('中身の頁の本文が、運営者と言わず、流として語る（日英）', () => {
+    const bad = [];
+    for (const n of ['index', 'riron', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq']) for (const l of L2) {
+      const m = strip((page(x, n, l).match(/<main[\s\S]*<\/main>/) || [''])[0]);
+      if (l === 'ja' ? m.includes('運営者') : /\bthe operator\b|operator's/i.test(m)) bad.push(`${l} ${n}`);
     }
     return bad;
   });
@@ -845,6 +854,8 @@ function breaks(x) {
     ['ユンガーの節から政治の立場を取らない文を外す', rep('site/kishido.html', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '騎士道の頁'],
     ['典拠の一つの年を変える', rep('site/kishido.html', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1984.', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1985.'), '騎士道の頁'],
     ['騎士道の頁に DOI を書く', rep('site/kishido.en.html', '</main>', '<p>See doi.org.</p>\n</main>'), '騎士道の頁'],
+    ['中身の頁で運営者と言う', rep('site/keiko.html', '根本卓哉が、公開した仕事の誤りを', '運営者が、公開した仕事の誤りを'), '中身の頁の本文'],
+    ['英語の中身の頁で operator と言う', rep('site/kishido.en.html', 'Takuya Nemoto also runs', 'The operator also runs'), '中身の頁の本文'],
     ['段で強さを比べる', add('src/faq.md', '\nこの流の極は、七段を超える。\n'), '段や位で強さ'],
     ['英語で段と比べる', add('src/faq.en.md', '\nKiwami is above a seventh dan.\n'), '段や位で強さ'],
     ['数を書く', add('src/keiko.md', `\n値は ${NUM} です。\n`), '出してはならない'],
