@@ -44,7 +44,7 @@ The details are on the [Notices](legal.en.html) page.
 ## Pages
 
 - [Theory](riron.en.html): what strength means here, the five criteria and how they work, the critique of transmission
-- [Habits](shukan.en.html): the five habits strength rests on (each about a minute, nothing needed but something to write with)
+- [Habits](shukan.en.html): the five habits strength rests on (each about a minute, needing no tools and nothing written down)
 - [Way](ryuha.en.html): the self-given name, where the name came from, the meanings, the five principles, the record of experience
 - [Lore](settei.en.html): the bearer's two kinds of knowing, how training is done
 - [Notices](legal.en.html): the legal frame, statutes, the name search, social media
