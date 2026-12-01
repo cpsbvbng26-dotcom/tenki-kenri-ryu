@@ -3,51 +3,51 @@
   "pages": {
     "index.html": {
       "date": "2026-12-01",
-      "sha256": "31342efa0ea10e4ab90c1b049fde610e671889c6d90058bd8ce09c29c62a7335"
+      "sha256": "fc8cd3c1fdb1fc416c67f5d2f8d142b971ec81f7f32abe1772dcf7cd847967a7"
     },
     "index.en.html": {
       "date": "2026-12-01",
-      "sha256": "c356a38b6889ff7bdbdeb8b89e622b5da7ceee5c23e1a4a40a20603a19e201a7"
+      "sha256": "18daec89aa5ffd52dc0428864e74195aaa58864300e4bdbc63e558a8c0030553"
     },
     "riron.html": {
       "date": "2026-12-01",
-      "sha256": "4fd53a56a292b77801b94b88be73e941677cb4155bcd1fb6d08171f1919ab93d"
+      "sha256": "638749313b88e7536772e9656cb9fd7172e0b936fb037fd1c78b0ec77c0c8965"
     },
     "riron.en.html": {
       "date": "2026-12-01",
-      "sha256": "f8e5dd74060b4064a011f436824fd52e5298f28ac623b03f66cf12a4dea6d2a3"
+      "sha256": "0290a6e45a6c1292d673ec25730392038f069f9f652c720b15b078216a59aaa0"
     },
     "taijutsu.html": {
       "date": "2026-12-01",
-      "sha256": "19fd17c2785a4cb2c08cc8327c0bf4290b8cc7f90f8c5e96971576149a0731d0"
+      "sha256": "d1a01d86d83bf65702051be8ecaa85f82a65bb65fcf7cf6e0e292960c84b5b8b"
     },
     "taijutsu.en.html": {
       "date": "2026-12-01",
-      "sha256": "e1e80b007000dcf447b5b9b5777ff54cedc0085136d4c3399843e463dc6a9cf4"
+      "sha256": "f5ff6f0617ac0109528900774b9543355a45116e3e7ca08456143f50ef971368"
     },
     "keiko.html": {
       "date": "2026-12-01",
-      "sha256": "bd59bb1a6849c54f3bd2f5ac252dfec6684781f3ed864f72129470f41ad1d7c7"
+      "sha256": "92aa432fbaafff7f20f4d528a5f687e8d273b69b52b7ae9dcc264c3eea85ea12"
     },
     "keiko.en.html": {
       "date": "2026-12-01",
-      "sha256": "b45e7e057a9e6b7f6f8cf99134cd46ea56f0e3f355ce27c4af653a2050e67527"
+      "sha256": "86b58ffdbcf02665401c1c0fd5d0291ae749982e0c3b10a12b40111af644062a"
     },
     "ryuha.html": {
       "date": "2026-12-01",
-      "sha256": "b6c070b52bdd26582970bb61b2f85dd2d8c3a317e7ab3140e8b584b130376720"
+      "sha256": "e3bbb32052c7f956fef900bee95e8670419ede2b7488b7ebea6796d981ea889c"
     },
     "ryuha.en.html": {
       "date": "2026-12-01",
-      "sha256": "c7d2611b3963e372a22c18ca21a1f160acdec2e0274208fd7e67c669155eabf4"
+      "sha256": "be69196f857fedba38be7f06ddac90c011119c4566fd40ab897b83d96bcf46f9"
     },
     "kishido.html": {
       "date": "2026-12-01",
-      "sha256": "8bb0a57593912394e7d73638184b669b18848d7c519631f892619f593502bab2"
+      "sha256": "15116b2a18b7ad3863480f6d8f418787c33470df4bb701d3785744fead0b4427"
     },
     "kishido.en.html": {
       "date": "2026-12-01",
-      "sha256": "46e50487ac0c41fb63b70aa4882c0d6553c7dd4453f0378e95bac2680a47e0c3"
+      "sha256": "fb20887955f493315f70becac7adc4d528443d564c7672d60e89e72f9c8db3a2"
     },
     "yougo.html": {
       "date": "2026-12-01",
@@ -67,11 +67,11 @@
     },
     "faq.html": {
       "date": "2026-12-01",
-      "sha256": "71f9b7c062ef83fd5101c5ad313148ed5c34b7cd42774cf100b7815bb62809f3"
+      "sha256": "55456823138a76dffb724a6733fb8a29362111353ddd4a510a40e64b2cf42a4c"
     },
     "faq.en.html": {
       "date": "2026-12-01",
-      "sha256": "864d9d73f70683b1fb224f9353e5e8ac9c1a6a3816eb2688b958f3dc1cf7bbc5"
+      "sha256": "19846ce51d757f958f6776b753544881ebc20a81f1f069b2935bab3967b9c7cd"
     },
     "about.html": {
       "date": "2026-12-01",
@@ -99,7 +99,7 @@
     },
     "terms.html": {
       "date": "2026-12-01",
-      "sha256": "65a187626e826410e36d1fc5f801cdfb60a4f8dd3e78328765fa42df5d4c5ccb"
+      "sha256": "c109897f1ad58568bb6ce2060cdb32a8e8166251248a15a49be5fcd53773b53b"
     },
     "terms.en.html": {
       "date": "2026-12-01",
@@ -107,7 +107,7 @@
     },
     "privacy.html": {
       "date": "2026-12-01",
-      "sha256": "3dfd1eb00fbdae6caf872ab46fb965d0a380c2c204dc5e420e6aa7bda55093b5"
+      "sha256": "0e0ed1d87ca5d44fb7084b315b3391efb0f3496175b174e9b6fe575ef9e95dda"
     },
     "privacy.en.html": {
       "date": "2026-12-01",
