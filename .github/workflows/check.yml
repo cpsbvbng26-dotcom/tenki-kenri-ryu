@@ -1,0 +1,50 @@
+name: 検査
+
+# push と PR のたびに回す。site/ が src/ と assets/ から組んだものと同じこと、暴力を推奨しない旨と断りがあること、
+# 設定の語が設定の囲みの外に出ないこと、出してはならない語が無いこと、外へ何も要求しないことを verification/check.js が確かめ、
+# 続けて同じ検査を壊して落ちることを確かめる。経験の典拠の引用は、GitHub の記録と突き合わせる。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 文・断り・設定・数・条文・写し・生成物・壊して確かめる
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: node verification/check.js
+      - run: node verification/check.js --break
+      - run: node verification/check.js --online
+
+  # ブラウザが要る検査は別の仕事にする。環境の都合で落ちたのか、中身が壊れたのかを見分けるため。
+  browser:
+    name: ブラウザ（全頁・二つの言葉・明暗・三つの幅・キーボード・印刷・壊して確かめる）
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: playwright と Chromium を入れる
+        run: |
+          npm install -g playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: 全頁を確かめる
+        run: NODE_PATH="$(npm root -g)" node verification/check_browser.js
+      - name: 壊して落ちることを確かめる
+        run: NODE_PATH="$(npm root -g)" node verification/check_browser.js --break
