@@ -8,7 +8,7 @@ Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
 {{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
 The name is used only on this site.
-It is not written in the CV, in any paper or on the operator's other sites.
+It is not written in the CV, in any paper or on Takuya Nemoto's other sites.
 
 ## The founding idea
 
@@ -30,7 +30,7 @@ Each four-character precept is given with its reading, its meaning, its origin a
 ## Symbols and origins
 
 Tenki Kenri-ryū was born from Takuya Nemoto's own symbols.
-Each symbol appears in work the operator has already made public, and here each is carried over into the content of the martial art.
+Each symbol appears in work Takuya Nemoto has already made public, and here it is carried over into the content of the martial art.
 Family history and ancestors are not among the origins of this school.
 That is because no lineage or pedigree is claimed.
 There are 6 symbols.
@@ -52,15 +52,15 @@ The proportions of the figures on this site follow φ, but that is a visual prop
 
 ### Imperial selfhood
 
-Governing oneself is carried over into governing one's own centre line and composure.
+The manifesto's idea of governing oneself is carried, in the body art, into governing one's own centre line and composure oneself.
 The first precept, yield not the centre (正中不譲), is rooted here.
 
 - Origin: the paper Manifesto of Imperial Selfhood.
 
 ### The one who stands alone
 
-Tenki Kenri-ryū is a martial art complete in one person.
-Solo practice is not a substitute for practice without a partner; it is the main body of training.
+From the paper on the nobility of the one who suffices alone comes the stance of standing alone and completing training alone.
+The second precept, stand alone, suffice alone (独立自足), is rooted here.
 
 - Origin: the paper The Nobility and Exemplarity of the Celibate Individual.
 
@@ -70,7 +70,7 @@ Self-correction is how this school learns.
 Training runs as a cycle: try, find the break, cut its cause down to one, correct and try again, and confirm the correction.
 The details are under How training is learned on the [Training](keiko.en.html) page.
 
-- Origin: the operator's practice of correcting published work without erasing its errors.
+- Origin: Takuya Nemoto's practice of correcting published work without erasing its errors.
 
 ### Dokuga-ryū
 
@@ -103,8 +103,8 @@ The self-given name belongs only to Tenki Kenri-ryū, which takes it in.
 
 ## Aikido and the reason of the sword
 
-On 2026-12-01 the operator said that, in the reason of the sword, Tenki Kenri-ryū is the same as aikido.
-The operator also said that in everything else it differs from aikido.
+On 2026-12-01 Takuya Nemoto said that, in the reason of the sword, Tenki Kenri-ryū is the same as aikido.
+Takuya Nemoto also said that in everything else it differs.
 Aikido here is the name of a martial art, not of any organisation.
 What the reason of the sword is in aikido is not written here.
 That the reason of the sword is shared is the bearer's own reading, not a claim about aikido.
@@ -114,14 +114,14 @@ The fundamentals and forms of the body art were put together by Tenki Kenri-ryū
 
 ## Sources in experience
 
-The experience behind the founding idea and the precepts rests on what the operator has already said in the public record.
+The experience behind the founding idea and the precepts rests on what Takuya Nemoto has already said in the public record.
 The quotations are kept word for word in `verification/sources.json` in the repository.
 
-- Behind the character for sword and the body art lies the experience of training described in the operator's record of conflicts of interest (`coi-teacher`). No technique and no teaching is taken from that training.
+- Behind the character for sword and the body art lies the experience of training described in Takuya Nemoto's record of conflicts of interest (`coi-teacher`). No technique and no teaching is taken from that training.
 - The question of solo training rests on the page on Dokuga-ryū. The page says that a martial art is tested only before others, and that most training is done alone (`tkr-others`, `tkr-alone`).
 - The same page says that even with a partner, the test is not complete (`tkr-unverified`).
 - The idea of correcting an error instead of treating it as if it never happened can also be seen in the profile (`tkr-errata`).
 - The window of the moment rests on the golden-window conjecture and its resolution (`tkr-window`, `tkr-solved`).
-- Checking before cutting rests on the operator's rule of checking at least ten times (`tkr-ten`).
+- Checking before cutting rests on Takuya Nemoto's rule of checking at least ten times (`tkr-ten`).
 - Giving no rank rests on the page on Dokuga-ryū, which says it holds no rank or title, teaches nothing and has no successor (`tkr-no-rank`).
 - The words of that page, that Dokuga-ryū is not a school, are kept as they are (`tkr-not-school`).

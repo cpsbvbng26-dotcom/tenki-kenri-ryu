@@ -30,7 +30,7 @@ Two that could be checked against the sources are given here.
 ## The gap between ideal and reality
 
 Richard W. Kaeuper, in Chivalry and Violence in Medieval Europe (1999), treats chivalry from the early twelfth century to the later fifteenth (Isaac 2000).
-Reading romances, chronicles and administrative records side by side, Kaeuper bridges the gap between the reality of knights and their mentality (Isaac 2000).
+Reading romances, chronicles and administrative records side by side, Kaeuper reads the reality of knights and their mentality as one connected whole (Isaac 2000).
 In Kaeuper's account, the order of knighthood set its relation with royal and clerical authority on terms that kept its own independence and pre-eminence (Isaac 2000).
 Prowess was held to be the first trait of chivalry (Isaac 2000).
 Chivalry glorified violence even as it claimed to restrain it (Isaac 2000).
@@ -45,7 +45,7 @@ No distinction of rank is made, and none between insiders and outsiders.
 Ernst Jünger (1895–1998) was a German writer.
 In Stahlgewittern (1920) and Der Kampf als inneres Erlebnis (1922) are books Jünger wrote from his own experience of war (Kohns 2013; Sternad 2015).
 According to Kohns, Der Kampf als inneres Erlebnis presents war as an aesthetics of the unbearable and ties it to the tradition of the sublime (Kohns 2013).
-In it, Jünger names chivalry among the words for male courage (Kohns 2013).
+In it, Jünger names chivalry as one of the words for male courage (Kohns 2013).
 What this school draws from Jünger is the theme of chivalry toward the opponent.
 This page only points to that theme and summarises no particular passage of the works.
 The sources that could be checked do not support, down to the passage, how Jünger portrayed the opponent.
@@ -130,7 +130,7 @@ Each of the seven virtues is a rule by which one who has force stops that force.
 
 ## Origin
 
-The operator runs [Regnum Nusquamae](https://nusquama.vercel.app/), an imaginary kingdom made for entertainment.
+Takuya Nemoto also runs [Regnum Nusquamae](https://nusquama.vercel.app/), an imaginary kingdom made for entertainment.
 An interest in knighthood shows there too.
 Nusquama is an imaginary country, and Tenki Kenri-ryū is no part of its institutions.
 

@@ -28,7 +28,7 @@ Even empty-handed, that one line can be sent through the body.
 
 ## Is it the same as aikido?
 
-The operator's reading is that the two are the same on one point: the reason of the sword.
+Takuya Nemoto's reading is that the two are the same on one point: the reason of the sword.
 No techniques or teachings are borrowed, and there is no relation to any aikido organisation.
 
 ## How does chivalry relate to bushidō?
