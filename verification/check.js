@@ -82,7 +82,10 @@ const LEGAL = {
     '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '稽古によって、戦いや護身で結果が出ることを保証しません。',
     'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', '同じ条のただし書きは、刃体の長さが八センチメートル以下のはさみや折りたたみ式のナイフなどで、政令で定めるものを除いています。', '名を調べたのは、ほかの人の名と混同させないためです。',
     '天機剣理流は商品でも営業でもありませんが、この二つの号に近づかないよう、名を調べました。', '運営者の能力について、何も主張しません。', 'ほかの武術や、どの団体の段や称号とも、強さを比べません。',
-    '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。'],
+    '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。',
+    /* 法的な立場（2026-12-03、利用者が明確にするよう求めた）。 */
+    '構成員がいないあいだは、この要件を満たしておらず、天機剣理流は団体として成り立っていません。', '法人格はありません。一般社団法人・特定非営利活動法人・会社・宗教法人のどれでもなく、その名も使いません。',
+    '武道団体や流派は、法令が定める区分ではありません。天機剣理流は、どの武道の連盟や協会にも加わっておらず、その承認も受けていません。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, transmission document, transmission or pedigree is claimed.', 'No fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
@@ -97,7 +100,9 @@ const LEGAL = {
     'The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.',
     'The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition', 'No claim is made about the abilities of the operator.',
     'It compares its strength with no other martial art and with the grades or titles of no organisation.',
-    'It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.', 'The body art is not to be used to harm anyone or to start a quarrel.'],
+    'It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.', 'The body art is not to be used to harm anyone or to start a quarrel.',
+    'While it has no members, it does not meet these requirements, and Tenki Kenri-ryū is not yet an association.', 'It has no legal personality. It is not a general incorporated association, a specified non-profit corporation, a company or a religious corporation, and it uses none of their names.',
+    '"Martial arts organisation" and "school" are not categories set by law. Tenki Kenri-ryū belongs to no martial arts federation or association, and none has approved it.'],
 };
 /* 安全（2026-12-01）。体術の稽古の危うさと、指導者・床・受身・当身・扱わない技を、断りの頁に置く。 */
 const SAFETY = {
@@ -826,6 +831,8 @@ function breaks(x) {
     ['構成員の募集から言語モデルの断りを外す', rep('site/members.html', '同意があっても渡しません。', ''), '決まりの頁（members）'],
     ['英語の構成員の募集から組む稽古の断りを外す', rep('site/members.en.html', 'It teaches members no techniques and opens no place where members train with a partner.', ''), '決まりの頁（members）'],
     ['構成員の募集から名簿を公開しない旨を外す', rep('site/members.html', '構成員の名簿は公開しません。公開するのは、構成員の数だけです。', '構成員の名簿を公開します。'), '決まりの頁（members）'],
+    ['免責事項から団体として成り立っていない旨を外す', rep('site/legal.html', '構成員がいないあいだは、この要件を満たしておらず、天機剣理流は団体として成り立っていません。', ''), '決まりの頁（legal）'],
+    ['英語の免責事項から法令の区分でない旨を外す', rep('site/legal.en.html', 'Tenki Kenri-ryū belongs to no martial arts federation or association, and none has approved it.', ''), '決まりの頁（legal）'],
     ['構成員の募集から知り合いに限る条件を外す', rep('site/members.html', '運営者と、オンラインの外で、法令に反しない形で既に知り合っている人。', ''), '決まりの頁（members）'],
     ['英語の構成員の募集を公開の窓口で受ける形に戻す', rep('site/members.en.html', 'Applications are not received through any public channel.', 'Applications are received by email.'), '決まりの頁（members）'],
     ['名称と権利から称号でない旨を外す', rep('site/names.html', 'この名乗りは、法令が定める称号ではありません。', ''), '決まりの頁（names）'],
