@@ -22,6 +22,7 @@ The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and i
 It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.
 It has no relation to any existing school or organisation, and no one has approved it.
 No lineage, transmission document or pedigree is claimed; no members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
+It is not an organisation and has no legal personality. Takuya Nemoto may entrust the task of keeping the site and the repository (the keeper) to one person. The keeper is neither a rank nor a succession. At present there is no keeper.
 Training is empty-handed: no real blade is held, and no training with blades is recommended.
 Training in the body art carries a risk of injury. Training with a partner, throws, ground techniques and breakfalls are done under a qualified instructor.
 No claim is made about any benefit to health, mind or spirit.
