@@ -305,8 +305,8 @@ const COUNTS = {
 };
 /* 散文の数で、並びの項目と比べるもの。[頁, 節の見出し, 項目の数, 文] */
 const LISTS = {
-  ja: [['riron', '理論の書き方', 5, null], ['keiko', '稽古の順', 5, '稽古の段は 5 つである。'], ['keiko', '稽古の学び方', 5, '巡りの段は 5 つである。']],
-  en: [['riron', 'How the theory is written', 5, null], ['keiko', 'The order of training', 5, 'There are 5 stages of training.'], ['keiko', 'How training is learned', 5, null]],
+  ja: [['riron', '理論の書き方', 5, null], ['taikei', '言明の種類', 5, 'この頁の文は、次の 5 種に分ける。'], ['keiko', '稽古の順', 5, '稽古の段は 5 つである。'], ['keiko', '稽古の学び方', 5, '巡りの段は 5 つである。']],
+  en: [['riron', 'How the theory is written', 5, null], ['taikei', 'Kinds of statement', 5, 'The statements on this page are of the following 5 kinds.'], ['keiko', 'The order of training', 5, 'There are 5 stages of training.'], ['keiko', 'How training is learned', 5, null]],
 };
 const NANORI_OK = ['src/index.md', 'src/ryuha.md', 'src/index.en.md', 'src/ryuha.en.md', 'README.md', 'README.en.md', 'CHANGELOG.md', 'CITATION.cff', 'CLAUDE.md', 'build.js',
   'site/index.html', 'site/ryuha.html', 'site/index.en.html', 'site/ryuha.en.html', 'site/404.html', 'site/404.en.html', 'site/feed.xml', 'docs/legal-audit-2026-12-01.md'];
@@ -892,7 +892,7 @@ function breaks(x) {
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
-    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 17 です。', '頁は日英それぞれ 16 です。'), '散文の数'],
+    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 18 です。', '頁は日英それぞれ 17 です。'), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['適法性の句を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[1].quotes[0].text = '学位その他の称号'; }), '適法性の表'],
     ['適法性の保つ文を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[0].by[0].ja = '稽古は木刀で行います。'; }), '適法性の表'],
