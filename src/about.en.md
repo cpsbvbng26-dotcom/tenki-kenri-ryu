@@ -11,6 +11,7 @@ What is written here is all of it.
 
 If you are new, reading the founding idea and the precepts on the top page first makes the words of the other pages connect.
 How the body is used is on [Body art](taijutsu.en.html), the order of training and the forms on [Training](keiko.en.html), and the reason behind them on [Theory](riron.en.html).
+The techniques, put together again with definitions and proofs, are on [System](taikei.en.html).
 If a word is unclear, the [Glossary](yougo.en.html) is there to come back to.
 
 ## Who wrote it

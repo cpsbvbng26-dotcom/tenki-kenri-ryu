@@ -55,6 +55,7 @@ The details are on the [Disclaimer](legal.en.html) page.
 ## Pages
 
 - [Theory](riron.en.html): what strength means, how the theory is written, where the words come from, the one reason joining the sword, the moment and unbalancing, its own limits, and the critique of transmission
+- [System](taikei.en.html): kinds of statement, the model, definitions, postulates, propositions with proofs, hypotheses that can fail, norms, and where the techniques stand
 - [Body art](taijutsu.en.html): the design, the three ranges, the nine fundamentals, the four domains, the line of the sword and the line of the body, the inner method, figures
 - [Training](keiko.en.html): the order of training, five solo forms, five paired forms, paired practice, application, the final stage, how training is learned, daily practice
 - [Way](ryuha.en.html): the name, the founding idea, the precepts, symbols and origins, the meaning of the characters, sources in experience
