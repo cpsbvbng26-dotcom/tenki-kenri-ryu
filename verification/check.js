@@ -82,7 +82,11 @@ const LEGAL = {
     '剣の理が合気道と同じだというのは担い手自身の読みで、合気道についての主張ではありません。', '稽古によって、戦いや護身で結果が出ることを保証しません。',
     'このサイトは、刃物を持つことも、持ち歩くことも勧めません。', '同じ条のただし書きは、刃体の長さが八センチメートル以下のはさみや折りたたみ式のナイフなどで、政令で定めるものを除いています。', '名を調べたのは、ほかの人の名と混同させないためです。',
     '天機剣理流は商品でも営業でもありませんが、この二つの号に近づかないよう、名を調べました。', '運営者の能力について、何も主張しません。', 'ほかの武術や、どの団体の段や称号とも、強さを比べません。',
-    '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。'],
+    '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。',
+    /* 法的な立場と守り手（2026-12-04、利用者が求めた）。団体でなく、守り手は位でも継承でもない。 */
+    '団体ではありません。構成員も会員も募りません。法人格はありません。', '武道団体や流派は、法令が定める区分ではありません。天機剣理流は、どの武道の連盟や協会にも加わっておらず、その承認も受けていません。',
+    '守り手は、位でも、免状でもありません。名乗りを継がず、技の腕について何も示さず、教えを受け継ぐ者でもありません。この流が記すことはすべてサイトにあり、隠した教えはありません。',
+    '守り手を託すことは、誰かの技を認めることでも、位を与えることでもありません。', '変更の記録に託したことが残っていない者は、守り手ではありません。', '選考は、オンラインの外で会って話をして行います。オンラインでは、申し込みも推薦も受けません。', 'いまは、守り手はいません。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
     'No lineage, transmission document, transmission or pedigree is claimed.', 'No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.',
@@ -97,7 +101,10 @@ const LEGAL = {
     'The Act on Controlling the Possession of Firearms or Swords and Other Such Weapons, Article 22, forbids anyone to carry a blade longer than six centimetres, except for work or another justifiable reason.',
     'The Unfair Competition Prevention Act, Article 2, paragraph 1, item 1 treats as unfair competition', 'No claim is made about the abilities of the operator.',
     'It compares its strength with no other martial art and with the grades or titles of no organisation.',
-    'It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.', 'The body art is not to be used to harm anyone or to start a quarrel.'],
+    'It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.', 'The body art is not to be used to harm anyone or to start a quarrel.',
+    'It is not an organisation. It seeks no members. It has no legal personality.', '"Martial arts organisation" and "school" are not categories set by law. Tenki Kenri-ryū belongs to no martial arts federation or association, and none has approved it.',
+    'The keeper is neither a rank nor a certificate. The keeper does not take on the self-given name, says nothing about anyone\'s skill in the techniques, and does not inherit any teaching.',
+    'Entrusting the task is neither recognising anyone\'s skill nor giving a rank.', 'No one is the keeper unless the change log records the entrusting.', 'The selection is made by meeting and talking outside the internet. No application or recommendation is received online.', 'At present there is no keeper.'],
 };
 /* 安全（2026-12-01）。体術の稽古の危うさと、指導者・床・受身・当身・扱わない技を、断りの頁に置く。 */
 const SAFETY = {
@@ -815,6 +822,9 @@ function breaks(x) {
     ['免責事項から団体と関係がない旨を外す', rep('site/legal.html', '天機剣理流は、既存のどの流派とも、どの団体とも関係がありません。', ''), '決まりの頁（legal）'],
     ['英語の免責事項から刃物の文を外す', rep('site/legal.en.html', 'No real blade is held, and no training with blades is recommended.', ''), '決まりの頁（legal）'],
     ['免責事項から比べない旨を外す', rep('site/legal.html', 'ほかの武術や、どの団体の段や称号とも、強さを比べません。', ''), '決まりの頁（legal）'],
+    ['免責事項から守り手が位でない旨を外す', rep('site/legal.html', '守り手を託すことは、誰かの技を認めることでも、位を与えることでもありません。', ''), '決まりの頁（legal）'],
+    ['英語の免責事項の守り手を、今いることにする', rep('site/legal.en.html', 'At present there is no keeper.', 'At present there is a keeper.'), '決まりの頁（legal）'],
+    ['免責事項から団体でない旨を外す', rep('site/legal.html', '団体ではありません。構成員も会員も募りません。法人格はありません。', ''), '決まりの頁（legal）'],
     ['名称と権利から称号でない旨を外す', rep('site/names.html', 'この名乗りは、法令が定める称号ではありません。', ''), '決まりの頁（names）'],
     ['英語の名称と権利から商標の文を外す', rep('site/names.en.html', 'The name Tenki Kenri-ryū is not registered as a trademark.', ''), '決まりの頁（names）'],
     ['適法性から弁護士の確認の文を外す', rep('site/legality.html', 'この読みは、弁護士の確認を受けていません。', ''), '決まりの頁（legality）'],
