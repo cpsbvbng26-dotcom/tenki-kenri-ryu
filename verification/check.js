@@ -288,8 +288,7 @@ const PLAIN = {
 };
 /* 理念の一文は、利用者が決めた文で、太刀筋の語を持つ。 */
 /* 心法を神秘でないと言う二文は、その語を打ち消すために持つ。 */
-/* 参加の規程の一文は、Discord を共にするサイトの名（Stealth Wizard）を挙げる（2026-12-04）。 */
-const PLAIN_OK = ['Discord: the three sites Stealth Wizard, Tenki Kenri-ryū, and the abc conjecture and IUT share one server, with a room for each site.', '身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
+const PLAIN_OK = ['身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
 /* 呼び方（2026-12-01）。利用者が「理主」と決めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
  * 理主は、名乗りの「天機剣理流理主」と、その言葉を説く一文の中だけに出る。 */
 const TITLES = { ja: ['開祖', '宗主', '始祖', '初代', '一代'], en: [/founder/i, /grand ?master/i, /headmaster/i, /patriarch/i, /first generation/i, /sole bearer/i] };

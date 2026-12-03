@@ -33,7 +33,7 @@
 読む人は、GitHub の issue と Discord で加われます。加われるのは 18 歳以上です。
 決まりは、サイトの[参加の規程](https://tenki-kenri-ryu.vercel.app/sanka.html)にあります。
 issue の様式は二つです。誤りの知らせ（`error-report.yml`）と、体系の言明への挑戦（`challenge.yml`）です。
-Discord は、ステルス・ウィザード、ABC 予想と IUT と一つのサーバーを使い、部屋を分けます。招待の道は https://discord.gg/FmYRTTCNq です。
+Discord は、運営者のほかの二つのサイトと一つのサーバーを使い、部屋を分けます。招待の道は https://discord.gg/FmYRTTCNq です。
 書き込みは、どの言語モデルにも渡しません。
 
 ## 名の由来

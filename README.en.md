@@ -33,7 +33,7 @@ The details are on the site's [Disclaimer](https://tenki-kenri-ryu.vercel.app/le
 Readers can take part through GitHub issues and Discord, from the age of 18.
 The rules are on the site's [Participation rules](https://tenki-kenri-ryu.vercel.app/sanka.en.html) page.
 There are two issue forms: Report an error (`error-report.yml`) and Challenge to the system (`challenge.yml`).
-Discord: the three sites Stealth Wizard, Tenki Kenri-ryū, and the abc conjecture and IUT share one server, with a room for each site. The invitation is https://discord.gg/FmYRTTCNq.
+Discord: one server is shared with two other sites run by the operator, with a room for each site. The invitation is https://discord.gg/FmYRTTCNq.
 Posts are given to no language model.
 
 ## Where the name came from
