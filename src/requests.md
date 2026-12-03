@@ -1,6 +1,6 @@
 # 求めと連絡
 
-最終更新：2026-12-01。
+最終更新：2026-12-04。
 
 ## 求めることができるもの
 
@@ -12,6 +12,7 @@
 
 求めは、リポジトリの[誤りの知らせの様式](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml)で受けます。
 セキュリティの問題は、リポジトリの `SECURITY.md` の受け方によります。
+読む人が加わる場（issue と Discord）の決まりは、[参加の規程](sanka.html)にあります。
 このほかの連絡先は作りません。
 メールの宛先も、書き込む欄も置きません。
 
