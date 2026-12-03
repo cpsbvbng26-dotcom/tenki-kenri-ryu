@@ -14,6 +14,7 @@
 - GitHub の issue：このリポジトリの様式で寄せます。issue は、開いたその時から GitHub で公開されます。
 - Discord：運営者のほかの二つのサイトと一つのサーバーを使い、サイトごとに部屋を分けます。
 - Discord の招待の道は、[https://discord.gg/FmYRTTCNq](https://discord.gg/FmYRTTCNq) です。
+- このサイトの部屋は、[#天機剣理流の部屋](https://discord.com/channels/1578081405043220541/1578085281121304666) です。サーバーに加わったあとで開けます。
 
 ## 加われる人
 
