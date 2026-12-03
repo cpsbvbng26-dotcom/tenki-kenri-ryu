@@ -18,6 +18,8 @@ The statements on this page are of the following 5 kinds.
 - Hypothesis (H): a statement this school tries to check in training. Each says what would make it fail.
 - Norm (N): a rule of safety and conduct. It says what is to be done, not what is the case.
 
+How the numbers are kept, and how a statement is withdrawn, is set by the [Revision policy](kaitei.en.html) page.
+
 The propositions hold only inside the model in the next section.
 Where the model differs from a human body, the propositions say nothing.
 
