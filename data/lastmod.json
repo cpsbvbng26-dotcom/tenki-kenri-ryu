@@ -2,140 +2,148 @@
   "_": "sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。",
   "pages": {
     "index.html": {
-      "date": "2026-12-01",
-      "sha256": "fc8cd3c1fdb1fc416c67f5d2f8d142b971ec81f7f32abe1772dcf7cd847967a7"
+      "date": "2026-12-03",
+      "sha256": "25a29cb1cde62a5fb28d7e3e1dc278f0219d0626ec1a0ef5a0a59f9f35ffc4a2"
     },
     "index.en.html": {
-      "date": "2026-12-01",
-      "sha256": "18daec89aa5ffd52dc0428864e74195aaa58864300e4bdbc63e558a8c0030553"
+      "date": "2026-12-03",
+      "sha256": "4c3efc854bf183c9c394cef91e0ffb2e0a980164f03573488f4cd401842d0626"
     },
     "riron.html": {
-      "date": "2026-12-01",
-      "sha256": "638749313b88e7536772e9656cb9fd7172e0b936fb037fd1c78b0ec77c0c8965"
+      "date": "2026-12-03",
+      "sha256": "648628ac75c7028d847317da919c60290fb185f4c9c6c3f1091ce9fda278e773"
     },
     "riron.en.html": {
-      "date": "2026-12-01",
-      "sha256": "0290a6e45a6c1292d673ec25730392038f069f9f652c720b15b078216a59aaa0"
+      "date": "2026-12-03",
+      "sha256": "dfe160e557e60dd1b0031622dac34e90e7e4e5590be612fdf671c3825a5dc57c"
+    },
+    "taikei.html": {
+      "date": "2026-12-03",
+      "sha256": "a7cf47db7f5b365d4260fff9b729dbb0bb8edeab6599d6639367f9e1c88e88ba"
+    },
+    "taikei.en.html": {
+      "date": "2026-12-03",
+      "sha256": "053651ae8fc887bbe7d745e0f6da58d4872baa09c37d0c52fab173c88aa35c07"
     },
     "taijutsu.html": {
-      "date": "2026-12-01",
-      "sha256": "d1a01d86d83bf65702051be8ecaa85f82a65bb65fcf7cf6e0e292960c84b5b8b"
+      "date": "2026-12-03",
+      "sha256": "1579f76354db0cd8b4bc0687aac370308b31f26530352a66f471cc0c049f35c1"
     },
     "taijutsu.en.html": {
-      "date": "2026-12-01",
-      "sha256": "f5ff6f0617ac0109528900774b9543355a45116e3e7ca08456143f50ef971368"
+      "date": "2026-12-03",
+      "sha256": "5621a0ea0032f98aa4ef1dd03d5cd4085db1476bf0f85b2db8b706c18c0f6e13"
     },
     "keiko.html": {
-      "date": "2026-12-01",
-      "sha256": "92aa432fbaafff7f20f4d528a5f687e8d273b69b52b7ae9dcc264c3eea85ea12"
+      "date": "2026-12-03",
+      "sha256": "3d053af25d26b1cd5f690552d7bcfd84ebc256c6e755c4ff9cc8c8db2bc22f55"
     },
     "keiko.en.html": {
-      "date": "2026-12-01",
-      "sha256": "86b58ffdbcf02665401c1c0fd5d0291ae749982e0c3b10a12b40111af644062a"
+      "date": "2026-12-03",
+      "sha256": "480132665fd63b52b71fdb48dd733787ebed9ff94e11264e1a5d31b7e8da1ee7"
     },
     "ryuha.html": {
-      "date": "2026-12-01",
-      "sha256": "e3bbb32052c7f956fef900bee95e8670419ede2b7488b7ebea6796d981ea889c"
+      "date": "2026-12-03",
+      "sha256": "d060f6c50bb8b29ddaee4f7d8374d8251e149a3db8cebca9185d35250e230806"
     },
     "ryuha.en.html": {
-      "date": "2026-12-01",
-      "sha256": "be69196f857fedba38be7f06ddac90c011119c4566fd40ab897b83d96bcf46f9"
+      "date": "2026-12-03",
+      "sha256": "40d435f98e60169e558d5a07e5d18de89d2c5004387f2f9e5f9c27ab36f5c985"
     },
     "kishido.html": {
-      "date": "2026-12-01",
-      "sha256": "15116b2a18b7ad3863480f6d8f418787c33470df4bb701d3785744fead0b4427"
+      "date": "2026-12-03",
+      "sha256": "15d965bc66fdb0cecf03541aecf68b848c5ba88d486895f01fe3181c7cd5791c"
     },
     "kishido.en.html": {
-      "date": "2026-12-01",
-      "sha256": "fb20887955f493315f70becac7adc4d528443d564c7672d60e89e72f9c8db3a2"
+      "date": "2026-12-03",
+      "sha256": "b76ebcb2002f5d3970897855a45cf480b51f6309d2f8857f8a6e8b76d07824fc"
     },
     "yougo.html": {
-      "date": "2026-12-01",
-      "sha256": "d62fde4280e7844d67a2f4347ca7c22ae560e9d163c1e42cf881fcb45e360146"
+      "date": "2026-12-03",
+      "sha256": "184de982c7f75fa7f6c7547077e126e1cea0463cdba170dff862804f8caee5db"
     },
     "yougo.en.html": {
-      "date": "2026-12-01",
-      "sha256": "faac878e410ac08b667018bec9335351b184d65405c27536d84f8c093f3de2c0"
+      "date": "2026-12-03",
+      "sha256": "f538ac3cebf5636b2da6e96069ea52fa6fb21373434feea48d1f8dd42cdadcc0"
     },
     "bigaku.html": {
-      "date": "2026-12-01",
-      "sha256": "95b3a667956551633f2a360b7fb4dbb51340469463f876ccac5daa6b0619537f"
+      "date": "2026-12-03",
+      "sha256": "db8aef3e4624836bc9e71847eb5713d417f85d4c8eb90bf86c5ee462612d79a4"
     },
     "bigaku.en.html": {
-      "date": "2026-12-01",
-      "sha256": "05f6d7ef3455ce090e9cb221ea73f31b5b3e5af8e0a4937305709b73ad04f7b7"
+      "date": "2026-12-03",
+      "sha256": "b50eb5be3f7a0398d6f6dcda2800d865b3df6d033320e9a083219b38bf2485ba"
     },
     "faq.html": {
-      "date": "2026-12-01",
-      "sha256": "55456823138a76dffb724a6733fb8a29362111353ddd4a510a40e64b2cf42a4c"
+      "date": "2026-12-03",
+      "sha256": "82c24757bc4d4376232466ae69e2e7df3ad90add96c791b64ef188f4c4646800"
     },
     "faq.en.html": {
-      "date": "2026-12-01",
-      "sha256": "19846ce51d757f958f6776b753544881ebc20a81f1f069b2935bab3967b9c7cd"
+      "date": "2026-12-03",
+      "sha256": "3655cedc91425780178fe34ef8b754c4919412ad12afe1e241f6e04ba8856d31"
     },
     "about.html": {
-      "date": "2026-12-01",
-      "sha256": "a5a7805fa867fc03a1491d1a91960b28e82fc33f4f09027278f8be0c5e9231ad"
+      "date": "2026-12-03",
+      "sha256": "e6ba4ff0006de9bd4156a1ab19dffd736939e3885857816502935e4dcf7d4d9b"
     },
     "about.en.html": {
-      "date": "2026-12-01",
-      "sha256": "d267d3627dbd232c41b126771269af087bb718e6e960de036f3e24ad10585cb3"
+      "date": "2026-12-03",
+      "sha256": "cde2c33551f7b6771b4f595e3c560b1b4f2ed9465fd5e3aa74c8c842b90dd2d0"
     },
     "legal.html": {
-      "date": "2026-12-01",
-      "sha256": "9e408e79027aaa32e413338b115b0b864dc059b0f358e66d64917bf5d2b0a5ee"
+      "date": "2026-12-03",
+      "sha256": "3dc6be940631c05301feeda833c75dc3e200e9da203e3d6f2fc37bbb8d52b645"
     },
     "legal.en.html": {
-      "date": "2026-12-01",
-      "sha256": "557eb0a1efe8cc8d4193de6a2559f9826bf500864408264b6648121982e3573d"
+      "date": "2026-12-03",
+      "sha256": "658b601a02f8a840d7ed54a049e4b37ea85e8437aaef3d3c6c6ee46d7d9dd18a"
     },
     "legality.html": {
-      "date": "2026-12-01",
-      "sha256": "666f8f89440a2d347ab7760301ccec92f35bc49590e425faca7dcf72bd1768f3"
+      "date": "2026-12-03",
+      "sha256": "2c0546c3875526f839b8ba7f3add0170a17a3c01c915aa9086b62febeef4191e"
     },
     "legality.en.html": {
-      "date": "2026-12-01",
-      "sha256": "660e30d79e263c1f378a2536099eb9b81630055ffa1e69f595ed17f767388af4"
+      "date": "2026-12-03",
+      "sha256": "154ab4a1ea4b525151573f00929b75a02679e3b2c0b9a16f50fb656530e00b7a"
     },
     "terms.html": {
-      "date": "2026-12-01",
-      "sha256": "c109897f1ad58568bb6ce2060cdb32a8e8166251248a15a49be5fcd53773b53b"
+      "date": "2026-12-03",
+      "sha256": "82b0171955a309fe7a42e7999d8f47ce298532e787f5c296a06cae37782eae5e"
     },
     "terms.en.html": {
-      "date": "2026-12-01",
-      "sha256": "51671bd099adf620859ef7ca54ed911f88f3846abbfa45880d86baee422edb64"
+      "date": "2026-12-03",
+      "sha256": "2a2159c38bd985284e3ae63b62073f377bcc7b5dd0f37edfdc4a466636488383"
     },
     "privacy.html": {
-      "date": "2026-12-01",
-      "sha256": "0e0ed1d87ca5d44fb7084b315b3391efb0f3496175b174e9b6fe575ef9e95dda"
+      "date": "2026-12-03",
+      "sha256": "61d0b38aea7f7ba6d8e8422bb7915aaa083c27962758400a0489d7c141fdaa36"
     },
     "privacy.en.html": {
-      "date": "2026-12-01",
-      "sha256": "0dc922e5d20a9d2da47ec71fd32f9c708bbc8adbeb949cc4a2fd0fd8f4736ebc"
+      "date": "2026-12-03",
+      "sha256": "66a815085e37eaf82b19e77a2ce0a8e497369833436522856d1df94ed42be5ad"
     },
     "requests.html": {
-      "date": "2026-12-01",
-      "sha256": "9fe063f54aaccedc64b209bb93f8e04e33e75fed8586af7bc6973ba49c1fa928"
+      "date": "2026-12-03",
+      "sha256": "f3379e08187b006e32bac703f6f50251bc3b6079a9d75277a8fe0796b639d380"
     },
     "requests.en.html": {
-      "date": "2026-12-01",
-      "sha256": "bff000fb3da831f2f294c0f671895d2d27a670bc52e21ae9707751d5f7795dd9"
+      "date": "2026-12-03",
+      "sha256": "d1bb71443d3b025f658e27655e1b055739b395c05793084d76b4d3caaf7e6bd1"
     },
     "names.html": {
-      "date": "2026-12-01",
-      "sha256": "1c6e384b1c29e55bf772985a03976f1cb6cc0ccc004c6019ad6bc8861b580ba9"
+      "date": "2026-12-03",
+      "sha256": "63415441e4711ef89425c6bbc74331660528386c463038da5d32c0e99641f116"
     },
     "names.en.html": {
-      "date": "2026-12-01",
-      "sha256": "4d7715e9d307367d1fe20d770e9af655fb8df26f3d997870c0ba38ff064af4ab"
+      "date": "2026-12-03",
+      "sha256": "c1320d63b350bef6aca4de53aed5dfd683ebe84479325698a6e761fd68609e77"
     },
     "design.html": {
-      "date": "2026-12-01",
-      "sha256": "de2ed211017c461807de35c32e17ebc69fc432d4b8dda1249c34d473ffb87f94"
+      "date": "2026-12-03",
+      "sha256": "008255d2f154ee9312c9eaa851a7e34564bd69d6ed91fdd8db097a6b71055146"
     },
     "design.en.html": {
-      "date": "2026-12-01",
-      "sha256": "cec66ec352312ff9463dcec6fabcbb213b88e5961ac4d6bb34cec12473215a91"
+      "date": "2026-12-03",
+      "sha256": "373d198cf0be4b7b1d71e39af94b5c7d3d71f10c1083687b6a5e4b6a7710a217"
     }
   }
 }

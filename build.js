@@ -30,11 +30,11 @@ const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('h
 const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
 /* 頁の順と名。題は頁の h1 から取る。 */
-const PAGES = ['index', 'riron', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'names', 'design'];
+const PAGES = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'names', 'design'];
 /* 上の欄に並べる頁（中身）と、下の欄に並べる頁（決まり）。 */
 const NAV = {
-  ja: [['riron', '理論'], ['taijutsu', '体術'], ['keiko', '稽古'], ['ryuha', '流儀'], ['kishido', '騎士道'], ['yougo', '用語'], ['bigaku', '美学'], ['faq', '問い']],
-  en: [['riron', 'Theory'], ['taijutsu', 'Body art'], ['keiko', 'Training'], ['ryuha', 'Way'], ['kishido', 'Chivalry'], ['yougo', 'Glossary'], ['bigaku', 'Aesthetics'], ['faq', 'Questions']],
+  ja: [['riron', '理論'], ['taikei', '体系'], ['taijutsu', '体術'], ['keiko', '稽古'], ['ryuha', '流儀'], ['kishido', '騎士道'], ['yougo', '用語'], ['bigaku', '美学'], ['faq', '問い']],
+  en: [['riron', 'Theory'], ['taikei', 'System'], ['taijutsu', 'Body art'], ['keiko', 'Training'], ['ryuha', 'Way'], ['kishido', 'Chivalry'], ['yougo', 'Glossary'], ['bigaku', 'Aesthetics'], ['faq', 'Questions']],
 };
 const FOOT = {
   ja: [['about', 'このサイトについて'], ['legal', '免責事項'], ['legality', '適法性の説明'], ['terms', '利用規約'], ['privacy', '個人情報の取り扱い'], ['requests', '求めと連絡'], ['names', '名称と権利'], ['design', '意匠']],
@@ -42,16 +42,16 @@ const FOOT = {
 };
 const OKITE = [
   { no: '一', kanji: '正中不譲', yomi: 'せいちゅうゆずらず', gloss: '正中は自らのもの。誰にも明け渡さない。',
-    origin: '論文 Manifesto of Imperial Selfhood。', link: '体術では、正中を外さず、己の拍子を保つことがこれにあたる。',
-    en: { head: 'Yield not the centre', gloss: "The centre line is one's own. It is given up to no one.", origin: 'the paper Manifesto of Imperial Selfhood.',
+    origin: '理念「剣を己の象徴とする」。', link: '体術では、正中を外さず、己の拍子を保つことがこれにあたる。',
+    en: { head: 'Yield not the centre', gloss: "The centre line is one's own. It is given up to no one.", origin: 'the founding idea, "the sword as one\'s own symbol".',
       link: "In the body art, this means not leaving the centre line and keeping one's own rhythm." } },
   { no: '二', kanji: '独立自足', yomi: 'どくりつじそく', gloss: '師にも群れにも頼らず、一人で足りる。',
-    origin: '論文 The Nobility and Exemplarity of the Celibate Individual と、独我流の覚書。', link: '稽古では、一人の稽古を本体とすることがこれにあたる。',
-    en: { head: 'Stand alone, suffice alone', gloss: 'Rely on neither teacher nor crowd; one person is enough.', origin: 'the paper The Nobility and Exemplarity of the Celibate Individual, and the memo on Dokuga-ryū.',
+    origin: '独我流の覚書。', link: '稽古では、一人の稽古を本体とすることがこれにあたる。',
+    en: { head: 'Stand alone, suffice alone', gloss: 'Rely on neither teacher nor crowd; one person is enough.', origin: 'the memo on Dokuga-ryū.',
       link: 'In training, this means taking solo practice as the main body of training.' } },
   { no: '三', kanji: '機前先測', yomi: 'きぜんせんそく', gloss: '機は開けばすぐ閉じる。開く前に測り終える。',
-    origin: '黄金比の窓の予想と、その解決。', link: '体術では、間を測り、相手の拍子から機を読んで入ることがこれにあたる。',
-    en: { head: 'Measure before the moment opens', gloss: 'The moment closes as soon as it opens. The measuring is finished before it opens.', origin: 'the golden-window conjecture and its resolution.',
+    origin: '理論の「一つの理」の機。', link: '体術では、間を測り、相手の拍子から機を読んで入ることがこれにあたる。',
+    en: { head: 'Measure before the moment opens', gloss: 'The moment closes as soon as it opens. The measuring is finished before it opens.', origin: 'the moment in "One reason" on the Theory page.',
       link: "In the body art, this means measuring the distance, reading the moment from the other's rhythm, and entering." } },
   { no: '四', kanji: '不握而断', yomi: 'にぎらずしてたつ', gloss: '掴めば掴んだ手に縛られる。握らず、線と拍子で断つ。',
     origin: '理念「私の象徴としての剣」。', link: '体術では、接点で線をずらし、正中と足の運びで崩すことがこれにあたる。',
@@ -72,7 +72,7 @@ const T = {
     licence: '文と図は CC BY 4.0、コードは MIT です。',
     report: '誤りの知らせ', repo: 'リポジトリ', updated: '最終更新',
     desc: '根本卓哉が創った創作武術、天機剣理流。理念・流の掟・体術・稽古・理論・用語を記す。暴力を推奨するものではありません。',
-    figure: '機の窓と一本の斬り筋の図。割引の値を 0 から 1 まで並べた線のうち、1/φ から 2/3 までの狭い窓を、傾き 1/φ の一本の線が斬っています。',
+    figure: '機の窓と一本の斬り筋の図。0 から 1 までの線のうち、1/φ から 2/3 までの狭い窓を、傾き 1/φ の一本の線が斬っています。',
     notfound: ['頁が見つかりません', 'この頁はありません。', 'はじめの頁へ'],
   },
   en: {
@@ -84,7 +84,7 @@ const T = {
     licence: 'Text and figures under CC BY 4.0; code under the MIT licence.',
     report: 'Report an error', repo: 'Repository', updated: 'Last updated',
     desc: 'Tenki Kenri-ryū, a martial art created by Takuya Nemoto: its founding idea, precepts, body art, training, theory and glossary. It does not encourage violence.',
-    figure: 'The window of the moment and a single cut. On a line of discount values from 0 to 1, a narrow window from 1/φ to 2/3 is crossed by one line of slope 1/φ.',
+    figure: 'The window of the moment and a single cut. On a line from 0 to 1, a narrow window from 1/φ to 2/3 is crossed by one line of slope 1/φ.',
     notfound: ['Page not found', 'This page does not exist.', 'Go to the first page'],
   },
 };
@@ -293,7 +293,8 @@ function markIco(sizes) {
   return Buffer.concat([head, dir, ...pngs]);
 }
 
-/* 関連する著作（2026-12-01、利用者が求めた）。はじめの頁の頭に、独我流を先に並べる。
+/* 関連する著作（2026-12-01、利用者が求めた）。はじめの頁の頭に置く。
+ * 2026-12-03 から、流派の名と最初の問いが実際に出た独我流の覚書だけを載せる。研究の稿と論考は、武術の裏付けに見えるので載せない。
  * 番号は、どれも運営者の記録（cpsbvbng26-dotcom の docs/doi-index.md と catalog.json、各リポジトリの README）から写したもので、推測で書かない。
  * 写した所は verification/dois.json に記し、検査が、サイトに出る番号がそこにあるかを見る。
  * corr は、その著作が流のどこに対応するかと、それを展開した節。 */
@@ -302,26 +303,10 @@ const WORKS = [
     kind: { ja: 'エッセイ。公開ノート（2026-09）', en: 'Essay; a public note (September 2026)' },
     ids: [['DOI', '10.5281/zenodo.22765695']],
     corr: [['ryuha', 'okite-2', '流の掟の二「独立自足」', 'Precept 2, 独立自足'], ['riron', 'adversarial', '流の最初の問い（一人の稽古が排除する三つ）', "The school's first question (the three things solo training leaves out)"]] },
-  { title: 'Manifesto of Imperial Selfhood: The Age of Personal Imperialism and Its Spiritual Existence', titleLang: 'en', short: { ja: '帝国的自己の宣言', en: 'Manifesto of Imperial Selfhood' },
-    kind: { ja: 'エッセイ', en: 'Essay' },
-    ids: [['DOI', '10.5281/zenodo.22057583'], ['SSRN', '10.2139/ssrn.7358818'], ['NDL', 'info:ndljp/pid/15017938']],
-    corr: [['ryuha', 'okite-1', '流の掟の一「正中不譲」', 'Precept 1, 正中不譲']] },
-  { title: 'The Nobility and Exemplarity of the Celibate Individual: An Antinatalist and Ascetic Reconsideration of Autonomy and Quality of Life', titleLang: 'en', short: { ja: '独身の個人の高貴さ', en: 'The Celibate Individual' },
-    kind: { ja: 'エッセイ', en: 'Essay' },
-    ids: [['DOI', '10.5281/zenodo.22058254'], ['SSRN', '10.2139/ssrn.7358779'], ['NDL', 'info:ndljp/pid/15017937']],
-    corr: [['ryuha', 'okite-2', '流の掟の二「独立自足」', 'Precept 2, 独立自足']] },
-  { title: 'Resolution of the Golden-Window Conjecture and Related Results on β-Transformations with a Hole and on the Trinity-Infinity Series II Game', titleLang: 'en', short: { ja: '黄金比の窓の予想の解決', en: 'The golden-window resolution' },
-    kind: { ja: '数学の稿', en: 'Mathematical manuscript' },
-    ids: [['DOI', '10.6084/m9.figshare.35050300']],
-    corr: [['ryuha', 'okite-3', '流の掟の三「機前先測」', 'Precept 3, 機前先測'], ['riron', 'one-reason', '機の理論（一つの理）', 'The theory of the moment (one reason)']] },
-  { title: 'self-correction: 一人の研究者による、自分の公開した主張の訂正の全記録', titleLang: 'ja', short: { ja: '自己訂正の記録', en: 'The self-correction record' },
-    kind: { ja: 'データセット', en: 'Dataset' },
-    ids: [['DOI', '10.5281/zenodo.24033596']],
-    corr: [['ryuha', 'okite-5', '流の掟の五「断過存己」', 'Precept 5, 断過存己'], ['keiko', 'learning', '稽古の学び方', 'How training is learned']] },
 ];
 const WORKS_T = {
-  ja: { head: '関連する著作', lead: ['天機剣理流のもとになった、根本卓哉自身の著作である。独我流の覚書を先に置く。', 'どれも査読を経ていない公開の稿と記録で、番号は根本卓哉の記録から写した。'], corr: '対応', ids: '所在' },
-  en: { head: 'Related works', lead: ["Takuya Nemoto's own works on which Tenki Kenri-ryū draws. The Dokuga-ryū memo comes first.", "All are public manuscripts and records that have not been peer reviewed; the identifiers are copied from Takuya Nemoto's records."], corr: 'Corresponds to', ids: 'Where' },
+  ja: { head: '関連する著作', lead: ['天機剣理流の名と最初の問いが出た、根本卓哉自身の覚書である。', '査読を経ていない公開の覚書で、番号は根本卓哉の記録から写した。'], corr: '対応', ids: '所在' },
+  en: { head: 'Related works', lead: ["Takuya Nemoto's own memo, in which the name of Tenki Kenri-ryū and its first question appeared.", "It is a public memo that has not been peer reviewed; the identifier is copied from Takuya Nemoto's records."], corr: 'Corresponds to', ids: 'Where' },
 };
 function idLink(kind, id) {
   if (kind === 'NDL') return `<span class="id">NDL ${esc(id)}</span>`;
@@ -456,12 +441,6 @@ const PLAN = (() => {
           o.push(`<circle class="fig-node" cx="${x}" cy="${y}" r="9"/>`, `<path class="fig-move" d="M ${r3(cx + R * Math.cos(mid - 0.42))} ${r3(cy + R * Math.sin(mid - 0.42))} A ${R} ${R} 0 0 1 ${r3(cx + R * Math.cos(mid + 0.42))} ${r3(cy + R * Math.sin(mid + 0.42))}"/>`);
           const ax = x > cx + 5 ? 'start' : x < cx - 5 ? 'end' : 'middle', dx = ax === 'start' ? 18 : ax === 'end' ? -18 : 0, dy = y < cy - 60 ? -18 : y > cy + 60 ? 34 : 6; o.push(t(x + dx, y + dy, L[k], ax)); }
         return o.join(''); } },
-    kizen: { L: { ja: ['0', '1/φ', '2/3', '1', '機の窓', '測り終える'], en: ['0', '1/φ', '2/3', '1', 'window of the moment', 'measuring finished'] },
-      cap: { ja: '機前先測の図。割引の値 δ を 0 から 1 まで並べた線の上で、機の窓は 1/φ から 2/3 までの狭い間です。窓が開く前に、測り終えます。', en: 'Measure before the moment opens. On the line of discount values δ from 0 to 1, the window of the moment is the narrow interval from 1/φ to 2/3. The measuring is finished before the window opens.' },
-      draw: (L) => { const x0 = 60, x1 = 540, at = (v) => r3(x0 + (x1 - x0) * v), y = 240, a = 1 / PHI, b = 2 / 3;
-        return [`<rect class="fig-band-a" x="${at(a)}" y="${y - 120}" width="${r3(at(b) - at(a))}" height="150"/>`, line(x0, y, x1, y, 'fig-body'),
-          ...[0, a, b, 1].map((v) => line(at(v), y - 10, at(v), y + 10, 'fig-tick')), t(at(0), y + 40, L[0]), t(at(a) - 6, y + 40, L[1], 'end'), t(at(b) + 6, y + 40, L[2], 'start'), t(at(1), y + 40, L[3]),
-          t(r3((at(a) + at(b)) / 2), y - 132, L[4]), move([[at(0.42), y - 60], [r3(at(a) - 6), y - 60]]), `<circle class="fig-self" cx="${at(0.42)}" cy="${y - 60}" r="7"/>`, t(at(0.42), y - 80, L[5])].join(''); } },
   };
   return D;
 })();

@@ -22,8 +22,6 @@ The precepts of the school are five, each held in four characters.
 
 {{OKITE_LIST}}
 
-Tenki Kenri-ryū does not encourage violence.
-
 The origin of each precept is on the [Way](ryuha.en.html#okite) page, the use of the body on the [Body art](taijutsu.en.html) page, and the order of training on the [Training](keiko.en.html) page.
 
 ## The self-given name
@@ -32,18 +30,17 @@ Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 
 Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
 It is not a traditional school and belongs to the lineage of no school.
-It was worked out over long experience, and its name was chosen to reflect the one who made it.
+It was put together from experience of training in a dojo and from the question of solo training ([Sources in experience](ryuha.en.html#sources)).
 On that basis, Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
 {{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
 
 ## Strength
 
-When this school speaks of strength, it means two things.
-One is strength as a theory, measured by stating its own ways to fail, correcting errors without erasing them, and resting on no authority.
-The other is the working of the body that training aims at: keeping the centre line, measuring the distance, reading the moment, and unbalancing without seizing.
-Neither is a promise of winning.
-The full definition is on the [Theory](riron.en.html) page.
+When this school speaks of strength, it means the working of the body that training aims at.
+It is keeping the centre line, measuring the distance, reading the moment, and unbalancing without seizing.
+It is not a promise of winning, and it is compared with no other martial art.
+How the theory is written, and its limits, are on the [Theory](riron.en.html) page.
 
 ## Notices first
 
@@ -57,7 +54,8 @@ The details are on the [Disclaimer](legal.en.html) page.
 
 ## Pages
 
-- [Theory](riron.en.html): the definition of strength, the one reason joining the sword, the moment and unbalancing, and the critique of transmission
+- [Theory](riron.en.html): what strength means, how the theory is written, where the words come from, the one reason joining the sword, the moment and unbalancing, its own limits, and the critique of transmission
+- [System](taikei.en.html): kinds of statement, the model, definitions, postulates, propositions with proofs, hypotheses that can fail, norms, and where the techniques stand
 - [Body art](taijutsu.en.html): the design, the three ranges, the nine fundamentals, the four domains, the line of the sword and the line of the body, the inner method, figures
 - [Training](keiko.en.html): the order of training, five solo forms, five paired forms, paired practice, application, the final stage, how training is learned, daily practice
 - [Way](ryuha.en.html): the name, the founding idea, the precepts, symbols and origins, the meaning of the characters, sources in experience

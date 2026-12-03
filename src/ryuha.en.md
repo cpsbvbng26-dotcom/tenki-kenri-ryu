@@ -29,11 +29,10 @@ Each four-character precept is given with its reading, its meaning, its origin a
 
 ## Symbols and origins
 
-Tenki Kenri-ryū was born from Takuya Nemoto's own symbols.
-Each symbol appears in work Takuya Nemoto has already made public, and here it is carried over into the content of the martial art.
+The symbols of Tenki Kenri-ryū are marks that state its ideas briefly.
 Family history and ancestors are not among the origins of this school.
 That is because no lineage or pedigree is claimed.
-There are 6 symbols.
+There are 4 symbols.
 
 ### The sword
 
@@ -42,27 +41,14 @@ The sword, which decides right and wrong with a single line, is taken as one's o
 
 - Origin: the name recorded in the memo on Dokuga-ryū, 「「独我流」天機剣理流格闘術」.
 
-### The golden-ratio window
+### The window and the single line
 
-The moment opens briefly, like a narrow window.
-Tenki Kenri-ryū does not wait for the moment; it measures and reads when the window opens.
-The proportions of the figures on this site follow φ, but that is a visual proportion, not a claim that it is the best proportion for the movement of the body.
+The time when the other's guard opens is short, like a narrow window.
+Tenki Kenri-ryū does not move after the guard opens; it measures the distance and the rhythm before.
+The mark and the figures of this site draw that window as a thin band, and the single line as the line of a cut.
+The proportions of the figures follow φ, but that is a visual proportion, not a claim that it is the best proportion for the movement of the body.
 
-- Origin: the golden-window conjecture (the window runs from a discount factor of 1/φ to 2/3) and its resolution.
-
-### Imperial selfhood
-
-The manifesto's idea of governing oneself is carried, in the body art, into governing one's own centre line and composure oneself.
-The first precept, yield not the centre (正中不譲), is rooted here.
-
-- Origin: the paper Manifesto of Imperial Selfhood.
-
-### The one who stands alone
-
-From the paper on the nobility of the one who suffices alone comes the stance of standing alone and completing training alone.
-The second precept, stand alone, suffice alone (独立自足), is rooted here.
-
-- Origin: the paper The Nobility and Exemplarity of the Celibate Individual.
+- Origin: the third precept, measure before the moment opens (機前先測).
 
 ### Self-correction
 
@@ -112,7 +98,7 @@ Sharing a reason is not sharing a lineage.
 Tenki Kenri-ryū is not derived from any aikido school or organisation, is not part of one, and is not approved by one.
 The fundamentals and forms of the body art were put together by Tenki Kenri-ryū itself; no technique or curriculum was taken from any school.
 
-## Sources in experience
+## Sources in experience {#sources}
 
 The experience behind the founding idea and the precepts rests on what Takuya Nemoto has already said in the public record.
 The quotations are kept word for word in `verification/sources.json` in the repository.
@@ -121,7 +107,6 @@ The quotations are kept word for word in `verification/sources.json` in the repo
 - The question of solo training rests on the page on Dokuga-ryū. The page says that a martial art is tested only before others, and that most training is done alone (`tkr-others`, `tkr-alone`).
 - The same page says that even with a partner, the test is not complete (`tkr-unverified`).
 - The idea of correcting an error instead of treating it as if it never happened can also be seen in the profile (`tkr-errata`).
-- The window of the moment rests on the golden-window conjecture and its resolution (`tkr-window`, `tkr-solved`).
 - Checking before cutting rests on Takuya Nemoto's rule of checking at least ten times (`tkr-ten`).
 - Giving no rank rests on the page on Dokuga-ryū, which says it holds no rank or title, teaches nothing and has no successor (`tkr-no-rank`).
 - The words of that page, that Dokuga-ryū is not a school, are kept as they are (`tkr-not-school`).
