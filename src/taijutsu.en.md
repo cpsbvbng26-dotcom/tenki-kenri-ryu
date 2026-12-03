@@ -184,6 +184,6 @@ The knowing body is the working that senses the moment first, with the body.
 The knowing mind is the working that reads the moment and the other's responses with the ways of thinking of philosophy and game theory.
 
 - Composure: one is not dragged along by the other's movement and keeps one's own rhythm.
-- Reading the moment: one reads the other's rhythm and when their posture opens. In an exchange that repeats, how long one can wait for what lies ahead decides the moment. The window of the moment is narrow, and nothing moves outside it.
+- Reading the moment: one reads the other's rhythm and when their posture opens. The opening is short, so the distance and the rhythm are measured before it. Nothing moves outside the window of the moment.
 - Reading ahead: before moving, one pictures the other's best response. The best response of game theory is placed ahead of the movement.
 - Readiness alone: the three that Dokuga-ryū lists, betrayal, deception and surprise, are what training usually leaves out. Tenki Kenri-ryū places them in the inner method as things to anticipate in the situation. They are not things one does.

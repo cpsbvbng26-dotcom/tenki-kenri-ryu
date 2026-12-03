@@ -6,7 +6,7 @@ Last updated: 2026-12-01.
 
 The colours are paper, ink and an indigo-tinged steel. Only calm colours are used.
 The head of the page is an ink plate printed with one cut line and the window of the moment.
-The window is the narrow interval from 1/φ to 2/3 on the line of discount values from 0 to 1.
+The window is the narrow interval from 1/φ to 2/3 on a line from 0 to 1.
 The cut line passes through the middle of that window, with slope 1/φ.
 The window and the cut line give direct form to the meanings of tenki and kenri.
 The precepts are printed large, four characters each, on ink plaques.
