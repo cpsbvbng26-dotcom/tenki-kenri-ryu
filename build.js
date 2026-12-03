@@ -30,15 +30,15 @@ const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('h
 const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
 /* 頁の順と名。題は頁の h1 から取る。 */
-const PAGES = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'names', 'design'];
+const PAGES = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'kaitei', 'names', 'design'];
 /* 上の欄に並べる頁（中身）と、下の欄に並べる頁（決まり）。 */
 const NAV = {
   ja: [['riron', '理論'], ['taikei', '体系'], ['taijutsu', '体術'], ['keiko', '稽古'], ['ryuha', '流儀'], ['kishido', '騎士道'], ['yougo', '用語'], ['bigaku', '美学'], ['faq', '問い']],
   en: [['riron', 'Theory'], ['taikei', 'System'], ['taijutsu', 'Body art'], ['keiko', 'Training'], ['ryuha', 'Way'], ['kishido', 'Chivalry'], ['yougo', 'Glossary'], ['bigaku', 'Aesthetics'], ['faq', 'Questions']],
 };
 const FOOT = {
-  ja: [['about', 'このサイトについて'], ['legal', '免責事項'], ['legality', '適法性の説明'], ['terms', '利用規約'], ['privacy', '個人情報の取り扱い'], ['requests', '求めと連絡'], ['names', '名称と権利'], ['design', '意匠']],
-  en: [['about', 'About'], ['legal', 'Disclaimer'], ['legality', 'Legality'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['requests', 'Requests'], ['names', 'Names and rights'], ['design', 'Design']],
+  ja: [['about', 'このサイトについて'], ['legal', '免責事項'], ['legality', '適法性の説明'], ['terms', '利用規約'], ['privacy', '個人情報の取り扱い'], ['requests', '求めと連絡'], ['kaitei', '改訂の方針'], ['names', '名称と権利'], ['design', '意匠']],
+  en: [['about', 'About'], ['legal', 'Disclaimer'], ['legality', 'Legality'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['requests', 'Requests'], ['kaitei', 'Revision policy'], ['names', 'Names and rights'], ['design', 'Design']],
 };
 const OKITE = [
   { no: '一', kanji: '正中不譲', yomi: 'せいちゅうゆずらず', gloss: '正中は自らのもの。誰にも明け渡さない。',
