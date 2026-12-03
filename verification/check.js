@@ -248,6 +248,16 @@ const PINS = {
     TENNEN.ja, '商標の登録簿は、確かめていません。', '運営者は、2026-12-01 に、登録簿を確かめないと決めました。', '天機剣理流の名を、商標として登録していません。'],
     en: ['This title is not a title set by law.', "The name was searched so as not to be confused with anyone else's name.", 'A web search on 2026-12-01 found no school named Tenki Kenri-ryū.',
       TENNEN.en, 'The trademark register has not been checked.', 'On 2026-12-01, the operator decided not to check the register.', 'The name Tenki Kenri-ryū is not registered as a trademark.'] },
+  /* 参加の規程（2026-12-04、利用者が issue と Discord の参加型にした）。18 歳以上、教えない、体を動かした報告を受けない、言語モデルに渡さない。 */
+  sanka: { ja: ['18 歳以上の人。', '18 歳未満だと分かったときは、その人の書き込みを消し、場から外します。', '技を教わる場でも、教える場でもありません。天機剣理流は、個人に教えず、稽古の場を開きません。',
+    '体を動かして確かめた報告は、issue でも Discord でも受けません。', '会って稽古することや、人が集まることを呼びかけること。',
+    '運営者は、書き込みを言語モデルに渡しません。同意があっても渡しません。', '書き込みは、書いた人の考えです。このサイトや運営者の見解ではありません。',
+    '加わる人に不利になる改めは、効力を持つ日の 14 日前までに、この頁で示します。'],
+    en: ['People aged 18 or over.', 'When someone turns out to be under 18, their posts are removed and they are removed from the place.',
+      'It is not a place to be taught techniques, nor to teach them. Tenki Kenri-ryū teaches no individual and opens no place of training.',
+      'Reports of checks made by moving the body are received neither in issues nor on Discord', 'Call for meeting to train, or for people to gather.',
+      'The operator gives posts to no language model, even with consent.', 'A post is the view of the person who wrote it, not of this site or of the operator.',
+      'A revision that is to the disadvantage of participants is shown on this page at least 14 days before it takes effect.'] },
   legality: { ja: ['この読みは、弁護士の確認を受けていません。', 'この頁は、運営者の理解を書いたもので、法的な助言でも保証でもありません。', '写しの無い法令は、条の名だけを挙げ、文は引きません。'],
     en: ['This reading has not been checked by a lawyer.', "This page states the operator's understanding; it is neither legal advice nor a guarantee.", 'Laws without a copy are named by article only, and their text is not quoted.'] },
   requests: { ja: ['このほかの連絡先は作りません。', '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', 'このサイトには、ほかの人が書き込む場がありません。'],
@@ -278,7 +288,8 @@ const PLAIN = {
 };
 /* 理念の一文は、利用者が決めた文で、太刀筋の語を持つ。 */
 /* 心法を神秘でないと言う二文は、その語を打ち消すために持つ。 */
-const PLAIN_OK = ['身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
+/* 参加の規程の一文は、Discord を共にするサイトの名（Stealth Wizard）を挙げる（2026-12-04）。 */
+const PLAIN_OK = ['Discord: the three sites Stealth Wizard, Tenki Kenri-ryū, and the abc conjecture and IUT share one server, with a room for each site.', '身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
 /* 呼び方（2026-12-01）。利用者が「理主」と決めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
  * 理主は、名乗りの「天機剣理流理主」と、その言葉を説く一文の中だけに出る。 */
 const TITLES = { ja: ['開祖', '宗主', '始祖', '初代', '一代'], en: [/founder/i, /grand ?master/i, /headmaster/i, /patriarch/i, /first generation/i, /sole bearer/i] };
@@ -825,6 +836,9 @@ function breaks(x) {
     ['免責事項から守り手が位でない旨を外す', rep('site/legal.html', '守り手を託すことは、誰かの技を認めることでも、位を与えることでもありません。', ''), '決まりの頁（legal）'],
     ['英語の免責事項の守り手を、今いることにする', rep('site/legal.en.html', 'At present there is no keeper.', 'At present there is a keeper.'), '決まりの頁（legal）'],
     ['免責事項から団体でない旨を外す', rep('site/legal.html', '団体ではありません。構成員も会員も募りません。法人格はありません。', ''), '決まりの頁（legal）'],
+    ['参加の規程から 18 歳以上の条件を外す', rep('site/sanka.html', '18 歳以上の人。', ''), '決まりの頁（sanka）'],
+    ['英語の参加の規程から、言語モデルに渡さない旨を外す', rep('site/sanka.en.html', 'The operator gives posts to no language model, even with consent.', ''), '決まりの頁（sanka）'],
+    ['参加の規程から、体を動かした報告を受けない旨を外す', rep('site/sanka.html', '体を動かして確かめた報告は、issue でも Discord でも受けません。', ''), '決まりの頁（sanka）'],
     ['名称と権利から称号でない旨を外す', rep('site/names.html', 'この名乗りは、法令が定める称号ではありません。', ''), '決まりの頁（names）'],
     ['英語の名称と権利から商標の文を外す', rep('site/names.en.html', 'The name Tenki Kenri-ryū is not registered as a trademark.', ''), '決まりの頁（names）'],
     ['適法性から弁護士の確認の文を外す', rep('site/legality.html', 'この読みは、弁護士の確認を受けていません。', ''), '決まりの頁（legality）'],
@@ -902,7 +916,7 @@ function breaks(x) {
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
-    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 19 です。', '頁は日英それぞれ 18 です。'), '散文の数'],
+    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 20 です。', '頁は日英それぞれ 19 です。'), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['適法性の句を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[1].quotes[0].text = '学位その他の称号'; }), '適法性の表'],
     ['適法性の保つ文を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[0].by[0].ja = '稽古は木刀で行います。'; }), '適法性の表'],
