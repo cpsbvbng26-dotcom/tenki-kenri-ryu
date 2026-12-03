@@ -22,6 +22,16 @@ It takes no political position and endorses no political movement.
 It criticises no real person or organisation by name.
 It compares its strength with no other martial art and with the grades or titles of no organisation.
 
+## Legal standing {#status}
+
+- At present, Tenki Kenri-ryū is a created martial art set down by Takuya Nemoto. The text and figures of the site are his personal works.
+- From 2026-12-03, it aims to be an unincorporated association that seeks members. Such an association is treated as an association only once it has an organisation of members, decision by majority, continuity when members change, and rules on its representative, general meeting and property.
+- While it has no members, it does not meet these requirements, and Tenki Kenri-ryū is not yet an association.
+- It has no legal personality. It is not a general incorporated association, a specified non-profit corporation, a company or a religious corporation, and it uses none of their names.
+- "Martial arts organisation" and "school" are not categories set by law. Tenki Kenri-ryū belongs to no martial arts federation or association, and none has approved it.
+- It takes no fee and sells nothing, so it does no business.
+- The self-given name is not a title set by law.
+
 ## No encouragement of violence
 
 Tenki Kenri-ryū does not encourage violence.
