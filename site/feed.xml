@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><title>天機剣理流 変更の記録</title><id>https://tenki-kenri-ryu.vercel.app/feed.xml</id><updated>2026-12-03T00:00:00+09:00</updated><link rel="self" href="https://tenki-kenri-ryu.vercel.app/feed.xml"/><link rel="alternate" href="https://tenki-kenri-ryu.vercel.app/"/><author><name>根本卓哉</name><uri>https://orcid.org/0009-0000-1406-0547</uri></author>
 <entry><title>変更の記録 2026-12-03</title><id>tag:tenki-kenri-ryu.vercel.app,2026-12-03:changelog</id><updated>2026-12-03T00:00:00+09:00</updated><link rel="alternate" href="https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md"/><content type="text">- 利用者が、天機剣理流を任意団体にする方針に変えました。構成員の募集の頁を置き、募る理由、構成員がすること、団体がしないこと、加われる人、加わり方、規約の案を書きました。法人格はありません。構成員が加わり規約が定まるまでは、根本卓哉が一人で運営します。団体は、構成員に技を教えず、構成員が組む稽古の場を開かず、位・免状・段・称号を出さず、会費も寄付も受けません。名乗りは団体の役職ではありません。はじめの頁・免責事項・適法性の説明・問い・求めと連絡・個人情報の取り扱い・このサイトについて・README の「会員を募らない」「団体ではない」の文を改め、個人情報の取り扱いに申し込みで受けるものとその目的を足しました。頁は日英それぞれ 20 です。
+- 構成員になれるのは、ヌスクァマの叙任と同じく、運営者とオンラインの外で、法令に反しない形で既に知り合っている人に限りました。オンラインだけの知り合いと、加わるために会うことは数えません。申し込みは運営者が本人から直接受け、公開の窓口では受けません。利用者が求めました。
 - 名乗りの大きさと中身の差は、切り取られると笑いの種になります。利用者がその危うさを指摘し、Claude が中身を改めました。
 - 理論の頁から「理論上最強格」の節を外しました。強さは、稽古が目指す身の働きとしてだけ書きます。「強さの定め」の五つは、誤りを見つけやすくする「理論の書き方」に改めました。
 - 研究の稿を武術の裏付けにする文を外しました。黄金比の窓の予想（割引因子の窓と、その解決）、Trinity-Infinity の作用素、機前先測の図がそれにあたります。流の掟の由来と、流儀の頁の象徴からも、論文を外しました。象徴は、剣・窓と一本の線・自己訂正・独我流になりました。
