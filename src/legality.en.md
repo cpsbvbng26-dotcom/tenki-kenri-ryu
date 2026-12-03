@@ -30,7 +30,7 @@ The explanation below rests on the following facts. Each can be checked in the p
 - No class or course is held, and no individual is taught.
 - No certificate or rank is issued.
 - Members are sought, but they are taught no techniques, and no place is opened where they train with a partner.
-- The site collects nothing from readers, and there is no place where others can post. Applications to join are received by email and handled as the Privacy page sets out.
+- The site collects nothing from readers, and there is no place where others can post. Applications to join are received directly from people the operator already knows, and handled as the Privacy page sets out.
 - No real person or organisation is criticised by name.
 
 ## Law by law

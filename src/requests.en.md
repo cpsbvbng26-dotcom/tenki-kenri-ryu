@@ -12,9 +12,9 @@ Last updated: 2026-12-03.
 
 Requests are received through the repository's [error report form](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml).
 Security problems follow the procedure in the repository's `SECURITY.md`.
-Applications to join are received by email, as the [Members: a call](members.en.html) page describes.
+Applications to join are not received through any public channel, as the [Members: a call](members.en.html) page describes.
 No other contact point is created.
-There is no input field.
+There is no email address and no input field.
 
 ## Requests are public
 

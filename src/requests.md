@@ -12,9 +12,9 @@
 
 求めは、リポジトリの[誤りの知らせの様式](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml)で受けます。
 セキュリティの問題は、リポジトリの `SECURITY.md` の受け方によります。
-構成員の申し込みは、[構成員の募集](members.html)の頁のとおり、メールで受けます。
+構成員の申し込みは、[構成員の募集](members.html)の頁のとおり、公開の窓口では受けません。
 このほかの連絡先は作りません。
-書き込む欄も置きません。
+メールの宛先も、書き込む欄も置きません。
 
 ## 公開されること
 

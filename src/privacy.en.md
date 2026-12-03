@@ -35,12 +35,12 @@ Copies kept in GitHub's edit history may not be removable by the operator.
 
 ## Applications to join
 
-Applications to join are received by email (see [Members: a call](members.en.html)).
-What is received is the applicant's name, that they are 18 or over, the country they live in, why they would like to join, and the sender's email address.
+Applications to join are received by the operator directly from the applicant (see [Members: a call](members.en.html)). They are not received through any public channel.
+What is received is the applicant's name, that they are 18 or over, the country they live in, why they would like to join, and an email address for contact.
 It is used only to decide on the application, to keep the list of members, and to send notices of the general meeting.
 This purpose is written on this page and on the call, so that applicants can read it before they write.
 The list of members is not published. Only the number of members is published.
-Email is handled by the operator's email provider under its own rules.
+Email notices of the general meeting are handled by the operator's email provider under its own rules.
 
 ## Giving content to language models
 

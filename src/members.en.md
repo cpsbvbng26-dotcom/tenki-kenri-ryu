@@ -30,6 +30,7 @@ Training with a partner, throws, ground techniques and breakfalls are done under
 ## Who can join
 
 - Individuals aged 18 or over. Organisations cannot join.
+- People whom the operator already knows outside the internet, in a way that breaks no law. Acquaintance only online, and meeting in order to join, do not count.
 - People who agree that violence is not encouraged, and who agree to the rules below.
 - People who are not members of an organised crime group and do not act together with one.
 
@@ -37,14 +38,17 @@ The decision does not take into account the applicant's nationality, race, ethni
 
 ## How to join
 
-Send an email to the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547), with:
+Anyone who would like to join tells the operator directly.
+Applications are not received through any public channel.
+The operator receives:
 
 - your name;
 - that you are 18 or over;
 - the country you live in;
-- one sentence on why you would like to join.
+- one sentence on why you would like to join;
+- an email address for contact.
 
-What you write is used only to decide on the application, to keep the list of members, and to send notices of the general meeting, as the [Privacy](privacy.en.html) page sets out.
+What you give is used only to decide on the application, to keep the list of members, and to send notices of the general meeting, as the [Privacy](privacy.en.html) page sets out.
 Applications, and anything else people write, are not passed to any language model, even with consent.
 The list of members is not published. Only the number of members is published.
 
