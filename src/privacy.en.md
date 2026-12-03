@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-03.
 
 ## Who handles personal data
 
@@ -32,6 +32,15 @@ Error reports are received as issues on GitHub (United States).
 Issues are public and are handled by GitHub under its own rules.
 Personal data written in an issue is removed by the operator on finding it; where it cannot be removed, the issue is deleted.
 Copies kept in GitHub's edit history may not be removable by the operator.
+
+## Applications to join
+
+Applications to join are received by email (see [Members: a call](members.en.html)).
+What is received is the applicant's name, that they are 18 or over, the country they live in, why they would like to join, and the sender's email address.
+It is used only to decide on the application, to keep the list of members, and to send notices of the general meeting.
+This purpose is written on this page and on the call, so that applicants can read it before they write.
+The list of members is not published. Only the number of members is published.
+Email is handled by the operator's email provider under its own rules.
 
 ## Giving content to language models
 

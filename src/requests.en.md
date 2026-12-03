@@ -1,6 +1,6 @@
 # Requests
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-03.
 
 ## What can be requested
 
@@ -12,8 +12,9 @@ Last updated: 2026-12-01.
 
 Requests are received through the repository's [error report form](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml).
 Security problems follow the procedure in the repository's `SECURITY.md`.
+Applications to join are received by email, as the [Members: a call](members.en.html) page describes.
 No other contact point is created.
-There is no email address and no input field.
+There is no input field.
 
 ## Requests are public
 

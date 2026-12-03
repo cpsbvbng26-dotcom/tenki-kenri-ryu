@@ -10,7 +10,8 @@ It does not promise results in fighting or in self-defence because it will not s
 ## Where can I learn it?
 
 Nowhere.
-Tenki Kenri-ryū holds no classes or courses and seeks no members.
+Tenki Kenri-ryū holds no classes or courses.
+It seeks [members](members.en.html), but teaches no techniques to them either.
 Everything that is written is on this site, and there is no hidden teaching.
 Solo training can begin with the daily practice.
 

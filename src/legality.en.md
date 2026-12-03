@@ -1,6 +1,6 @@
 # Legality
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-03.
 
 ## Where this page stands
 
@@ -28,8 +28,9 @@ The explanation below rests on the following facts. Each can be checked in the p
 - Training is done empty-handed, and no blade is held.
 - No fee is taken from anyone; nothing is sold, and no donation or advertising is accepted.
 - No class or course is held, and no individual is taught.
-- No members are sought, and no certificate or rank is issued.
-- Nothing is collected from readers, and there is no place where others can post.
+- No certificate or rank is issued.
+- Members are sought, but they are taught no techniques, and no place is opened where they train with a partner.
+- The site collects nothing from readers, and there is no place where others can post. Applications to join are received by email and handled as the Privacy page sets out.
 - No real person or organisation is criticised by name.
 
 ## Law by law

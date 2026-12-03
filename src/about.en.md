@@ -29,4 +29,4 @@ The checks confirm the fixed sentences, counts, statutory phrases, colour contra
 
 ## The policy pages
 
-The [Disclaimer](legal.en.html), [Legality](legality.en.html), [Terms](terms.en.html), [Privacy](privacy.en.html), [Requests](requests.en.html), [Revision policy](kaitei.en.html), [Names and rights](names.en.html) and [Design](design.en.html) pages can be opened from the footer of every page.
+The [Disclaimer](legal.en.html), [Legality](legality.en.html), [Terms](terms.en.html), [Privacy](privacy.en.html), [Requests](requests.en.html), [Members](members.en.html), [Revision policy](kaitei.en.html), [Names and rights](names.en.html) and [Design](design.en.html) pages can be opened from the footer of every page.

@@ -45,7 +45,8 @@ How the theory is written, and its limits, are on the [Theory](riron.en.html) pa
 ## Notices first
 
 - Tenki Kenri-ryū has no relation to any existing school or any organisation. No one has approved it.
-- No lineage, transmission document or pedigree is claimed. No members are sought, no fee is taken, no certificate is issued, no individual is taught, and nothing is handed on.
+- No lineage, transmission document or pedigree is claimed. No fee is taken, no certificate is issued, no individual is taught, and nothing is handed on.
+- From 2026-12-03, Tenki Kenri-ryū seeks members. Until members join, it is run by Takuya Nemoto alone (see [Members: a call](members.en.html)).
 - Training is empty-handed. No real blade is held, and no training with blades is recommended.
 - Training that moves the body is done within the limits of one's own physical condition, after making sure it is safe.
 - No claim is made about any benefit to health, mind or spirit.

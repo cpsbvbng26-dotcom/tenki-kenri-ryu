@@ -1,6 +1,6 @@
 # Disclaimer
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-03.
 
 ## About this page
 
@@ -14,8 +14,9 @@ Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
 It is not a traditional school and belongs to the lineage of no school.
 This site records its reason, its body art and its way of training.
 It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.
-It is not a religion. It asks for no faith and has no rites, no members and no believers.
-It is not an organisation; it is the self-given name of Takuya Nemoto alone.
+It is not a religion. It asks for no faith and has no rites and no believers.
+From 2026-12-03, it aims to be an unincorporated association that seeks members. It has no legal personality.
+Until members join, it is run by Takuya Nemoto alone. The call and the draft rules are on the [Members: a call](members.en.html) page.
 The Takuya Nemoto of this site is the holder of [ORCID 0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547), and is unrelated to anyone else of the same name.
 It takes no political position and endorses no political movement.
 It criticises no real person or organisation by name.
@@ -70,7 +71,7 @@ No claim is made about ki, either for or against.
 
 No lineage, transmission document, transmission or pedigree is claimed.
 None of the following is held: head of a house, lineage originator, master instructor, full licence, dan rank, admission, monthly fee.
-No members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
+No fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
 The title belongs to Takuya Nemoto alone; no one before or after holds it.
 No one is recognised or given a rank in the name of Tenki Kenri-ryū.
 Anyone who claims to do so has no relation to this site.
