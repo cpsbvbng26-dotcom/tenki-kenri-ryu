@@ -21,7 +21,8 @@ It is not a traditional school and belongs to the lineage of no school.
 The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.
 It is not a martial arts class or the office of a school; it teaches no individual and opens no place of training.
 It has no relation to any existing school or organisation, and no one has approved it.
-No lineage, transmission document or pedigree is claimed; no members are sought, no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
+No lineage, transmission document or pedigree is claimed; no fee is taken, no certificate is issued, nothing is taught and nothing is handed on.
+From 2026-12-03, it aims to be an unincorporated association that seeks members. It has no legal personality. Until members join, it is run by Takuya Nemoto alone.
 Training is empty-handed: no real blade is held, and no training with blades is recommended.
 Training in the body art carries a risk of injury. Training with a partner, throws, ground techniques and breakfalls are done under a qualified instructor.
 No claim is made about any benefit to health, mind or spirit.
@@ -45,7 +46,7 @@ On 2026-12-01 the name was raised as the name of a created martial art, and this
 | Way | `src/ryuha.en.md` | The name, the founding idea, the origin of the precepts (`OKITE` in `build.js`), symbols and origins, the meaning of the characters, sources in experience |
 | Chivalry | `src/kishido.en.md` | Handbooks of chivalry, the gap between ideal and reality, Jünger, seven virtues, what is rejected, sources |
 | Glossary, Aesthetics, Questions, About | `src/yougo.en.md`, `src/bigaku.en.md`, `src/faq.en.md`, `src/about.en.md` | Definitions, beauty, common questions, where to start and how it is made |
-| Disclaimer, Legality, Terms, Privacy, Requests, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
+| Disclaimer, Legality, Terms, Privacy, Requests, Members, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
 
 ## Contents
 
