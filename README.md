@@ -38,13 +38,14 @@
 | 頁 | 元 | 中身 |
 | --- | --- | --- |
 | はじめ | `src/index.md` | 関連する著作、暴力を推奨しない旨、理念、流の掟（四字の額）、名乗り、強さ、断りの要点 |
-| 理論 | `src/riron.md` | 強さの定め、一つの理、四つの技域と一つの理、写せないこと、伝承の批判 |
+| 理論 | `src/riron.md` | 強さの意味、理論の書き方、言葉の出所、一つの理、四つの技域と一つの理、五つの書き方の仕組み、隠していないこと、伝承の批判 |
+| 体系 | `src/taikei.md` | 言明の種類、模型、定義、公準、証明つきの命題、崩れる条件つきの仮説、規範、技の位置、限り |
 | 体術 | `src/taijutsu.md` | 設計、三つの間、基本の要九項、四つの技域、剣の線と体の線、心法。図は `build.js` が数から描く |
 | 稽古 | `src/keiko.md` | 稽古の段、一人型五本、相対型五本、相対稽古、応用、極、稽古の学び方、日々の稽古 |
 | 流儀 | `src/ryuha.md` | 名乗り、理念、流の掟の由来（`build.js` の `OKITE`）、象徴と由来、名の由来、字義、経験の典拠 |
 | 騎士道 | `src/kishido.md` | 騎士道の手引き、理想と現実の隔たり、ユンガー、七つの徳、退けるもの、典拠 |
 | 用語・美学・問い・このサイトについて | `src/yougo.md`・`src/bigaku.md`・`src/faq.md`・`src/about.md` | 言葉の定め、美しさ、よくある問い、読む順と作り方 |
-| 免責事項・適法性の説明・利用規約・個人情報の取り扱い・求めと連絡・名称と権利・意匠 | `src/legal.md`・`src/legality.md`・`src/terms.md`・`src/privacy.md`・`src/requests.md`・`src/names.md`・`src/design.md` | 決まり。適法性の説明は `verification/legal-matrix.json` の表から組み、条文の句は `verification/statutes-texts.json` の写しから引く |
+| 免責事項・適法性の説明・利用規約・個人情報の取り扱い・求めと連絡・改訂の方針・名称と権利・意匠 | `src/legal.md`・`src/legality.md`・`src/terms.md`・`src/privacy.md`・`src/requests.md`・`src/kaitei.md`・`src/names.md`・`src/design.md` | 決まり。適法性の説明は `verification/legal-matrix.json` の表から組み、条文の句は `verification/statutes-texts.json` の写しから引く |
 | 英語の頁 | `src/<名>.en.md` | 日本語の頁ごとの英語の訳。食い違うときは日本語の頁が正 |
 
 ## 中身

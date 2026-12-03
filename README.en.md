@@ -38,13 +38,14 @@ On 2026-12-01 the name was raised as the name of a created martial art, and this
 | Page | Source | Contents |
 | --- | --- | --- |
 | Top | `src/index.en.md` | Related works, no encouragement of violence, the founding idea, the precepts (four-character plaques), the name, strength, notices first |
-| Theory | `src/riron.en.md` | What strength means, one reason, the four domains and one reason, why it cannot be copied, a critique of transmission |
+| Theory | `src/riron.en.md` | What strength means, how the theory is written, where the words come from, one reason, the four domains and one reason, how the five rules work, nothing hidden, a critique of transmission |
+| System | `src/taikei.en.md` | Kinds of statement, the model, definitions, postulates, propositions with proofs, hypotheses with failure conditions, norms, where the techniques stand, limits |
 | Body art | `src/taijutsu.en.md` | Design, the three ranges, the nine fundamentals, the four domains, the line of the sword and of the body, the inner method. Figures drawn from numbers by `build.js` |
 | Training | `src/keiko.en.md` | Stages, five solo forms, five paired forms, paired practice, application, kiwami, how training is learned, daily practice |
 | Way | `src/ryuha.en.md` | The name, the founding idea, the origin of the precepts (`OKITE` in `build.js`), symbols and origins, the meaning of the characters, sources in experience |
 | Chivalry | `src/kishido.en.md` | Handbooks of chivalry, the gap between ideal and reality, Jünger, seven virtues, what is rejected, sources |
 | Glossary, Aesthetics, Questions, About | `src/yougo.en.md`, `src/bigaku.en.md`, `src/faq.en.md`, `src/about.en.md` | Definitions, beauty, common questions, where to start and how it is made |
-| Disclaimer, Legality, Terms, Privacy, Requests, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
+| Disclaimer, Legality, Terms, Privacy, Requests, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
 
 ## Contents
 
