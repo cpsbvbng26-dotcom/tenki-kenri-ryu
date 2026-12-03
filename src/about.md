@@ -29,4 +29,4 @@
 
 ## 決まりの頁
 
-[免責事項](legal.html)・[適法性の説明](legality.html)・[利用規約](terms.html)・[個人情報の取り扱い](privacy.html)・[求めと連絡](requests.html)・[名称と権利](names.html)・[意匠](design.html)は、どの頁の下の欄からも開けます。
+[免責事項](legal.html)・[適法性の説明](legality.html)・[利用規約](terms.html)・[個人情報の取り扱い](privacy.html)・[求めと連絡](requests.html)・[改訂の方針](kaitei.html)・[名称と権利](names.html)・[意匠](design.html)は、どの頁の下の欄からも開けます。

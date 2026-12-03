@@ -892,7 +892,7 @@ function breaks(x) {
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
-    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 18 です。', '頁は日英それぞれ 17 です。'), '散文の数'],
+    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 19 です。', '頁は日英それぞれ 18 です。'), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['適法性の句を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[1].quotes[0].text = '学位その他の称号'; }), '適法性の表'],
     ['適法性の保つ文を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[0].by[0].ja = '稽古は木刀で行います。'; }), '適法性の表'],
