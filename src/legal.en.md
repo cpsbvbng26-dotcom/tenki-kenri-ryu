@@ -1,6 +1,6 @@
 # Disclaimer
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
 
 ## About this page
 
@@ -20,6 +20,26 @@ The Takuya Nemoto of this site is the holder of [ORCID 0009-0000-1406-0547](http
 It takes no political position and endorses no political movement.
 It criticises no real person or organisation by name.
 It compares its strength with no other martial art and with the grades or titles of no organisation.
+
+## Legal standing {#status}
+
+- At present, Tenki Kenri-ryū is a created martial art set down by Takuya Nemoto. The text and figures of the site are his personal works.
+- It is not an organisation. It seeks no members. It has no legal personality.
+- "Martial arts organisation" and "school" are not categories set by law. Tenki Kenri-ryū belongs to no martial arts federation or association, and none has approved it.
+- It takes no fee and sells nothing, so it does no business.
+- The self-given name is not a title set by law.
+
+## The keeper {#keeper}
+
+- Takuya Nemoto may entrust the task of keeping this site and its repository to one person. That task is called the keeper. It is entrusted to one person at a time.
+- Takuya Nemoto chooses the keeper from people he already knows outside the internet, in a way that breaks no law.
+- The selection is made by meeting and talking outside the internet. No application or recommendation is received online. The details of the selection are not published.
+- The keeper keeps the site and the repository, receives error reports and corrects errors, and keeps the record as the [Revision policy](kaitei.en.html) sets out.
+- The keeper is neither a rank nor a certificate. The keeper does not take on the self-given name, says nothing about anyone's skill in the techniques, and does not inherit any teaching. All that this school sets down is on the site, and no teaching is hidden.
+- Entrusting the task is neither recognising anyone's skill nor giving a rank.
+- The entrusting and its date are recorded in the change log. Whether the keeper's name is shown is for the keeper to decide. No one is the keeper unless the change log records the entrusting.
+- When the task is entrusted, it is settled in writing whether the copyright in the text and figures passes to the keeper or the keeper is given permission to use them. A transfer of copyright can be asserted against third parties only once it is registered with the Agency for Cultural Affairs (Copyright Act, Article 77).
+- At present there is no keeper.
 
 ## No encouragement of violence
 
