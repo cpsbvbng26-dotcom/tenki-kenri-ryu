@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
 
 ## Who handles personal data
 
@@ -28,10 +28,17 @@ Nothing written by anyone else, and no information collected from readers, is pa
 
 ## Issues
 
-Error reports are received as issues on GitHub (United States).
+Error reports and challenges to the system are received as issues on GitHub (United States).
 Issues are public and are handled by GitHub under its own rules.
 Personal data written in an issue is removed by the operator on finding it; where it cannot be removed, the issue is deleted.
 Copies kept in GitHub's edit history may not be removable by the operator.
+
+## Discord
+
+A Discord (United States) server is used as a place where readers can take part. The rules are on the [Participation rules](sanka.en.html) page.
+Discord handles posts and account information under its own rules.
+The operator does not take information out of Discord for any other purpose.
+Personal information that is posted is removed by the operator on finding it.
 
 ## Giving content to language models
 

@@ -28,6 +28,14 @@ Training in the body art carries a risk of injury. Training with a partner, thro
 No claim is made about any benefit to health, mind or spirit.
 The details are on the site's [Disclaimer](https://tenki-kenri-ryu.vercel.app/legal.en.html) page.
 
+## Taking part
+
+Readers can take part through GitHub issues and Discord, from the age of 18.
+The rules are on the site's [Participation rules](https://tenki-kenri-ryu.vercel.app/sanka.en.html) page.
+There are two issue forms: Report an error (`error-report.yml`) and Challenge to the system (`challenge.yml`).
+Discord: one server is shared with two other sites run by the operator, with a room for each site. The invitation is https://discord.gg/FmYRTTCNq.
+Posts are given to no language model.
+
 ## Where the name came from
 
 The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
@@ -46,7 +54,7 @@ On 2026-12-01 the name was raised as the name of a created martial art, and this
 | Way | `src/ryuha.en.md` | The name, the founding idea, the origin of the precepts (`OKITE` in `build.js`), symbols and origins, the meaning of the characters, sources in experience |
 | Chivalry | `src/kishido.en.md` | Handbooks of chivalry, the gap between ideal and reality, Jünger, seven virtues, what is rejected, sources |
 | Glossary, Aesthetics, Questions, About | `src/yougo.en.md`, `src/bigaku.en.md`, `src/faq.en.md`, `src/about.en.md` | Definitions, beauty, common questions, where to start and how it is made |
-| Disclaimer, Legality, Terms, Privacy, Requests, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
+| Disclaimer, Legality, Terms, Privacy, Requests, Participation rules, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
 
 ## Contents
 

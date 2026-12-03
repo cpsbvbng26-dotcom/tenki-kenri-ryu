@@ -1,6 +1,6 @@
 # Requests
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
 
 ## What can be requested
 
@@ -12,6 +12,7 @@ Last updated: 2026-12-01.
 
 Requests are received through the repository's [error report form](https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/issues/new?template=error-report.yml).
 Security problems follow the procedure in the repository's `SECURITY.md`.
+The rules of the places where readers take part (issues and Discord) are on the [Participation rules](sanka.en.html) page.
 No other contact point is created.
 There is no email address and no input field.
 

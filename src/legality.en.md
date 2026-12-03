@@ -1,6 +1,6 @@
 # Legality
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-04.
 
 ## Where this page stands
 
@@ -29,7 +29,7 @@ The explanation below rests on the following facts. Each can be checked in the p
 - No fee is taken from anyone; nothing is sold, and no donation or advertising is accepted.
 - No class or course is held, and no individual is taught.
 - No members are sought, and no certificate or rank is issued.
-- Nothing is collected from readers, and there is no place where others can post.
+- The site collects nothing from readers. The places where others can post are limited to GitHub issues and Discord, and are handled as the Participation rules set out.
 - No real person or organisation is criticised by name.
 
 ## Law by law

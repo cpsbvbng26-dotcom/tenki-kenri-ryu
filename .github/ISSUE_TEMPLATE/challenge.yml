@@ -1,0 +1,54 @@
+name: 体系への挑戦 / Challenge to the system
+description: 体系の頁の定義・命題・仮説への挑戦を寄せる / Challenge a definition, proposition or hypothesis on the System page
+title: "挑戦: "
+labels: [challenge]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        日本語でも英語でも書けます。issue は公開されます。決まりは参加の規程（https://tenki-kenri-ryu.vercel.app/sanka.html）にあります。
+        Japanese or English. Issues are public. The rules are on the Participation rules page (https://tenki-kenri-ryu.vercel.app/sanka.en.html).
+
+        寄せられるのは、模型の中の議論だけです。体を動かして確かめた報告は受けません。
+        Only arguments inside the model are received. Reports of checks made by moving the body are not.
+
+        この issue の題・本文・コメントは、どの言語モデルにも渡しません。運営者が自分で読みます。
+        The title, text and comments of this issue are given to no language model. The operator reads them in person.
+  - type: input
+    id: statement
+    attributes:
+      label: 言明の番号 / Statement
+      description: 体系の頁の番号（例 D3、T5、H2） / The number on the System page (such as D3, T5 or H2)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類 / Kind
+      options:
+        - 定義の穴 / A gap in a definition
+        - 証明の誤り / An error in a proof
+        - 模型の中の反例 / A counterexample inside the model
+        - 仮説の崩れる条件の書き方 / How a hypothesis states its failure condition
+    validations:
+      required: true
+  - type: textarea
+    id: argument
+    attributes:
+      label: 議論 / Argument
+      description: 式と言葉で、ほかの人が確かめられる形で / In formulas and words, in a form others can check
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確かめ / Confirmation
+      options:
+        - label: 18 歳以上です / I am 18 or over
+          required: true
+        - label: 参加の規程を読み、守ります / I have read and will keep the Participation rules
+          required: true
+        - label: 個人の情報を書いていません / I have written no personal information
+          required: true
+        - label: 体を動かして確かめた報告ではありません / This is not a report of a check made by moving the body
+          required: true
