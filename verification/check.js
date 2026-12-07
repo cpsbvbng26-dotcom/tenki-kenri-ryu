@@ -85,7 +85,7 @@ const LEGAL = {
     '武術の教室でも、流派の窓口でもなく、個人に教えることも、稽古の場を開くこともしません。', '体術を、人を傷つけるためにも、争いを起こすためにも用いないものとします。',
     /* 法的な立場と守り手（2026-12-04、利用者が求めた）。団体でなく、守り手は位でも継承でもない。 */
     '団体ではありません。構成員も会員も募りません。法人格はありません。', '武道団体や流派は、法令が定める区分ではありません。天機剣理流は、どの武道の連盟や協会にも加わっておらず、その承認も受けていません。',
-    '守り手は、位でも、免状でもありません。名乗りを継がず、技の腕について何も示さず、教えを受け継ぐ者でもありません。この流が記すことはすべてサイトにあり、隠した教えはありません。',
+    '守り手は、位でも、免状でもありません。名乗りを継がず、技の腕について何も示さず、教えを受け継ぐ者でもありません。この剣理が記すことはすべてサイトにあり、隠した教えはありません。',
     '守り手を託すことは、誰かの技を認めることでも、位を与えることでもありません。', '変更の記録に託したことが残っていない者は、守り手ではありません。', '選考は、オンラインの外で会って話をして行います。オンラインでは、申し込みも推薦も受けません。', 'いまは、守り手はいません。'],
   en: ['Tenki Kenri-ryū has no relation to any existing school or any organisation.', 'It is not derived from any existing school, and no organisation has approved it.',
     'This includes the aikido organisation with which the operator trained.', 'The name of that organisation is not written on this site.', 'No claim is made about ki, either for or against.',
@@ -147,13 +147,13 @@ const SNS = {
  * 2026-12-03 に、「理論上最強格」と、研究の稿（予想・作用素）を武術の裏付けにする文を外した。名乗りの大きさと中身の差は、切り取られて
  * 笑いの種になる。最強の語と研究の語は、読む文に戻さない（OVERCLAIM）。 */
 const STRENGTH = {
-  ja: ['この流が強さと言うときは、稽古が目指す身の働きを指す。', '天機剣理流は、稽古によって戦いや護身で結果が出ることを保証しない。',
+  ja: ['この剣理が強さと言うとき、それは稽古が目指す身の働きを指す。', '天機剣理流は、稽古によって戦いや護身で結果が出ることを保証しない。',
     'ほかの武術とも、どの団体の段や称号とも、強さを比べない。', 'どれも、理論が正しいことを示すものではない。',
-    '正中・間・機・崩し・受身は、日本の武道で広く使われてきた言葉である。', 'この流が作った言葉ではない。', 'これは体の釣り合いの一般の事実であり、この流が見つけたことではない。'],
-  en: ['When this school speaks of strength, it means the working of the body that training aims at.', 'Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.',
+    '正中・間・機・崩し・受身は、日本の武道で広く使われてきた言葉である。', 'この剣理が作った言葉ではない。', 'これは体の釣り合いの一般の事実であって、この剣理が見つけたことではない。'],
+  en: ['When this art speaks of strength, it means the working of the body that training aims at.', 'Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.',
     "It compares its strength with no other martial art and with no organisation's grades or titles.", 'None of them shows that the theory is right.',
-    'The centre line, distance, the moment, unbalancing and breakfalls are words long and widely used in the Japanese martial arts.', 'This school did not make them.',
-    'This is a general fact of balance, not something this school found.'],
+    'The centre line, distance, the moment, unbalancing and breakfalls are words long and widely used in the Japanese martial arts.', 'This art did not make them.',
+    'This is a general fact of balance, not something this art found.'],
 };
 /* 読む文に出さない語（2026-12-03）。最強の名乗りと、研究の稿を武術の裏付けにする語。 */
 const OVERCLAIM = {
@@ -162,7 +162,7 @@ const OVERCLAIM = {
 };
 /* 段・位の比べ（2026-12-01）。どの団体の段とも比べず、団体の名を出さない。 */
 const RANKCMP = { ja: /([一二三四五六七八九十]|\d+)段(を|より|以上|相当|に並|を超)/, en: /\b(\d+(st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)[- ]dan\b|\bdan (grade|rank)s? (above|beyond|equal)/i };
-const POLITICS = { ja: 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', en: 'This school takes no political position and endorses no political movement.' };
+const POLITICS = { ja: 'この剣理は、政治の立場を取らず、どの政治の運動も支持しない。', en: 'This art takes no political position and endorses no political movement.' };
 const RIRON = {
   ja: ['ここで批判するのは伝承という仕組みの一般であり、実在のどの流派や団体のことでもない。', '繋がりは、名乗るのではなく、断つ。',
     '天機剣理流には、系譜も師も継承も、受け継いだものもない。', '理を同じくすることは、系譜を同じくすることではない。',
@@ -199,19 +199,19 @@ const FIGS = ['seichu', 'kamae', 'sabaki', 'maai', 'mitsunoma'];
 const OKITE_OLD = ['己の帝であれ', '独りで満ちよ', '開く前に測れ', '握るな、断て', '過ちを斬れ', 'emperor of yourself', 'Be whole alone', 'Measure before it opens', "Don't grip", 'not yourself', '五つの理', 'five principles'];
 /* 騎士道（2026-12-01、利用者が求めた）。典拠は OpenAlex で書名と年を確かめたものだけ。DOI は書かない。 */
 const KISHIDO = {
-  ja: ['天機剣理流は、騎士道の精神を守ることを、稽古と振る舞いの決まりとする。', '騎士道は武士道ではなく、この流は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。',
-    'この流は、この隔たりを認める。', 'この頁の文は、典拠の言い換えであり、典拠の文を写したものではない。', '確かめられなかった版や出版社は、書いていない。',
+  ja: ['天機剣理流は、騎士道の精神を守ることを、稽古と振る舞いの決まりとする。', '騎士道は、武士道ではない。', 'この剣理は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。',
+    'この剣理は、この隔たりを認める。', 'この頁の文は、典拠の言い換えであり、典拠の文を写したものではない。', '確かめられなかった版や出版社は、書いていない。',
     '騎士道を採るのは、武を飾るためではなく、武を抑えるためである。'],
   en: ['Tenki Kenri-ryū takes the observance of the spirit of chivalry as its rule of training and conduct.',
-    'Chivalry is not bushidō, and this school claims neither a knightly lineage nor any historical continuity with chivalry.', 'This school acknowledges this gap.',
+    'Chivalry is not bushidō, and this art claims neither a knightly lineage nor any historical continuity with chivalry.', 'This art acknowledges this gap.',
     'The text of this page paraphrases its sources and copies none of their text.', 'Editions and publishers that could not be checked are not given.',
     'Chivalry is adopted not to adorn the martial but to restrain it.'],
 };
 const JUNGER = {
-  ja: ['この流は、相手への敬意と、独りで立つ構えの二つだけを引く。', 'この流は、戦争と暴力を美しく描くことを、すべて退ける。', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。',
+  ja: ['この剣理が引くのは、相手への敬意と、独りで立つ構えの二つだけである。', '戦争と暴力を美しく描くことは、すべて退ける。', 'この剣理は、政治の立場を取らず、どの政治の運動も支持しない。',
     'ユンガーの著作は、著作権の保護のもとにある。', 'この頁は、ユンガーの文を引かず、主題を指すだけである。', 'この頁は、その主題を指すにとどめ、作品の特定の箇所を要約しない。'],
-  en: ['This school draws only two things: respect for the opponent, and the stance of standing alone.', 'This school rejects every glorification of war and violence.',
-    'This school takes no political position and endorses no political movement.', "Jünger's works are protected by copyright.", "This page quotes none of Jünger's text and only points to the themes.",
+  en: ['This art draws only two things: respect for the opponent, and the stance of standing alone.', 'This art rejects every glorification of war and violence.',
+    'This art takes no political position and endorses no political movement.', "Jünger's works are protected by copyright.", "This page quotes none of Jünger's text and only points to the themes.",
     'This page only points to that theme and summarises no particular passage of the works.'],
 };
 const REFS = [
@@ -237,8 +237,8 @@ const REFS = [
 /* 隠していないこと（2026-12-01、2026-12-03 に改めた）。書いたものがすべてで、間と機は読んだだけでは身につかない、と理論の頁が言う。
  * 「写すことが極めて難しい」は言い過ぎなので外した。 */
 const COPY = {
-  ja: ['この流が記すことが、すべてである。', '隠した教えはない。', 'ただ、間と機は、その人と相手と場面で決まるので、読んだだけでは身につかない。'],
-  en: ['What this school sets down is all of it.', 'No teaching is hidden.', 'Still, distance and the moment are decided by the person, the other and the situation, so reading alone does not make them one\'s own.'],
+  ja: ['この剣理が記すことが、すべてである。', '隠した教えはない。', 'ただ、間と機は、その人と相手と場面で決まるので、読んだだけでは身につかない。'],
+  en: ['What this art sets down is all of it.', 'No teaching is hidden.', 'Still, distance and the moment are decided by the person, the other and the situation, so reading alone does not make them one\'s own.'],
 };
 /* 決まりの頁ごとに、置くと決めた文（2026-12-01 に、断りの頁を免責事項・適法性の説明・名称と権利に分けた）。 */
 const PINS = {
@@ -867,14 +867,14 @@ function breaks(x) {
     ['型の図を一つ外す', rep('site/keiko.en.html', 'aria-labelledby="fig-p3"', 'aria-labelledby="fig-x"'), '図：'],
     ['学び方の図を外す', rep('site/keiko.html', 'aria-labelledby="fig-manabi"', 'aria-labelledby="fig-y"'), '図：'],
     ['正中の図を二度置く', rep('site/taijutsu.html', '</main>', '<p aria-labelledby="fig-seichu"></p>\n</main>'), '図：'],
-    ['騎士道から武士道と混ぜない旨を外す', rep('site/kishido.html', '騎士道は武士道ではなく、この流は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。', ''), '騎士道の頁'],
-    ['ユンガーの節から美しく描くことを退ける文を外す', rep('site/kishido.en.html', 'This school rejects every glorification of war and violence.', ''), '騎士道の頁'],
-    ['ユンガーの節から政治の立場を取らない文を外す', rep('site/kishido.html', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '騎士道の頁'],
+    ['騎士道から武士道と混ぜない旨を外す', rep('site/kishido.html', 'この剣理は、騎士の系譜も、騎士道との歴史のつながりも名乗らない。', ''), '騎士道の頁'],
+    ['ユンガーの節から美しく描くことを退ける文を外す', rep('site/kishido.en.html', 'This art rejects every glorification of war and violence.', ''), '騎士道の頁'],
+    ['ユンガーの節から政治の立場を取らない文を外す', rep('site/kishido.html', 'この剣理は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '騎士道の頁'],
     ['典拠の一つの年を変える', rep('site/kishido.html', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1984.', 'Maurice Keen, Chivalry, Yale University Press, New Haven and London, 1985.'), '騎士道の頁'],
     ['騎士道の頁に DOI を書く', rep('site/kishido.en.html', '</main>', '<p>See doi.org.</p>\n</main>'), '騎士道の頁'],
     ['中身の頁で運営者と言う', rep('site/keiko.html', '根本卓哉が、公開した仕事の誤りを', '運営者が、公開した仕事の誤りを'), '中身の頁の本文'],
     ['英語の中身の頁で operator と言う', rep('site/kishido.en.html', 'Takuya Nemoto also runs', 'The operator also runs'), '中身の頁の本文'],
-    ['段で強さを比べる', add('src/faq.md', '\nこの流の極は、七段を超える。\n'), '段や位で強さ'],
+    ['段で強さを比べる', add('src/faq.md', '\nこの剣理の極は、七段を超える。\n'), '段や位で強さ'],
     ['英語で段と比べる', add('src/faq.en.md', '\nKiwami is above a seventh dan.\n'), '段や位で強さ'],
     ['数を書く', add('src/keiko.md', `\n値は ${NUM} です。\n`), '出してはならない'],
     ['英字の二字を記録に書く', add('CHANGELOG.md', `\n- ${TWO.toLowerCase()} の欄。\n`), '出してはならない'],
@@ -890,13 +890,13 @@ function breaks(x) {
     ['はじめの頁に予想を戻す', add('src/index.md', '\n機の窓は、黄金比の窓の予想と、その解決に拠る。\n'), '最強の名乗り'],
     ['英語で作用素を裏付けにする', add('src/riron.en.md', '\nThe Trinity operator is a contraction mapping.\n'), '最強の名乗り'],
     ['README でマルクスと比べる', add('README.md', '\n## 比べ\n\nマルクスと比べます。\n'), '最強の名乗り'],
-    ['言葉の出所の文を外す', rep('site/riron.html', 'この流が作った言葉ではない。', ''), '最強の名乗り'],
+    ['言葉の出所の文を外す', rep('site/riron.html', 'この剣理が作った言葉ではない。', ''), '最強の名乗り'],
     ['英語の保証しない文を外す', rep('site/riron.en.html', 'Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.', ''), '最強の名乗り'],
-    ['政治の立場を取らない文を外す', rep('site/riron.html', 'この流は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '政治の立場'],
+    ['政治の立場を取らない文を外す', rep('site/riron.html', 'この剣理は、政治の立場を取らず、どの政治の運動も支持しない。', ''), '政治の立場'],
     ['繋がりを断つ文を外す', rep('site/riron.en.html', 'The ties are cut, not claimed.', ''), '理論の頁が'],
     ['流儀の頁から「理を同じく」を外す', rep('site/ryuha.html', '理を同じくすることは、系譜を同じくすることではない。', ''), '理論の頁が'],
     ['隠した教えはない旨を外す', rep('site/riron.html', '隠した教えはない。', ''), '隠した教え'],
-    ['英語の「すべて記す」を外す', rep('site/riron.en.html', 'What this school sets down is all of it.', ''), '隠した教え'],
+    ['英語の「すべて記す」を外す', rep('site/riron.en.html', 'What this art sets down is all of it.', ''), '隠した教え'],
     ['型に握力を要する', add('src/keiko.md', '\n型には握力が要る。\n'), '体の力に頼る'],
     ['英語で握りを求める', add('src/keiko.en.md', '\nA firm grip is needed.\n'), '体の力に頼る'],
     ['秘伝を置く', add('src/ryuha.md', '\n秘伝は口伝で伝える。\n'), '神秘の語'],
