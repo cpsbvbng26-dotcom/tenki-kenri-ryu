@@ -14,7 +14,7 @@ There are 5 stages of training.
 
 One moves to the next stage only after the essentials of the previous stage can be repeated without error.
 Solo practice is not a stopgap for when no partner is around.
-In this school, solo practice is the main body of training.
+In this art, solo practice is the main body of training.
 
 ## Solo forms
 

@@ -4,8 +4,8 @@
 
 Tenki Kenri-ryū takes the observance of the spirit of chivalry as its rule of training and conduct.
 Chivalry is the ideal of the knights of medieval Europe.
-This school adopts that ideal as a rule of conduct after criticism, not to retell history as something beautiful.
-Chivalry is not bushidō, and this school claims neither a knightly lineage nor any historical continuity with chivalry.
+This art adopts that ideal as a rule of conduct after criticism, not to retell history as something beautiful.
+Chivalry is not bushidō, and this art claims neither a knightly lineage nor any historical continuity with chivalry.
 Every fact on this page was checked in a book listed under sources, or in a review or study of that book.
 What could not be checked is not written.
 
@@ -35,7 +35,7 @@ In Kaeuper's account, the order of knighthood set its relation with royal and cl
 Prowess was held to be the first trait of chivalry (Isaac 2000).
 Chivalry glorified violence even as it claimed to restrain it (Isaac 2000).
 The chivalric ethos reached no settled word on the limits of violence (Isaac 2000).
-This school acknowledges this gap.
+This art acknowledges this gap.
 The ideal is adopted not because history matched it.
 It is adopted to be kept, as a rule of conduct in present training, in the same way toward everyone.
 No distinction of rank is made, and none between insiders and outsiders.
@@ -46,7 +46,7 @@ Ernst Jünger (1895–1998) was a German writer.
 In Stahlgewittern (1920) and Der Kampf als inneres Erlebnis (1922) are books Jünger wrote from his own experience of war (Kohns 2013; Sternad 2015).
 According to Kohns, Der Kampf als inneres Erlebnis presents war as an aesthetics of the unbearable and ties it to the tradition of the sublime (Kohns 2013).
 In it, Jünger names chivalry as one of the words for male courage (Kohns 2013).
-What this school draws from Jünger is the theme of chivalry toward the opponent.
+What this art draws from Jünger is the theme of chivalry toward the opponent.
 This page only points to that theme and summarises no particular passage of the works.
 The sources that could be checked do not support, down to the passage, how Jünger portrayed the opponent.
 
@@ -61,9 +61,9 @@ Jünger is a contested writer.
 His war books have been discussed in connection with an aesthetics that glorifies war (Kohns 2013).
 Jünger's place in literature and politics after Nazism is the subject of a book-length study (Neaman 1999).
 Jünger and Germany from 1914 to 1945 are the subject of another (Nevin 1996).
-This school draws only two things: respect for the opponent, and the stance of standing alone.
-This school rejects every glorification of war and violence.
-This school takes no political position and endorses no political movement.
+This art draws only two things: respect for the opponent, and the stance of standing alone.
+This art rejects every glorification of war and violence.
+This art takes no political position and endorses no political movement.
 Jünger's works are protected by copyright.
 This page quotes none of Jünger's text and only points to the themes.
 
@@ -102,7 +102,7 @@ The two roles in training, the cutter and the receiver, are as defined in the [G
 ### Loyalty to what one has sworn
 
 - Virtue: not giving up what one has sworn for gain or loss.
-- Conduct: what this school swears to is its founding idea, its precepts, and its promise not to encourage violence. Outside training too, the body art is not used to harm anyone.
+- Conduct: what this art swears to is its founding idea, its precepts, and its promise not to encourage violence. Outside training too, the body art is not used to harm anyone.
 - Link to the precepts: the first precept, 正中不譲 (yield not the centre). The line of one's honour is given up to no one.
 
 ### Largesse
@@ -112,7 +112,7 @@ The two roles in training, the cutter and the receiver, are as defined in the [G
 
 ## What is rejected
 
-This school takes none of the following from chivalry or from Jünger.
+This art takes none of the following from chivalry or from Jünger.
 
 - Portraying war and violence as beautiful.
 - Placing prowess above the other virtues.

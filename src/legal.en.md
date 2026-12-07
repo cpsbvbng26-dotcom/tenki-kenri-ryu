@@ -35,7 +35,7 @@ It compares its strength with no other martial art and with the grades or titles
 - Takuya Nemoto chooses the keeper from people he already knows outside the internet, in a way that breaks no law.
 - The selection is made by meeting and talking outside the internet. No application or recommendation is received online. The details of the selection are not published.
 - The keeper keeps the site and the repository, receives error reports and corrects errors, and keeps the record as the [Revision policy](kaitei.en.html) sets out.
-- The keeper is neither a rank nor a certificate. The keeper does not take on the self-given name, says nothing about anyone's skill in the techniques, and does not inherit any teaching. All that this school sets down is on the site, and no teaching is hidden.
+- The keeper is neither a rank nor a certificate. The keeper does not take on the self-given name, says nothing about anyone's skill in the techniques, and does not inherit any teaching. All that this art sets down is on the site, and no teaching is hidden.
 - Entrusting the task is neither recognising anyone's skill nor giving a rank.
 - The entrusting and its date are recorded in the change log. Whether the keeper's name is shown is for the keeper to decide. No one is the keeper unless the change log records the entrusting.
 - When the task is entrusted, it is settled in writing whether the copyright in the text and figures passes to the keeper or the keeper is given permission to use them. A transfer of copyright can be asserted against third parties only once it is registered with the Agency for Cultural Affairs (Copyright Act, Article 77).

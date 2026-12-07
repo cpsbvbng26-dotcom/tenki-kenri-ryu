@@ -37,7 +37,7 @@ The name was taken on 2026-12-01.
 
 ## Strength
 
-When this school speaks of strength, it means the working of the body that training aims at.
+When this art speaks of strength, it means the working of the body that training aims at.
 It is keeping the centre line, measuring the distance, reading the moment, and unbalancing without seizing.
 It is not a promise of winning, and it is compared with no other martial art.
 How the theory is written, and its limits, are on the [Theory](riron.en.html) page.
@@ -61,7 +61,7 @@ The details are on the [Disclaimer](legal.en.html) page.
 - [Training](keiko.en.html): the order of training, five solo forms, five paired forms, paired practice, application, the final stage, how training is learned, daily practice
 - [Way](ryuha.en.html): the name, the founding idea, the precepts, symbols and origins, the meaning of the characters, sources in experience
 - [Chivalry](kishido.en.html): the seven virtues of chivalry the school keeps, with their history and its critique
-- [Glossary](yougo.en.html): definitions of the words this school uses
+- [Glossary](yougo.en.html): definitions of the words this art uses
 - [Aesthetics](bigaku.en.html): the beauty that follows from the founding idea
 - [Questions](faq.en.html): answers to common questions
 - [About](about.en.html): where to start, and how the site is made

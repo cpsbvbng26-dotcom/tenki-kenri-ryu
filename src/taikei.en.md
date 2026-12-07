@@ -3,7 +3,7 @@
 ## Where this page stands
 
 Tenki Kenri-ryū is Takuya Nemoto's symbol.
-The symbol gives the meaning: what this school holds in esteem.
+The symbol gives the meaning: what this art holds in esteem.
 This page leaves that meaning as it is, and puts the techniques into a form that can be checked.
 The symbol gives the meaning; the system gives the form for checking.
 The two have different jobs, so neither is evidence for the other.
@@ -13,9 +13,9 @@ The two have different jobs, so neither is evidence for the other.
 The statements on this page are of the following 5 kinds.
 
 - Definition (D): a statement that fixes the meaning of a word. It is neither true nor false.
-- Postulate (P): a statement that this page assumes as a general fact of statics. This school did not find it.
+- Postulate (P): a statement that this page assumes as a general fact of statics. This art did not find it.
 - Proposition (T): a statement derived from the definitions and postulates. Each has a proof.
-- Hypothesis (H): a statement this school tries to check in training. Each says what would make it fail.
+- Hypothesis (H): a statement this art tries to check in training. Each says what would make it fail.
 - Norm (N): a rule of safety and conduct. It says what is to be done, not what is the case.
 
 How the numbers are kept, and how a statement is withdrawn, is set by the [Revision policy](kaitei.en.html) page.
