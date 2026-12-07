@@ -2,7 +2,7 @@
 
 ## About this page
 
-The words this school uses are defined here.
+The words this art uses are defined here.
 The other pages use them as defined here.
 Most are words in wide use across the martial arts, and none is the proper name of any school.
 
@@ -12,7 +12,7 @@ Most are words in wide use across the martial arts, and none is the proper name 
 - Kenri (剣理): the reason of the sword. The reason that decides right and wrong with a single line.
 - Precepts of the school (流の掟): the five articles of Tenki Kenri-ryū: 正中不譲, 独立自足, 機前先測, 不握而断 and 断過存己, each held in four characters.
 - Created martial art (創作武術): a martial art created by Takuya Nemoto. It is not a traditional school and belongs to no lineage.
-- Chivalry (騎士道): the ideal of conduct of the knights of medieval Europe. This school keeps its seven virtues, after criticism, as a rule of training and conduct. See the [Chivalry](kishido.en.html) page.
+- Chivalry (騎士道): the ideal of conduct of the knights of medieval Europe. This art keeps its seven virtues, after criticism, as a rule of training and conduct. See the [Chivalry](kishido.en.html) page.
 - Dokuga-ryū (独我流): the name of a question, not a school, which asks what solitary training leaves out.
 
 ## Body and posture
@@ -22,14 +22,14 @@ Most are words in wide use across the martial arts, and none is the proper name 
 - Natural posture (自然体): a way of standing with no strain anywhere, able to move without delay in any direction.
 - Half-facing (半身): a posture with one foot half a step forward and the body turned at an angle, narrowing the face shown to the other.
 - Posture (構え): the form in which centre, hands and feet are set before moving.
-- Point (切先): the tip of the sword; in this school, the fingertips of the front hand in posture.
+- Point (切先): the tip of the sword; in this art, the fingertips of the front hand in posture.
 - Hand-blade (手刀): the hand taken as a blade. Its line passes through the centre.
 - Edge alignment (刃筋): the direction of the blade agreeing with the line of the swing; for the hand-blade, the direction of the hand agreeing with the line of the swing.
 - Cutting line (斬り筋): the single line along which the sword passes.
 
 ## Feet and movement
 
-- Footwork (運足): the carrying of the feet; in this school, sliding, without rocking the upper body.
+- Footwork (運足): the carrying of the feet; in this art, sliding, without rocking the upper body.
 - Sliding step (すり足): footwork that does not lift the sole high off the floor.
 - Following step (送り足): footwork in which the other foot follows the stepping foot by the same distance.
 - Body movement (体捌き): movement that takes one's centre off the other's line and sends one's own line to the other. There are three: entering, opening and turning.
@@ -59,7 +59,7 @@ Most are words in wide use across the martial arts, and none is the proper name 
 - Domain (技域): the division of techniques by the range they reach. There are four: standing techniques, atemi, ground techniques and breaking holds.
 - Standing techniques (立技): the domain, between two who stand, of leading the other's centre of gravity outside its support and cutting to the floor.
 - Cutting (断つ): in standing techniques, leading the unbalanced other to the floor in one beat. There are three families: cutting forward, cutting backward and cutting sideways.
-- Atemi (当身): touching the other with the hand-blade, fist, palm and so on. In this school it is used to make the moment and to enter the range.
+- Atemi (当身): touching the other with the hand-blade, fist, palm and so on. In this art it is used to make the moment and to enter the range.
 - Ground techniques (寝技): the domain worked in the ground range. It consists of pinning, reversing and slipping out.
 - Pinning (抑え): placing one's weight over the other's centre at the right angle.
 - Reversing (返し): in ground techniques, changing the angle to exchange top and bottom; more widely, turning the other's line against itself.
@@ -73,8 +73,8 @@ Most are words in wide use across the martial arts, and none is the proper name 
 
 ## Training
 
-- Solo forms (一人型): forms done alone. This school has five.
-- Paired forms (相対型): forms done with a partner. This school has five.
+- Solo forms (一人型): forms done alone. This art has five.
+- Paired forms (相対型): forms done with a partner. This art has five.
 - Cutter (断ち手): in paired forms and paired practice, the side that sends the reason through.
 - Receiver (受け手): in paired forms and paired practice, the side that receives the reason and protects itself by breakfall.
 - Paired practice (相対稽古): practice with a partner to test the reason.

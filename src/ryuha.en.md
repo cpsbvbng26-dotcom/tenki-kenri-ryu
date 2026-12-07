@@ -30,7 +30,7 @@ Each four-character precept is given with its reading, its meaning, its origin a
 ## Symbols and origins
 
 The symbols of Tenki Kenri-ryū are marks that state its ideas briefly.
-Family history and ancestors are not among the origins of this school.
+Family history and ancestors are not among the origins of this art.
 That is because no lineage or pedigree is claimed.
 There are 4 symbols.
 
@@ -52,7 +52,7 @@ The proportions of the figures follow φ, but that is a visual proportion, not a
 
 ### Self-correction
 
-Self-correction is how this school learns.
+Self-correction is how this art learns.
 Training runs as a cycle: try, find the break, cut its cause down to one, correct and try again, and confirm the correction.
 The details are under How training is learned on the [Training](keiko.en.html) page.
 

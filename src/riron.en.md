@@ -2,14 +2,14 @@
 
 ## What strength means here
 
-When this school speaks of strength, it means the working of the body that training aims at.
+When this art speaks of strength, it means the working of the body that training aims at.
 It is not leaving the centre line, measuring the distance, reading the moment, unbalancing without seizing, and rising again by breakfalls when unbalanced.
 Tenki Kenri-ryū does not guarantee any result in fighting or in self-defence from training.
 It compares its strength with no other martial art and with no organisation's grades or titles.
 
 ## How the theory is written
 
-The theory of this school is written by keeping to the following five rules.
+The theory of this art is written by keeping to the following five rules.
 None of them shows that the theory is right.
 They are a way of writing that makes errors easier to find.
 
@@ -22,7 +22,7 @@ They are a way of writing that makes errors easier to find.
 ## Where the words come from
 
 The centre line, distance, the moment, unbalancing and breakfalls are words long and widely used in the Japanese martial arts.
-This school did not make them.
+This art did not make them.
 All it does is join them by one idea: a single line, and the time to send it through.
 
 ## One reason {#one-reason}
@@ -40,9 +40,9 @@ So the distance and the rhythm are measured before it opens, not after.
 
 Unbalancing is aimed at as the result of sending the right line through at the right time.
 A body cannot stay standing once its centre of gravity leaves the support of its feet.
-This is a general fact of balance, not something this school found.
-What the training of this school aims at is leading the other's centre of gravity outside its support by line and time, without relying on force.
-How far that can be done depends on the training, the other and the situation, and this school promises nothing.
+This is a general fact of balance, not something this art found.
+What the training of this art aims at is leading the other's centre of gravity outside its support by line and time, without relying on force.
+How far that can be done depends on the training, the other and the situation, and this art promises nothing.
 
 The five precepts of the school state this one reason from five sides.
 Yielding not the centre (正中不譲) is setting up the centre line and giving it up to no one.
@@ -74,7 +74,7 @@ Errors are accepted from anyone through the error-report form.
 ### Correcting itself
 
 On noticing an error, it is corrected instead of being treated as if it never happened.
-This school takes that as its very way of learning.
+This art takes that as its very way of learning.
 The fifth precept, cut the error, keep the self (断過存己), is this.
 Training runs as a cycle: try, find the break, cut its cause down to one, correct and try again, and confirm the correction.
 Nothing needs to be written down.
@@ -100,7 +100,7 @@ The reason on this page only gives a shape to judgement; it does not prove the s
 
 ## Nothing is hidden
 
-What this school sets down is all of it.
+What this art sets down is all of it.
 The fundamentals and the forms of the body art are all written on this site.
 No teaching is hidden.
 Still, distance and the moment are decided by the person, the other and the situation, so reading alone does not make them one's own.
@@ -108,7 +108,7 @@ Still, distance and the moment are decided by the person, the other and the situ
 ## A critique of transmission
 
 Tenki Kenri-ryū makes the institution of transmission itself the object of critique.
-This school takes no political position and endorses no political movement.
+This art takes no political position and endorses no political movement.
 
 The object of the critique is the economy of transmission, and the way of knowing by transmission, in general.
 

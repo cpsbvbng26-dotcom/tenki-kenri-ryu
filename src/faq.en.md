@@ -4,7 +4,7 @@
 
 How to use the body is written out, from standing to ground techniques, each with its reason, essentials, errors and way of practice.
 But reading it does not make it yours.
-Training with a partner is done under a qualified instructor, on mats, and what comes of it beyond that is not something this school promises.
+Training with a partner is done under a qualified instructor, on mats, and what comes of it beyond that is not something this art promises.
 It does not promise results in fighting or in self-defence because it will not speak of something unchecked as though it had been checked.
 
 ## Where can I learn it?
@@ -33,13 +33,13 @@ No techniques or teachings are borrowed, and there is no relation to any aikido 
 
 ## How does chivalry relate to bushidō?
 
-This school does not mix the two.
-Chivalry is the ideal of the knights of medieval Europe, and this school has adopted it, after criticism, as a rule of conduct.
+This art does not mix the two.
+Chivalry is the ideal of the knights of medieval Europe, and this art has adopted it, after criticism, as a rule of conduct.
 See the [Chivalry](kishido.en.html) page.
 
 ## Is it strong?
 
-The strength this school speaks of is twofold: strength as a theory, and the working of the body that training aims at.
+The strength this art speaks of is twofold: strength as a theory, and the working of the body that training aims at.
 It does not compare its strength with other martial arts.
 What counts as strong for a theory is defined on the [Theory](riron.en.html) page.
 
