@@ -788,9 +788,9 @@ function checks(x, root) {
     if (keys.length !== 1) bad.push(`鍵のファイルが ${keys.length}`);
     if (!/Sitemap: https:\/\/tenki-kenri-ryu\.vercel\.app\/sitemap\.xml/.test(x['site/robots.txt'] || '')) bad.push('robots.txt が地図を指さない');
     for (const f of Object.keys(x).filter((f) => /^site\/.*\.html$/.test(f))) {
-      /* 値があれば、どの頁にもその値の meta がちょうど一つ。空なら一つも無い。 */
+      /* どの頁にも、値ごとにその値の meta がちょうど一つずつあり、ほかの meta は無い。値が無ければ一つも無い。 */
       const n = x[f].split('<meta name="google-site-verification"').length - 1;
-      if (GSC ? (n !== 1 || !x[f].includes(`<meta name="google-site-verification" content="${GSC}">`)) : n !== 0) bad.push(`${f}：Search Console の meta`);
+      if (!Array.isArray(GSC) || n !== GSC.length || !GSC.every((v) => /^[A-Za-z0-9_-]{43}$/.test(v) && x[f].split(`<meta name="google-site-verification" content="${v}">`).length === 2)) bad.push(`${f}：Search Console の meta`);
     }
     return bad;
   });
@@ -944,7 +944,9 @@ function breaks(x) {
     ['lastmod の控えをずらす', json('data/lastmod.json', (o) => { o.pages['index.html'].date = '2026-11-30'; }), 'lastmod の控え'],
     ['頁を直して控えを改めない', rep('site/terms.html', '<h1>', '<h1 class="x">'), 'lastmod の控え'],
     ['鍵のファイルの中身を変える', rep('site/' + INDEXNOW_KEY + '.txt', INDEXNOW_KEY, 'x'), 'IndexNow の鍵'],
-    ['一つの頁から Search Console の meta を外す', rep('site/terms.html', '<meta name="google-site-verification" content="' + GSC + '">\n', ''), 'IndexNow の鍵'],
+    ['一つの頁から Search Console の一つ目の meta を外す', rep('site/terms.html', '<meta name="google-site-verification" content="' + GSC[0] + '">\n', ''), 'IndexNow の鍵'],
+    ['一つの頁から Search Console の二つ目の meta を外す', rep('site/keiko.en.html', '<meta name="google-site-verification" content="' + GSC[GSC.length - 1] + '">\n', ''), 'IndexNow の鍵'],
+    ['一つの頁の Search Console の meta を二重にする', rep('site/index.html', '<meta name="google-site-verification" content="' + GSC[0] + '">\n', '<meta name="google-site-verification" content="' + GSC[0] + '">\n<meta name="google-site-verification" content="' + GSC[0] + '">\n'), 'IndexNow の鍵'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
   ];
 }
