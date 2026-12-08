@@ -19,7 +19,8 @@ const UPDATED = '2026-12-01';
 /* 名乗りの呼び方。ここ一か所で替えられる（src の {{TITLE}} に入る）。2026-12-01 に利用者が「理主」と決めた。 */
 const TITLE = { ja: '理主', en: 'Master of Reason' };
 /* Google Search Console の所有の確かめの値。空なら meta を置かない。値を受け取ったら、ここ一か所に入れる。 */
-const GSC = 'UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8';
+/* Search Console の所有の確かめの値。Google アカウントごとに一つ、並べて持つ（2026-12-08 に二つ目の値を足した）。空のあいだは meta を置かない。 */
+const GSC = ['UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8', 'HWemd_KiNp8n_TDdIuIGfVR2EGnCgBJC8JtojH7XbBU'];
 /* IndexNow の鍵（2026-12-01。Claude が乱数から作った。ほかのサイトの鍵は使わない）。秘密ではない。build が site/<鍵>.txt に、中身も鍵そのものとして書く。
  * 送るのは verification/indexnow.js と .github/workflows/indexnow.yml。Google は IndexNow を読まず、sitemap を読む。 */
 const INDEXNOW_KEY = '81ed98fac40acef391c5afa4edb7dc41';
@@ -619,7 +620,7 @@ function page(name, lang, title, body) {
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-${GSC ? `<meta name="google-site-verification" content="${GSC}">\n` : ''}<title>${esc(docTitle)}</title>
+${GSC.map((v) => `<meta name="google-site-verification" content="${v}">\n`).join('')}<title>${esc(docTitle)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${url(name, lang)}">
 <link rel="alternate" hreflang="ja" href="${url(name, 'ja')}">
