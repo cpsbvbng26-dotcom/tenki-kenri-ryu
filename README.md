@@ -64,7 +64,7 @@ Discord は、運営者のほかの一つのサイトと一つのサーバーを
 - `assets/style.css`：見た目のすべてです。
 - `site/`：配る頁です。生成物なので、手で直しません。
 - `data/lastmod.json`：地図（sitemap.xml）の lastmod の控えです。`node build.js` が書きます。
-- Search Console の所有の確かめの値は、`build.js` の `GSC` の一か所に入れます。空のあいだは meta を置きません。IndexNow の鍵も `build.js` にあり、伏せる必要のない値です。
+- Search Console の所有の確かめの値は、`build.js` の `GSC` の一か所に、Google アカウントごとに並べて入れます。空のあいだは meta を置きません。IndexNow の鍵も `build.js` にあり、伏せる必要のない値です。
 - `verification/`：検査と、検査が読む写し（条文と規約・適法性の表・関連する著作の番号・経験の典拠・正本の写しの SHA-256）です。
 - `tools/live.js`・`tools/ua.js`：公開中のサイトが main と同じかを比べる道具です。cpsbvbng26-dotcom の同じ名のファイルと一字一句同じで、比べる先は `tools/live.json` です。
 - `docs/legal-audit-2026-12-01.md`：法令の点検の記録です。

@@ -63,7 +63,7 @@ On 2026-12-01 the name was raised as the name of a created martial art, and this
 - `assets/style.css`: the whole of the look.
 - `site/`: the pages served. Generated; not edited by hand.
 - `data/lastmod.json`: the ledger of lastmod dates for the sitemap. Written by `node build.js`.
-- The Search Console verification value goes in one place, `GSC` in `build.js`; while it is empty, no meta tag is written. The IndexNow key is also in `build.js`; it is a public value.
+- The Search Console verification values go in one place, `GSC` in `build.js`, one per Google account; while it is empty, no meta tag is written. The IndexNow key is also in `build.js`; it is a public value.
 - `verification/`: the checks, and the copies they read (statutes and service terms, the legality table, identifiers of related works, the record of experience, SHA-256 of the canonical copies).
 - `tools/live.js`, `tools/ua.js`: the tool comparing the live site with main; identical, byte for byte, to the files of the same name in cpsbvbng26-dotcom. What it compares is set in `tools/live.json`.
 - `docs/legal-audit-2026-12-01.md`: the record of the legal audit.
