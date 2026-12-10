@@ -417,8 +417,8 @@
       "by": [
         {
           "page": "requests",
-          "ja": "このサイトには、ほかの人が書き込む場がありません。",
-          "en": "This site has no place where others can post."
+          "ja": "このサイトの頁には、ほかの人が書き込む欄がありません。",
+          "en": "The pages of this site have no field where others can post."
         }
       ],
       "quotes": [
@@ -435,7 +435,10 @@
           "text": "不特定の者によって受信されることを目的とする電気通信"
         }
       ],
-      "note": null
+      "note": {
+        "ja": "参加の規程の Discord の部屋は Discord が提供する場で、運営者はその部屋の管理者です。管理者がこの法律の役務提供者に当たるかは、決めていません。当たるものとして扱い、権利を侵すという知らせを受けたら、確かめが済むまでその書き込みを消しておきます。",
+        "en": "The Discord room under the participation rules is a place that Discord provides, and the operator is its administrator. Whether an administrator is a service provider under this Act has not been decided. The operator acts as if it were: on a notice that a post infringes someone's rights, the post stays removed until the check is finished."
+      }
     },
     {
       "head": {

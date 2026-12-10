@@ -260,8 +260,8 @@ const PINS = {
       'A revision that is to the disadvantage of participants is shown on this page at least 14 days before it takes effect.'] },
   legality: { ja: ['この読みは、弁護士の確認を受けていません。', 'この頁は、運営者の理解を書いたもので、法的な助言でも保証でもありません。', '写しの無い法令は、条の名だけを挙げ、文は引きません。'],
     en: ['This reading has not been checked by a lawyer.', "This page states the operator's understanding; it is neither legal advice nor a guarantee.", 'Laws without a copy are named by article only, and their text is not quoted.'] },
-  requests: { ja: ['このほかの連絡先は作りません。', '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', 'このサイトには、ほかの人が書き込む場がありません。'],
-    en: ['No other contact point is created.', 'Nothing written by anyone other than the operator is given to any language model.', 'This site has no place where others can post.'] },
+  requests: { ja: ['このほかの連絡先は作りません。', '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', 'このサイトの頁には、ほかの人が書き込む欄がありません。'],
+    en: ['No other contact point is created.', 'Nothing written by anyone other than the operator is given to any language model.', 'The pages of this site have no field where others can post.'] },
 };
 /* 体の力に頼らない（2026-12-01）。語は、頼らないと言う決めた文の中だけに許す。 */
 const GRIP = { ja: ['握力', '腕力', '筋力', '体力', '握る', '握り'], en: ['grip', 'arm strength', 'muscle strength', 'physical strength'] };

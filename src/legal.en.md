@@ -1,6 +1,6 @@
 # Disclaimer
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## About this page
 
@@ -38,7 +38,7 @@ It compares its strength with no other martial art and with the grades or titles
 - The keeper is neither a rank nor a certificate. The keeper does not take on the self-given name, says nothing about anyone's skill in the techniques, and does not inherit any teaching. All that this art sets down is on the site, and no teaching is hidden.
 - Entrusting the task is neither recognising anyone's skill nor giving a rank.
 - The entrusting and its date are recorded in the change log. Whether the keeper's name is shown is for the keeper to decide. No one is the keeper unless the change log records the entrusting.
-- When the task is entrusted, it is settled in writing whether the copyright in the text and figures passes to the keeper or the keeper is given permission to use them. A transfer of copyright can be asserted against third parties only once it is registered with the Agency for Cultural Affairs (Copyright Act, Article 77).
+- When the task is entrusted, it is settled in writing whether the copyright in the text and figures passes to the keeper or the keeper is given permission to use them. A transfer of copyright can be asserted against third parties only once it is registered with the Agency for Cultural Affairs (Copyright Act, Article 77). The writing names whether the rights to translate and adapt the works pass as well, and settles how the author's moral rights are treated.
 - At present there is no keeper.
 
 ## No encouragement of violence

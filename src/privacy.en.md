@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## Who handles personal data
 
@@ -38,6 +38,8 @@ Copies kept in GitHub's edit history may not be removable by the operator.
 A Discord (United States) server is used as a place where readers can take part. The rules are on the [Participation rules](sanka.en.html) page.
 Discord handles posts and account information under its own rules.
 The operator does not take information out of Discord for any other purpose.
+As the server's administrator, the operator can see user names, display names, avatars, the day each person joined the server, and posts in the server. Direct messages between participants are not visible to the operator. What the operator sees is used only to keep the rules of this page. An account removed from the place stays on Discord's ban list.
+The server is shared with the room of one other site run by the operator.
 Personal information that is posted is removed by the operator on finding it.
 
 ## Giving content to language models

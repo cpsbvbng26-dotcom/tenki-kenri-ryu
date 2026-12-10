@@ -1,6 +1,6 @@
 # Requests
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## What can be requested
 
@@ -31,9 +31,12 @@ A part said to touch someone's rights stays down until the check is finished.
 
 ## Requests to disclose sender information
 
-This site has no place where others can post.
+The pages of this site have no field where others can post.
+The only places where others can post are GitHub issues and the Discord room under the [participation rules](sanka.en.html).
 Issues are GitHub's place, and GitHub holds the sender information for them.
-Requests to disclose sender information go to GitHub.
+The Discord room is Discord's place, and Discord holds the sender information for it. The operator sees only what Discord shows a room's administrator.
+Requests to disclose sender information go to GitHub or Discord, whichever holds it.
+A notice that a post in the room infringes someone's rights is received in the way this page sets out, and the post stays removed until the check is finished.
 
 ## What cannot be removed
 
