@@ -7,7 +7,7 @@ Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
 {{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
-The name is used only on this site.
+The name is used only on this site and in the Niconico Pedia article on Takuya Nemoto (根本卓哉).
 It is not written in the CV, in any paper or on Takuya Nemoto's other sites.
 
 ## The founding idea

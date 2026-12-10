@@ -11,7 +11,7 @@ Its origin and the meaning of its characters are on the [Way](ryuha.en.html) pag
 
 This title is not a title set by law.
 The word rishu is coined from the reason (理) in kenri; it is neither a rank nor a lineage title.
-The title is used only within this site.
+The title is used only within this site and in the Niconico Pedia article on Takuya Nemoto (根本卓哉).
 No one is recognised or given a rank in the name of Tenki Kenri-ryū.
 The statute on falsely assuming a title is on the [Legality](legality.en.html) page.
 
