@@ -1,6 +1,6 @@
 # Legality
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-10.
 
 ## Where this page stands
 
@@ -44,7 +44,7 @@ The analysis above would fail if any of the following were done. The operator do
 - Recommending training with real blades.
 - Naming a real school or organisation and comparing strength with it.
 - Claiming effects on health or on body and mind.
-- Placing fields that collect information from readers, or a place for others to post.
+- Placing, outside the participation rules, fields that collect information from readers, or a place for others to post.
 
 ## Conclusion
 
