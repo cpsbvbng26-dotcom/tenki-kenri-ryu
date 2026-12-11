@@ -50,6 +50,11 @@ const SOUSAKU = {
   ja: ['天機剣理流は、根本卓哉が創った創作武術です。', '伝統の流派ではなく、どの流派の系譜にも属しません。'],
   en: ['Tenki Kenri-ryū is a martial art created by Takuya Nemoto.', 'It is not a traditional school and belongs to the lineage of no school.'],
 };
+/* 位置づけ（2026-12-11、利用者が求めた）。伝統武術より下、空想の設定遊びより上の、自身の象徴としての剣をかたどったブランド。はじめの頁に置く。 */
+const BRAND = {
+  ja: ['天機剣理流は、根本卓哉が自身の象徴として剣をかたどったブランドです。', '伝統武術ではありません。', '空想の設定を楽しむ遊びでもありません。'],
+  en: ['Tenki Kenri-ryū is a brand that Takuya Nemoto shaped after the sword as a symbol of himself.', 'It is not a traditional martial art', 'Nor is it a game of make-believe settings'],
+};
 /* 作り話の断りの形。読む文（src・site・README）のどこにも置かない。 */
 const FICTION = { ja: ['設定の頁', 'この頁は設定', '事実の主張ではありません', '創作であり', '設定は、'], en: [/\blore\b/i, /\bfiction\b/i, /not a claim of fact/i] };
 /* 身体の知・頭脳の知は、稽古が育てることを目指すものとしてだけ書く。語は、この文の中だけに許す。 */
@@ -389,6 +394,11 @@ function checks(x, root) {
     }
     for (const l of L2) for (const n of ['legal', 'names', 'about']) if (!strip((page(x, n, l).match(/<main[\s\S]*<\/main>/) || [''])[0]).includes(IDENT[l])) bad.push(`${l} ${n}`);
     for (const [f, l] of [['README.md', 'ja'], ['README.en.md', 'en']]) if (!(x[f] || '').includes(IDENT[l])) bad.push(f);
+    return bad;
+  });
+  t('位置づけ（自身の象徴としての剣をかたどったブランドで、伝統武術でも空想の設定遊びでもない）が、はじめの頁にある（日英）', () => {
+    const bad = [];
+    for (const l of L2) for (const s of BRAND[l]) if (!strip(page(x, 'index', l)).includes(s)) bad.push(`${l}：${s.slice(0, 16)}`);
     return bad;
   });
   t('創作武術の二文が、はじめの頁と免責事項にあり、作り話の断りがどこにも無い（日英）', () => {
@@ -823,6 +833,8 @@ function breaks(x) {
     ['名称と権利から同姓同名の一文を外す', rep('site/names.html', 'このサイトの根本卓哉は、ORCID 0009-0000-1406-0547 の根本卓哉です。同姓同名の別の方とは関係がありません。ORCID', 'ORCID'), '同姓同名'],
     ['README から同姓同名の一文を外す', rep('README.en.md', 'The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.', ''), '同姓同名'],
     ['はじめの頁から創作武術の一文を外す', rep('site/index.html', '天機剣理流は、根本卓哉が創った創作武術です。', ''), '創作武術の二文'],
+    ['はじめの頁から位置づけのブランドの一文を外す', rep('site/index.html', '天機剣理流は、根本卓哉が自身の象徴として剣をかたどったブランドです。', ''), '位置づけ'],
+    ['英語のはじめの頁から、空想の設定遊びではない旨を外す', rep('site/index.en.html', 'Nor is it a game of make-believe settings', 'It is a game'), '位置づけ'],
     ['英語の免責事項から系譜に属さない旨を外す', rep('site/legal.en.html', 'It is not a traditional school and belongs to the lineage of no school.', ''), '創作武術の二文'],
     ['作り話の断りを戻す', add('src/ryuha.md', '\nこの頁は設定です。\n'), '創作武術の二文'],
     ['英語で作り話と言う', add('src/keiko.en.md', '\nThis is fiction.\n'), '創作武術の二文'],
