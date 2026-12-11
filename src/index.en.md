@@ -30,13 +30,35 @@ Takuya Nemoto, {{TITLE}} of Tenki Kenri-ryū
 
 Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
 It is not a traditional school and belongs to the lineage of no school.
-Tenki Kenri-ryū is a brand that Takuya Nemoto shaped after the sword as a symbol of himself.
-It is not a traditional martial art: it has no succession, and it does not compare its strength or standing with traditional arts.
-Nor is it a game of make-believe settings: it has a philosophy and precepts, a system and a revision policy, and an account of safety and the law, and Takuya Nemoto answers for it under his own name.
 It was put together from experience of training in a dojo and from the question of solo training ([Sources in experience](ryuha.en.html#sources)).
 On that basis, Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
 {{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
 The name was taken on 2026-12-01.
+
+## Where this stands
+
+Tenki Kenri-ryū is a brand that Takuya Nemoto shaped after the sword as a symbol of himself.
+It is not a traditional martial art: it has no succession, and it does not compare its strength or standing with traditional arts.
+Nor is it a game of make-believe settings: it has a philosophy and precepts, a system and a revision policy, and an account of safety and the law, and Takuya Nemoto answers for it under his own name.
+
+These are the criteria that fix its place, and how it differs from either side.
+
+| Criterion | A game of make-believe settings | Tenki Kenri-ryū | A traditional martial art |
+| --- | --- | --- | --- |
+| Who bears the name | An imagined figure | Takuya Nemoto under his real name, with the ORCID sentence on every page | A school and its successors |
+| Lineage and succession | May tell of an imagined lineage | Has none, and says so | Handed from teacher to student |
+| System | Scattered words | Puts its philosophy, precepts, system, terms and revision policy on pages, and never renumbers | Transmitted teachings and a training system |
+| Training | None | Only a few minutes of daily training alone; training with a partner is said to belong under a qualified instructor | Training between teacher and student in a dojo |
+| Safety and the law | Not considered | Puts the refusal to encourage violence at the head, holds no blade, and sets out the relevant law from copies of the statutes | The norms of a school or an organisation |
+| Strength | Spoken of in words alone | Not compared; strength is said only to rest on daily training | Shown in matches or demonstrations |
+| Recognition from outside | None | Not sought | Upheld by history and organisations |
+
+What it lacks against a traditional martial art is succession, recognition from outside and training in a dojo.
+What puts it above a game of make-believe settings is that a real person answers for it, and that it has a system, safety and an account of the law.
+
+Tenki Kenri-ryū is also to serve as the home of Takuya Nemoto's official fan club.
+A member of the fan club is not a student of the school: no technique is taught, and no rank or certificate is given.
+No members are sought now. Before the fan club starts, the participation rules, the handling of personal information and the account of legality will be revised first.
 
 ## Strength
 
