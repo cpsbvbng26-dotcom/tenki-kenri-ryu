@@ -1,13 +1,15 @@
 # 天機剣理流
 
-[English](README.en.md)
+種類：エンターテインメント　状態：運営中
 
-天の機を、剣の理で断つ。
+<sub>天の機を、剣の理で断つ。</sub>
+
+**日本語** ｜ [English](README.en.md)
 
 根本卓哉が創った創作武術、天機剣理流のサイトのリポジトリです。
 理念・流の掟・体術・稽古・理論・騎士道・用語・美学・断りを置きます。
 名乗りは「天機剣理流理主」です。
-サイトは https://tenki-kenri-ryu.vercel.app/ です。
+サイトは [tenki-kenri-ryu.vercel.app](https://tenki-kenri-ryu.vercel.app/) です。
 
 ## 暴力を推奨しない
 

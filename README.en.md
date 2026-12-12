@@ -1,13 +1,15 @@
 # Tenki Kenri-ryū
 
-[日本語](README.md)
+Kind: Entertainment　Status: Active
 
-Heaven's Moment, the Sword's Reason.
+<sub>Heaven's Moment, the Sword's Reason.</sub>
+
+[日本語](README.md) ｜ **English**
 
 This is the repository of the site of Tenki Kenri-ryū (天機剣理流), a martial art created by Takuya Nemoto.
 It carries the founding idea, the precepts, the body art, training, theory, chivalry, a glossary, aesthetics and notices.
 The self-given name is Master of Reason of Tenki Kenri-ryū.
-The site is https://tenki-kenri-ryu.vercel.app/.
+The site is [tenki-kenri-ryu.vercel.app](https://tenki-kenri-ryu.vercel.app/).
 
 ## No encouragement of violence
 
