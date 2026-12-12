@@ -28,14 +28,14 @@
 稽古は素手で行い、実の刃物を持たず、刃物を使う稽古も勧めません。
 体術の稽古には、けがの危険があります。相手と組む稽古・投げ・寝技・受身は、資格のある指導者のもとで行うものです。
 健康・心身・霊的な面での働きを、何も主張しません。
-くわしくは、サイトの[免責事項](https://tenki-kenri-ryu.vercel.app/legal.html)の頁にあります。
+詳しくは、サイトの[免責事項](https://tenki-kenri-ryu.vercel.app/legal.html)の頁にあります。
 
 ## 参加
 
-読む人は、GitHub の issue と Discord で加われます。加われるのは 18 歳以上です。
+参加できるのは 18 歳以上の読者です。GitHub の issue と Discord で参加できます。
 決まりは、サイトの[参加の規程](https://tenki-kenri-ryu.vercel.app/sanka.html)にあります。
 issue の様式は二つです。誤りの知らせ（`error-report.yml`）と、体系の言明への挑戦（`challenge.yml`）です。
-Discord は、運営者のほかの一つのサイトと一つのサーバーを使い、部屋を分けます。招待の道は https://discord.gg/FmYRTTCNq です。
+Discord は、運営者のほかの一つのサイトと一つのサーバーを使い、部屋を分けます。招待リンクは https://discord.gg/FmYRTTCNq です。
 書き込みは、どの言語モデルにも渡しません。
 
 ## 名の由来
@@ -57,7 +57,7 @@ Discord は、運営者のほかの一つのサイトと一つのサーバーを
 | 騎士道 | `src/kishido.md` | 騎士道の手引き、理想と現実の隔たり、ユンガー、七つの徳、退けるもの、典拠 |
 | 用語・美学・問い・このサイトについて | `src/yougo.md`・`src/bigaku.md`・`src/faq.md`・`src/about.md` | 言葉の定め、美しさ、よくある問い、読む順と作り方 |
 | 免責事項・適法性の説明・利用規約・個人情報の取り扱い・求めと連絡・参加の規程・改訂の方針・名称と権利・意匠 | `src/legal.md`・`src/legality.md`・`src/terms.md`・`src/privacy.md`・`src/requests.md`・`src/sanka.md`・`src/kaitei.md`・`src/names.md`・`src/design.md` | 決まり。適法性の説明は `verification/legal-matrix.json` の表から組み、条文の句は `verification/statutes-texts.json` の写しから引く |
-| 英語の頁 | `src/<名>.en.md` | 日本語の頁ごとの英語の訳。食い違うときは日本語の頁が正 |
+| 英語の頁 | `src/<名>.en.md` | 日本語の頁ごとの英語の訳。食い違う場合は日本語版が優先されます |
 
 ## 中身
 
