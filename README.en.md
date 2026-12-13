@@ -4,7 +4,7 @@
 
 > Heaven's Moment, the Sword's Reason.
 
-<sub>Kind: Entertainment　Status: Active</sub>
+<sub>Type: Entertainment · Status: Running</sub>
 
 [日本語](README.md) ｜ **English**
 
@@ -96,6 +96,7 @@ node tools/live.js                         # compare the live site with main
 
 The text and code of this repository were written by the operator with the help of Claude Code (Anthropic).
 Claude is not an author.
+On 2026-12-12, at the operator's request, Muse (Meta) restyled the top of the README.
 Nothing written by anyone other than the operator is given to any language model.
 
 ## Licence
