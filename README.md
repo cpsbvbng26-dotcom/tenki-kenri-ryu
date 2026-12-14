@@ -11,7 +11,7 @@
 </div>
 
 根本卓哉が創った創作武術、天機剣理流のサイトのリポジトリです。
-理念・流の掟・体術・稽古・理論・騎士道・用語・美学・断りを置きます。
+理念・流の掟・体術・稽古・型の譜・段の目安・理論・騎士道・あゆみ・用語・美学・断りを置きます。
 名乗りは「天機剣理流理主」です。
 サイトは [tenki-kenri-ryu.vercel.app](https://tenki-kenri-ryu.vercel.app/) です。
 
@@ -57,10 +57,13 @@ Discord は、運営者のほかの一つのサイトと一つのサーバーを
 | 体系 | `src/taikei.md` | 言明の種類、模型、定義、公準、証明つきの命題、崩れる条件つきの仮説、規範、技の位置、限り |
 | 体術 | `src/taijutsu.md` | 設計、三つの間、基本の要九項、四つの技域、剣の線と体の線、心法。図は `build.js` が数から描く |
 | 稽古 | `src/keiko.md` | 稽古の段、一人型五本、相対型五本、相対稽古、応用、極、稽古の学び方、日々の稽古 |
+| 型の譜 | `src/kata.md` | 型を拍に分けた譜、型ごとの掟・要・体系の言明、型の順、通し。通しの演武線の図 |
+| 段の目安 | `src/dan.md` | 稽古の段ごとの、稽古すること・進む目安・よくある崩れ・確かめ方、段を戻ること、段と位の違い。段の図 |
 | 流儀 | `src/ryuha.md` | 名乗り、理念、流の掟の由来（`build.js` の `OKITE`）、象徴と由来、名の由来、字義、経験の典拠 |
 | 騎士道 | `src/kishido.md` | 騎士道の手引き、理想と現実の隔たり、ユンガー、七つの徳、退けるもの、典拠 |
+| あゆみ | `src/ayumi.md` | 日付のある記録だけの年表（`build.js` の `AYUMI`）、書かないもの、これから。あゆみの図 |
 | 用語・美学・問い・このサイトについて | `src/yougo.md`・`src/bigaku.md`・`src/faq.md`・`src/about.md` | 言葉の定め、美しさ、よくある問い、読む順と作り方 |
-| 免責事項・適法性の説明・利用規約・個人情報の取り扱い・求めと連絡・参加の規程・改訂の方針・名称と権利・意匠 | `src/legal.md`・`src/legality.md`・`src/terms.md`・`src/privacy.md`・`src/requests.md`・`src/sanka.md`・`src/kaitei.md`・`src/names.md`・`src/design.md` | 決まり。適法性の説明は `verification/legal-matrix.json` の表から組み、条文の句は `verification/statutes-texts.json` の写しから引く |
+| 免責事項・適法性の説明・利用規約・個人情報の取り扱い・求めと連絡・参加の規程・オフィシャルファンクラブの案・改訂の方針・名称と権利・意匠 | `src/legal.md`・`src/legality.md`・`src/terms.md`・`src/privacy.md`・`src/requests.md`・`src/sanka.md`・`src/fanclub.md`・`src/kaitei.md`・`src/names.md`・`src/design.md` | 決まり。適法性の説明は `verification/legal-matrix.json` の表から組み、条文の句は `verification/statutes-texts.json` の写しから引く |
 | 英語の頁 | `src/<名>.en.md` | 日本語の頁ごとの英語の訳。食い違う場合は日本語版が優先されます |
 
 ## 中身
