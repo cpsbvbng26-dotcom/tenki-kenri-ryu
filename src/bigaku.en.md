@@ -59,6 +59,7 @@ These aesthetics appear directly in the form of this site.
 - The precepts: each four-character precept printed large on an ink plaque
 - The layers of the page: four heights, ground, paper, card and ink plate
 - The figures of the body art: the feet in posture, the centre line, the three distances, the three ranges, the lines of body movement
+- The figures of the forms, the stages and the chronology: the floor line of the run-through, the steps of the stages, one point for each day
 - The colours: paper, ink, and an indigo-tinged steel
 - The mark, the favicons and the share card: the ink ground, the window band and one line, counted into pixels and drawn by the build script
 

@@ -78,6 +78,8 @@ The centre of the largest circle inscribed in such a rectangle is not unique; th
 The midpoint between the feet lies on that segment.
 "The weight falls between the feet", in the fundamentals of the body art, is this consequence.
 
+{{FIG:shiji}}
+
 ### T3 One-step distance
 
 When d is at one-step distance, one step in reaches, and one step back no longer reaches.

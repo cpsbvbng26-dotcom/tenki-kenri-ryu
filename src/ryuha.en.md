@@ -71,6 +71,7 @@ The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
 The opening line of CLAUDE.md in the repository solitary-school reads 「「独我流」天機剣理流格闘術」.
 solitary-school is the memo on Dokuga-ryū, and its CLAUDE.md records the DOI `10.5281/zenodo.22765695`.
 On 2026-12-01 the name was raised as the name of a created martial art.
+The dated records since then are on the [Chronology](ayumi.en.html) page.
 
 ## What the characters mean
 

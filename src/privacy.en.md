@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-15.
 
 ## Who handles personal data
 
@@ -54,3 +54,10 @@ Under this handling, no provision to a third party in a foreign country under Ar
 The operator maintains this site and repository with Claude Code (Anthropic, United States).
 That maintenance handles only what the operator has written and the contents of this repository.
 Claude is not an author of the text of this site.
+
+## The official fan club draft
+
+The official fan club is at the draft stage, and no members are being sought at present.
+No information is being collected for this draft.
+Before it starts, what will and will not be collected will be written on this page.
+The draft is at [Official fan club draft](fanclub.en.html).

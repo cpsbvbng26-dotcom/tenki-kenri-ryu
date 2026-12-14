@@ -15,6 +15,7 @@ There are 5 stages of training.
 One moves to the next stage only after the essentials of the previous stage can be repeated without error.
 Solo practice is not a stopgap for when no partner is around.
 In this art, solo practice is the main body of training.
+The markers for each stage are in the [Stage guide](dan.en.html), and the forms divided into beats, with the run-through, are in [Forms, beat by beat](kata.en.html).
 
 ## Solo forms
 
