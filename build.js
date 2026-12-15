@@ -498,7 +498,7 @@ const PLAN = (() => {
         o.push(t(300, 362, L[5]));
         return o.join(''); } },
     kozo: { L: { ja: ['理念と流の掟', '理論：一つの理', '体系：言明と証明', '体術：基本の要と四つの技域', '稽古：段・型・日々の稽古'],
-      en: ['Founding idea and precepts', 'Theory: one reason', 'System: statements', 'Body art: fundamentals and domains', 'Training: stages, forms, daily practice'] },
+      en: ['Founding idea and precepts', 'Theory: one reason', 'System: statements and proofs', 'Body art: fundamentals and four domains', 'Training: stages, forms, daily practice'] },
       cap: { ja: '中身の頁の組みの図。理念と流の掟から、理論の一つの理と、体系の言明が出ます。二つは体術の基本の要と四つの技域に通り、稽古の段と型と日々の稽古で、身に通します。',
         en: 'How the content pages fit together. The theory of one reason and the statements of the System both come from the founding idea and the precepts. Both run into the fundamentals and the four domains of the body art, which training carries into the body through stages, forms and daily practice.' },
       draw: (L) => [box(90, 18, 420, 50, L[0]), box(30, 112, 260, 50, L[1], 'win'), box(310, 112, 260, 50, L[2], 'win'), box(60, 206, 480, 50, L[3]), box(60, 300, 480, 50, L[4], 'win'),
