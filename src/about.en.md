@@ -33,10 +33,17 @@ The checks confirm the fixed sentences, counts, statutory phrases, colour contra
 
 ## The book form
 
-A PDF that gathers the content of this site in the form of a book is at [Tenki Kenri-ryū (Edition 1, 2026-12-15, PDF)](book/tenki-kenri-ryu.en.pdf).
-The Japanese edition is at [天機剣理流（第1版、2026-12-15、PDF）](book/tenki-kenri-ryu.pdf).
+A PDF that gathers the content of this site in the form of a book is at [Tenki Kenri-ryū (Edition 2, 2026-12-16, PDF)](book/tenki-kenri-ryu.en.pdf).
+The Japanese edition is at [天機剣理流（第2版、2026-12-16、PDF）](book/tenki-kenri-ryu.pdf).
 Each edition is a record of the site as published on its date.
 When the text of a page in the book is changed, a new edition is set.
+
+## The paper
+
+A paper that checks the founding of this site against its dates and change records is deposited on Zenodo as a preprint.
+Its title is in Japanese, 「創作武術の成立の事例研究 ―― 天機剣理流の一次資料と、公開の版管理の履歴による来歴の検証」, and its DOI is [10.5281/zenodo.25253067](https://doi.org/10.5281/zenodo.25253067).
+It has not been peer reviewed.
+The same record contains Edition 1 of the book (Japanese and English) as the primary source the paper analyses.
 
 ## The policy pages
 
