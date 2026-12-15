@@ -29,6 +29,8 @@ const FILES = { ja: B.BOOK_FILES[0], en: B.BOOK_FILES[1] };
 const RECORD = path.join(ROOT, 'book', 'book.json');
 const RECORD_NOTE = '本の形の PDF の控え（2026-12-15）。node tools/book.js が書く生成物で、手で直さない。source_sha256 は、目次の頁の番号を入れる前の本の HTML の SHA-256。';
 const FONT = 'Noto Sans CJK JP';
+/* 本文の書体に無い記号（体系の章の数式の記号の一部）だけを受ける書体。ほかの書体に流れないよう、二つだけを名指しする。 */
+const FONT2 = 'DejaVu Sans';
 /* 本の中身を決める入力。もとのコミットに、これらの今の中身がそのまま入っていること。 */
 const INPUTS = ['src', 'build.js', 'assets/style.css', 'tools/book.js', 'verification/legal-matrix.json'];
 
@@ -47,7 +49,7 @@ const W = {
     source: (date, url, repo, commit) => `この本は、創作武術である天機剣理流が、サイト（${url}）に ${date} の時点で公開していた姿を記録する一次資料です。本文は、リポジトリ ${repo} のコミット ${commit} の文から組みました。`,
     ident: 'この本の根本卓哉は、ORCID 0009-0000-1406-0547 の根本卓哉です。同姓同名の別の方とは関係がありません。',
     disclose: 'この本の文と、本を組むコードは、根本卓哉が Claude Code（Anthropic）の手を借りて書きました。中身の責任は、根本卓哉が負います。Claude は著者ではありません。',
-    made: `本文の書体は ${FONT}（SIL Open Font License 1.1）です。リポジトリ tenki-kenri-ryu の tools/book.js が、サイトの文から組みました。` },
+    made: `本文の書体は ${FONT}（SIL Open Font License 1.1）で、それに無い記号の一部は ${FONT2}（DejaVu Fonts License）です。リポジトリ tenki-kenri-ryu の tools/book.js が、サイトの文から組みました。` },
   en: { motto: "Heaven's Moment, the Sword's Reason", author: 'Takuya Nemoto', toc: 'Contents', intro: 'Introduction', appendix: 'Appendix', colophon: 'Colophon', chap: (k) => `Chapter ${k}`,
     edition: (n) => `Edition ${n}`, notice: 'Notices first',
     about: (url, date) => `This book gathers, in the form of a single book, the content of the website “Tenki Kenri-ryū” (${url}) as of ${date}.`,
@@ -57,7 +59,7 @@ const W = {
     source: (date, url, repo, commit) => `This book is a primary source that records the created martial art Tenki Kenri-ryū as published on its website (${url}) as of ${date}. The text was set from the sources at commit ${commit} of the repository ${repo}.`,
     ident: 'The Takuya Nemoto of this book is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.',
     disclose: 'The text of this book and the code that sets it were written by Takuya Nemoto with the help of Claude Code (Anthropic). Takuya Nemoto is responsible for the content. Claude is not an author.',
-    made: `The typeface is ${FONT} (SIL Open Font License 1.1). The book was set from the text of the site by tools/book.js in the tenki-kenri-ryu repository.` },
+    made: `The typeface is ${FONT} (SIL Open Font License 1.1); a few symbols it lacks are set in ${FONT2} (DejaVu Fonts License). The book was set from the text of the site by tools/book.js in the tenki-kenri-ryu repository.` },
 };
 /* はじめの断り（表紙の次の頁）。サイトの決めた文と同じ。 */
 const NOTICE = {
@@ -69,6 +71,8 @@ const NOTICE = {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
+/* 散文の一文。URL とコミットの hash は、行の途中で切らない（切ると字を読む道具が、行末の - を落とす）。 */
+const prose = (s, lang) => B.jaWrap(esc(s), lang).replace(/https?:\/\/[^\s）)<]+|\b[0-9a-f]{40}\b/g, (m) => `<span class="nw">${m}</span>`);
 
 /* 章の文：外す節を外し、最終更新の行と関連する著作の差し込みを外す。名乗りの呼び方の差し込みが残れば止める。 */
 function chapterSrc(name, lang) {
@@ -115,7 +119,8 @@ function css(lang) {
 @page cover { @bottom-center { content: none; } }
 :root { --fg: #111; --muted: #3a3d42; --steel: #22364a; --accent: #23415f; --rule: #8a8a8a; --hair: #c9c9c9; --win: #dde3e9; --panel: #fff; --bg: #fff;
   --sans: "${FONT}"; --serif: "${FONT}"; }
-html { font-family: "${FONT}"; font-size: 9pt; line-height: 1.8; color: var(--fg); background: #fff; font-variant-ligatures: none; hyphens: manual; line-break: strict;
+* { font-family: "${FONT}", "${FONT2}" !important; }
+html { font-size: 9pt; line-height: 1.8; color: var(--fg); background: #fff; font-variant-ligatures: none; hyphens: manual; line-break: strict;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -128,6 +133,7 @@ code { font-family: "${FONT}"; font-size: 0.95em; }
 .cover .edition { font-size: 9pt; color: var(--muted); margin: 0 0 14mm; }
 .source { font-size: 7pt; line-height: 1.7; color: var(--muted); text-align: left; overflow-wrap: anywhere; margin: 0; }
 .source-h { font-weight: 700; color: var(--fg); }
+.nw { white-space: nowrap; }
 .cover .source { max-width: 100mm; }
 .colophon .source { margin: 0 0 3mm; }
 .front { break-after: page; padding-top: 40mm; }
@@ -198,15 +204,15 @@ function html(lang, commit, pages = null) {
     + entries.map((e, i) => `<li><a href="#${e.id}"><span class="no">${esc(e.label)}</span><span class="t">${B.jaWrap(esc(e.head), lang)}</span><span class="p">${pages ? pages[i] : '000'}</span></a></li>`).join('')
     + '</ol></nav>';
   const ed = w.edition(BOOK.edition);
-  const dd = [t.site, w.author, w.author, BOOK.date, ed, `<a href="${url}/">${url}</a>`, esc(t.licence), `<a href="${B.REPO}">${B.REPO}</a>`, `<code>${commit}</code>`];
-  const source = `<p class="source"><span class="source-h">${esc(w.sourceHead)}</span>${lang === 'ja' ? '　' : ' '}${B.jaWrap(esc(w.source(BOOK.date, url, B.REPO, commit)), lang)}</p>`;
+  const dd = [t.site, w.author, w.author, BOOK.date, ed, `<a href="${url}/" class="nw">${url}</a>`, esc(t.licence), `<a href="${B.REPO}" class="nw">${B.REPO}</a>`, `<code class="nw">${commit}</code>`];
+  const source = `<p class="source"><span class="source-h">${esc(w.sourceHead)}</span>${lang === 'ja' ? '　' : ' '}${prose(w.source(BOOK.date, url, B.REPO, commit), lang)}</p>`;
   const colophon = `<section class="colophon" id="colophon" aria-labelledby="colophon-h"><h1 id="colophon-h">${esc(w.colophon)}</h1><dl>`
     + w.fields.map((f, i) => `<dt>${esc(f)}</dt><dd>${i >= 5 ? dd[i] : B.jaWrap(esc(dd[i]), lang)}</dd>`).join('') + '</dl>' + source
-    + [w.about(url, BOOK.date), w.ident, w.disclose, w.made].map((s) => `<p>${B.jaWrap(esc(s), lang)}</p>`).join('') + '</section>';
+    + [w.about(url, BOOK.date), w.ident, w.disclose, w.made].map((s) => `<p>${prose(s, lang)}</p>`).join('') + '</section>';
   const cover = `<section class="cover" aria-labelledby="cover-h">${B.mark(false).trim()}<h1 id="cover-h">${B.jaWrap(esc(t.site), lang)}</h1><p class="motto">${esc(w.motto)}</p>`
     + `<p class="author">${B.jaWrap(esc(w.author), lang)}</p><p class="edition">${esc(ed)}　${BOOK.date}</p>${source}</section>`;
   const front = `<section class="front" aria-labelledby="front-h"><h1 id="front-h">${esc(w.notice)}</h1>`
-    + NOTICE[lang].concat([w.about(url, BOOK.date), w.safety]).map((s) => `<p>${B.jaWrap(esc(s), lang)}</p>`).join('') + '</section>';
+    + NOTICE[lang].concat([w.about(url, BOOK.date), w.safety]).map((s) => `<p>${prose(s, lang)}</p>`).join('') + '</section>';
   const doc = `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -266,8 +272,7 @@ function fixDates(buf) {
 
 async function render(lang, outFile, commit) {
   const { chromium } = require('playwright');
-  const fonts = execFileSync('fc-list', [`:family=${FONT}`], { encoding: 'utf8' });
-  if (!fonts.trim()) throw new Error(`書体 ${FONT} が無い`);
+  for (const f of [FONT, FONT2]) if (!execFileSync('fc-list', [`:family=${f}`], { encoding: 'utf8' }).trim()) throw new Error(`書体 ${f} が無い`);
   const browser = await chromium.launch();
   try {
     const print = async (h, file) => {
@@ -299,7 +304,7 @@ async function main() {
   const check = process.argv[2] === '--check';
   const dir = check ? fs.mkdtempSync(path.join(os.tmpdir(), 'tkr-book-')) : path.join(ROOT, 'book');
   fs.mkdirSync(dir, { recursive: true });
-  const rec = { _: RECORD_NOTE, font: FONT, editions: {} };
+  const rec = { _: RECORD_NOTE, fonts: [FONT, FONT2], editions: {} };
   const published = mainRecord(), old = readRecord();
   /* もとのコミット：組むときは HEAD（入力に commit していない変更が無いこと）、確かめるときは控えのもの。 */
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
