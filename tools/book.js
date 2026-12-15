@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, '..');
 const B = require(path.join(ROOT, 'build.js'));
 
 /* 版。中身が変われば版を上げる。main にある版と同じ番号のまま中身を変える組み直しは、止める（版ごとに一つの中身）。 */
-const BOOK = { edition: 1, date: '2026-12-15' };
+const BOOK = { edition: 2, date: '2026-12-16' };
 const FILES = { ja: B.BOOK_FILES[0], en: B.BOOK_FILES[1] };
 const RECORD = path.join(ROOT, 'book', 'book.json');
 const RECORD_NOTE = '本の形の PDF の控え（2026-12-15）。node tools/book.js が書く生成物で、手で直さない。source_sha256 は、目次の頁の番号を入れる前の本の HTML の SHA-256。';

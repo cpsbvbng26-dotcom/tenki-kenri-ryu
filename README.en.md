@@ -49,6 +49,13 @@ The first record is the page on Dokuga-ryū, notes/solitary-school.html, on the 
 From the next day, 2026-09-16 (Japan time), the opening line of CLAUDE.md in the repository solitary-school reads 「「独我流」天機剣理流格闘術」 (commit 68c86e6).
 On 2026-12-01 the name was raised as the name of a created martial art, and this site was set up.
 
+## The paper
+
+A paper that checks the founding of this site against its dates and change records is deposited on Zenodo as a preprint, with DOI [`10.5281/zenodo.25253067`](https://doi.org/10.5281/zenodo.25253067).
+Its title is in Japanese.
+It has not been peer reviewed.
+The same record contains Edition 1 of the book (Japanese and English) as a primary source.
+
 ## Pages
 
 | Page | Source | Contents |
