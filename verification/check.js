@@ -965,6 +965,12 @@ function checks(x, root) {
     let rec = null;
     try { rec = JSON.parse(x['book/book.json']); } catch (e) { return ['book/book.json が読めない']; }
     if (!/^[0-9a-f]{40}$/.test(String(rec.commit))) bad.push('控えにもとのコミットの完全な hash が無い');
+    /* もとのコミットが手元の履歴にあれば、本の入力がそのコミットと今とで同じこと（浅い取り寄せで無いときは比べない）。 */
+    else {
+      let have = true;
+      try { execFileSync('git', ['cat-file', '-e', rec.commit + '^{commit}'], { cwd: root, stdio: 'ignore' }); } catch (e) { have = false; }
+      if (have) { try { execFileSync('git', ['diff', '--quiet', rec.commit, '--', ...BOOKJS.INPUTS], { cwd: root, stdio: 'ignore' }); } catch (e) { bad.push('本の入力が、控えのもとのコミットと今とで違う'); } }
+    }
     const keyOf = (hex) => 'bin:' + String(hex).replace(/[0-9a-f]/g, (h) => 'abcdefghijklmnop'[parseInt(h, 16)]);
     const w = BOOKJS.W, B0 = BOOKJS.BOOK;
     BOOK_FILES.forEach((file, i) => {
@@ -1192,7 +1198,9 @@ function breaks(x) {
     ['本の PDF を手で差し替える', rep('site/book/tenki-kenri-ryu.pdf', 'bin:', 'bin:a'), '本の形の PDF'],
     ['英語の本の PDF を、組んだものと違えて置く', rep('book/tenki-kenri-ryu.en.pdf', 'bin:', 'bin:b'), '本の形の PDF'],
     ['控えの本の中身を古くする', json('book/book.json', (o) => { o.editions.ja.source_sha256 = '0'.repeat(64); }), '本の形の PDF'],
-    ['控えのもとのコミットを短くする', json('book/book.json', (o) => { o.commit = o.commit.slice(0, 7); }), '本の形の PDF'],
+    /* 2026-12-15 の main（c7e3310）。本の入力がまだ無かったコミットで、CI は履歴をすべて取り寄せる。 */
+    ['控えのもとのコミットを、入力の違う古いコミットにする', json('book/book.json', (o) => { o.commit = 'c7e3310564603768da9751a2f24b7486183746fc'; }), '本の形の PDF'],
+        ['控えのもとのコミットを短くする', json('book/book.json', (o) => { o.commit = o.commit.slice(0, 7); }), '本の形の PDF'],
     ['このサイトについての頁から本へのつなぎを外す', rep('site/about.html', 'href="book/tenki-kenri-ryu.pdf"', 'href="book/x.pdf"'), '本の形の PDF'],
     ['このサイトについての頁の本の日を変える', rep('site/about.en.html', 'Edition 1, 2026-12-15, PDF', 'Edition 1, 2026-12-16, PDF'), '本の形の PDF'],
     ['本の字に名乗りの呼び方を入れる', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s + '\n' + cc(0x7406, 0x4e3b) + '\n'), '本の形の PDF'],
