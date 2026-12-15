@@ -180,6 +180,7 @@ tr, li, .fig { break-inside: avoid; }
 ${fig}
 .fig { margin: 3mm 0 4mm; padding: 2mm; box-shadow: none; border: 0.5pt solid var(--hair); }
 .card .fig { border-left: 0; border-right: 0; }
+.fig-svg { max-height: 62mm; width: auto; max-width: 100%; margin: 0 auto; }
 .fig figcaption { font-size: 7.5pt; line-height: 1.7; margin-top: 1.5mm; padding-left: 2mm; }
 .colophon { break-before: page; padding-top: 6mm; }
 .colophon dl { display: grid; grid-template-columns: ${lang === 'ja' ? '27mm' : '31mm'} 1fr; gap: 1.2mm 3mm; margin: 0 0 6mm; border-top: 0.75pt solid var(--fg); border-bottom: 0.75pt solid var(--fg); padding: 3mm 0; }
