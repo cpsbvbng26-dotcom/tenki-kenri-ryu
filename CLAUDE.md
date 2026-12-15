@@ -38,6 +38,18 @@
    首を絞める技・関節を極める技・急所を打つ技を扱わない。健康・心身・霊的な働きを主張しない。
 6. **条文は写しからだけ引く。** 断りの頁の条文は、`verification/statutes-texts.json`（cpsbvbng26-dotcom の写しの一条）の文の一部でなければならない。
 7. **生成物を手で直さない。** `site/` は `node build.js` が `src/`・`assets/` から作る。直したら作り直し、検査が同じバイトかを見る。
+7a. **本の形の PDF は、サイトに公開した日の姿を記録する一次資料。** `tools/book.js` が src/ の章（はじめ・理論から問いまで・付録の免責事項）から本の HTML を組み、
+   Playwright の Chromium で A5 の PDF に刷る（日英、`book/tenki-kenri-ryu.pdf` と `book/tenki-kenri-ryu.en.pdf`）。`build.js` はそれを `site/book/` へ写すだけ。
+   表紙・最初に断ること・目次（頁の番号は、組んだ PDF を pdftotext で読んで入れる）・本文・奥付の順。暴力の断り・創作武術の二文・安全の文を持つ。
+   表紙と奥付に「資料について」の注と、もとのリポジトリと、もとのコミットの完全な hash を置く。組むのは、入力に commit していない変更が無いときだけ。
+   所属を書かない。DOI を書かない（無いものは書かない）。著者は根本卓哉。開示は、サイトと同じ言い方で置く。
+   名乗りの呼び方（`TITLE`）は、本のどこにも置かない（2026-12-15）。本はサイトの外に置かれて残り、決めごと 2 の例外はサイトの中に限るため。
+   はじめの頁と流儀の頁の名乗りの節を外し、差し込みが残れば組まずに止まる。
+   版と日は `tools/book.js` の `BOOK` の一か所で持つ。本に入る頁の文を直したら、版を上げて組み直す。main にある版と同じ番号のまま中身を変える組み直しは止まる。
+   同じ Chromium と書体（Noto Sans CJK JP と DejaVu Sans）からはバイトまで同じものが出る。作成日と更新日は版の日に書き換える。`node tools/book.js --check` が組み直して比べる。
+   CI は Chromium の版も書体も違うので、PDF を組み直さない。代わりに `verification/check.js` が、控え（`book/book.json`）の SHA-256、
+   今の src/ から組む本の HTML が控えと同じこと（古くなっていないこと）、このサイトについての頁の版と日、PDF の字を見る。字を読むのに pdftotext が要る。
+   PDF は `Content-Disposition: attachment` で保存させる。CSP は緩めない。
 8. **他人の書いたものを言語モデルに渡さない。**
     運営者のほかの人が書いたもの（issue の題・本文・コメント、図鑑の寄せ書き、知らせ、メール）は、
     Claude にもほかの言語モデルにも渡さない。同意があっても渡さない。
@@ -63,4 +75,5 @@
 node build.js                          # src/ と assets/ から site/ を作り直す
 node verification/check.js             # 文・断り・流の掟・数・条文・典拠・写し・生成物（--break、--online）
 node verification/check_browser.js     # Chromium で全頁（--break、--shots <出力先>）
+node tools/book.js                     # 本の形の PDF を book/ に組む（--check で組み直してバイトを比べる。要: playwright・pdftotext・書体）
 ```
