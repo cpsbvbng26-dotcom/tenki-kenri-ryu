@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja"><title>天機剣理流 変更の記録</title><id>https://tenki-kenri-ryu.vercel.app/feed.xml</id><updated>2026-12-15T00:00:00+09:00</updated><link rel="self" href="https://tenki-kenri-ryu.vercel.app/feed.xml"/><link rel="alternate" href="https://tenki-kenri-ryu.vercel.app/"/><author><name>根本卓哉</name><uri>https://orcid.org/0009-0000-1406-0547</uri></author>
-<entry><title>変更の記録 2026-12-15</title><id>tag:tenki-kenri-ryu.vercel.app,2026-12-15:changelog</id><updated>2026-12-15T00:00:00+09:00</updated><link rel="alternate" href="https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md"/><content type="text">- 天機剣理流を、さらに本格的にしました。利用者が、中身の厚み・図と見た目・世界観の資料・運営の形の四つを求めました。頁は日英それぞれ 24 です。
+<entry><title>変更の記録 2026-12-15</title><id>tag:tenki-kenri-ryu.vercel.app,2026-12-15:changelog</id><updated>2026-12-15T00:00:00+09:00</updated><link rel="alternate" href="https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu/blob/main/CHANGELOG.md"/><content type="text">- 利用者が、中身の厚み・図と見た目・世界観の資料・運営の形の四つを求め、頁と図を足しました。頁は日英それぞれ 24 です。
 - 型の譜の頁を置きました。稽古の頁の型の順序を拍に分け、一本ずつに、流の掟・基本の要・体系の言明とのつながりを添えました。型の名と順は変えていません。相対型の順が三つの間の順と同じであることと、一人型の五本を一本の線の上で続けて行う通しも書きました。通しは、新しい型ではありません。
 - 段の目安の頁を置きました。稽古の段ごとに、稽古すること・進む目安・よくある崩れ・確かめ方を書きました。段は級でも位でもなく、自分で確かめるものです。崩れが続くときは一つ前の段に戻ることと、段を名乗りにも強さの比べにも使わないことも書きました。
 - あゆみの頁を置きました。名が記録に出た 2026-09-15 と、変更の記録に節のある日だけを並べた年表です。年表の項目は `build.js` の `AYUMI` の一か所で持ちます。系譜・先人・古い時代の由来・作った逸話やたとえ話は、書きません。
