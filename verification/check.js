@@ -14,7 +14,8 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS, AYUMI } = require(path.join(ROOT, 'build.js'));
+const BOOKJS = require(path.join(ROOT, 'tools', 'book.js'));
+const { build, BOOK_FILES, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS, AYUMI } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -31,11 +32,18 @@ function tracked(root) {
 }
 /* 画素のファイル（.png・.ico）は文として読まない。中身の SHA-256 を、数字の無い字（0–f を a–p に）で持つ。
  * 文の検査が、画素の並びの偶然の字に掛からないように。 */
-const BIN = /\.(png|ico)$/;
+const BIN = /\.(png|ico|pdf)$/;
 const binKey = (buf) => 'bin:' + require('crypto').createHash('sha256').update(buf).digest('hex').replace(/[0-9a-f]/g, (h) => 'abcdefghijklmnop'[parseInt(h, 16)]);
+/* 本の PDF の字（2026-12-15）。pdftotext で読み、記号の鍵（PDFTEXT）の下に置く。記号の鍵なので、ファイルを一つずつ見る検査には掛からない。 */
+const PDFTEXT = Symbol('pdftext');
+function pdfText(file) {
+  try { return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
+}
 function load(root) {
   const x = {};
   for (const f of tracked(root)) x[f] = BIN.test(f) ? binKey(fs.readFileSync(path.join(root, f))) : fs.readFileSync(path.join(root, f), 'utf8');
+  x[PDFTEXT] = {};
+  for (const f of Object.keys(x).filter((f) => /^site\/book\/.*\.pdf$/.test(f))) x[PDFTEXT][f] = pdfText(path.join(root, f));
   return x;
 }
 
@@ -948,6 +956,55 @@ function checks(x, root) {
     for (const l of L2) for (const w of says[l]) if (!strip(page(x, 'design', l)).includes(w)) bad.push(`${l}：${w.slice(0, 20)}`);
     return bad;
   });
+  /* 本の形の PDF（2026-12-15）。サイトに公開した日の姿を記録する一次資料。tools/book.js が組み、build.js が site/book/ へ写す。
+   * 控え（book/book.json）の SHA-256 と同じバイトで、今の src/ から組む本の HTML が控えと同じ（古くなっていない）こと。
+   * このサイトについての頁から指され、そこに書いた版と日が本と控えと同じこと。字（pdftotext）に、奥付の欄・資料について・断り・安全・開示があり、
+   * 名乗りの呼び方が無く、奥付に DOI も所属も仮の字も無いこと。 */
+  t('本の形の PDF が、控えと同じバイトで今の src/ から組んだ中身を持ち、このサイトについての頁から版と日をそろえて指され、奥付・資料について・断り・安全・開示を持ち、名乗りの呼び方を持たない（日英）', () => {
+    const bad = [], N = (v) => String(v).replace(/[\s\-‐]+/g, '');
+    let rec = null;
+    try { rec = JSON.parse(x['book/book.json']); } catch (e) { return ['book/book.json が読めない']; }
+    if (!/^[0-9a-f]{40}$/.test(String(rec.commit))) bad.push('控えにもとのコミットの完全な hash が無い');
+    const keyOf = (hex) => 'bin:' + String(hex).replace(/[0-9a-f]/g, (h) => 'abcdefghijklmnop'[parseInt(h, 16)]);
+    const w = BOOKJS.W, B0 = BOOKJS.BOOK;
+    BOOK_FILES.forEach((file, i) => {
+      const l = L2[i], e = (rec.editions || {})[l] || {}, site = 'site/book/' + file, own = 'book/' + file;
+      if (!x[own] || !x[site]) { bad.push(`${l}：${own} か ${site} が無い`); return; }
+      if (x[own] !== x[site] || x[site] !== keyOf(e.pdf_sha256)) bad.push(`${l}：${site} が控えの SHA-256 と違う`);
+      if (e.edition !== B0.edition || e.date !== B0.date || e.file !== own) bad.push(`${l}：控えの版・日・道が tools/book.js と違う`);
+      try { if (BOOKJS.sha256(BOOKJS.html(l, rec.commit)) !== e.source_sha256) bad.push(`${l}：本が今の src/ から組んだものと違う（版を上げて node tools/book.js で組み直す）`); } catch (err) { bad.push(`${l}：本の HTML が組めない：${err.message}`); }
+      /* このサイトについての頁から、版と日を添えて指す。 */
+      const about = page(x, 'about', l), re = l === 'ja' ? /第(\d+)版、(\d{4}-\d{2}-\d{2})、PDF/ : /Edition (\d+), (\d{4}-\d{2}-\d{2}), PDF/;
+      const a = new RegExp(`<a href="book/${reEsc(file)}">([\\s\\S]*?)</a>`).exec(about), m = a && re.exec(strip(a[1]));
+      if (!a) bad.push(`${l}：このサイトについての頁から ${file} を指していない`);
+      else if (!m || Number(m[1]) !== B0.edition || m[2] !== B0.date) bad.push(`${l}：このサイトについての頁の版と日が、本の版と日と違う`);
+      /* 字 */
+      const raw = (x[PDFTEXT] || {})[site];
+      if (typeof raw !== 'string' || !raw.trim()) { bad.push(`${l}：${site} の字が読めない（pdftotext が要る）`); return; }
+      const pages = raw.split('\f').filter((v, k, all) => k < all.length - 1 || v.trim()), txt = N(raw), last = N(pages[pages.length - 1] || '');
+      if (pages.length !== e.pages) bad.push(`${l}：頁が ${pages.length}（控えは ${e.pages}）`);
+      const W0 = w[l], T0 = l === 'ja' ? '天機剣理流' : 'Tenki Kenri-ryū', author = W0.author;
+      const fields = [[W0.fields[0], T0], [W0.fields[1], author], [W0.fields[2], author], [W0.fields[3], B0.date], [W0.fields[4], W0.edition(B0.edition)],
+        [W0.fields[5], 'https://tenki-kenri-ryu.vercel.app'], [W0.fields[6], l === 'ja' ? '文と図は CC BY 4.0、コードは MIT です。' : 'Text and figures under CC BY 4.0; code under the MIT licence.'],
+        [W0.fields[7], 'https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu'], [W0.fields[8], rec.commit]];
+      for (const [k, v] of fields) if (!last.includes(N(k)) || !last.includes(N(v))) bad.push(`${l}：奥付に「${k}」か「${String(v).slice(0, 24)}」が無い`);
+      const source = N(W0.sourceHead + W0.source(B0.date, 'https://tenki-kenri-ryu.vercel.app', 'https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu', rec.commit));
+      if (!last.includes(source)) bad.push(`${l}：奥付に資料についての注が無い`);
+      if (!N(pages[0] || '').includes(source)) bad.push(`${l}：表紙に資料についての注が無い`);
+      for (const s0 of [T0, author, W0.edition(B0.edition), B0.date]) if (!N(pages[0] || '').includes(N(s0))) bad.push(`${l}：表紙に「${s0}」が無い`);
+      if (!N(pages[2] || '').startsWith(N(W0.toc))) bad.push(`${l}：三頁目が目次でない`);
+      for (const s0 of VOW[l].concat(SOUSAKU[l], [LEGAL[l][0]], SAFETY[l], [W0.disclose])) if (!txt.includes(N(s0))) bad.push(`${l}：「${s0.slice(0, 20)}」が無い`);
+      if (/理主|master of reason/i.test(raw)) bad.push(`${l}：名乗りの呼び方がある`);
+      if (/\b10\.\d{4,9}\//.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に DOI がある`);
+      if (/XXX|TODO|未定|大学|University|Institute|研究所/i.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に仮の字か所属がある`);
+      if (/(?<![\d-])000(?![\d-])/.test(pages[2] || '')) bad.push(`${l}：目次に仮の頁の番号が残る`);
+      const allow = Object.keys(JSON.parse(x['verification/dois.json'] || '{"ids":{}}').ids);
+      for (const d of raw.match(/\b10\.\d{4,9}\/[A-Za-z0-9._;()\/:-]*[A-Za-z0-9]/g) || []) if (!allow.includes(d)) bad.push(`${l}：記録に無い番号 ${d}`);
+    });
+    const v = JSON.parse(x['site/vercel.json'] || '{}'), r2 = (v.headers || []).find((h) => h.source === '/book/(.*)');
+    if (!r2 || !r2.headers.some((h) => h.key === 'Content-Disposition' && h.value === 'attachment')) bad.push('vercel.json：本の PDF を保存させる見出しが無い');
+    return bad;
+  });
   return res;
 }
 
@@ -956,6 +1013,7 @@ function breaks(x) {
   const rep = (f, a, b) => () => { const y = Object.assign({}, x); if (!y[f] || !y[f].includes(a)) throw new Error(`${f} に「${a.slice(0, 16)}」が無い`); y[f] = y[f].split(a).join(b); return y; };
   const add = (f, s) => () => Object.assign({}, x, { [f]: (x[f] || '') + s });
   const json = (f, fn) => () => { const y = Object.assign({}, x); const o = JSON.parse(y[f]); fn(o); y[f] = JSON.stringify(o, null, 2) + '\n'; return y; };
+  const ptx = (f, fn) => () => { const y = Object.assign({}, x); y[PDFTEXT] = Object.assign({}, x[PDFTEXT], { [f]: fn(x[PDFTEXT][f] || '') }); return y; };
   const NUM = cc(50, 49, 55), TWO = cc(73, 81), KAN = cc(0x4e8c, 0x767e, 0x5341, 0x4e03);
   return [
     ['favicon.ico を手で差し替える', rep('site/favicon.ico', 'bin:', 'bin:a'), 'site/ が、src/'],
@@ -1130,6 +1188,23 @@ function breaks(x) {
     ['英語の位置づけの表の行の見出しを崩す', rep('site/index.en.html', '<th scope="row">Strength</th>', '<td>Strength</td>'), '表が表として'],
     ['あゆみの図を外す', rep('site/ayumi.en.html', 'aria-labelledby="fig-ayumi"', 'aria-labelledby="fig-z"'), '図：'],
     ['支持基底の図を外す', rep('site/taikei.html', 'aria-labelledby="fig-shiji"', 'aria-labelledby="fig-z"'), '図：'],
+    /* 本の形の PDF（2026-12-15） */
+    ['本の PDF を手で差し替える', rep('site/book/tenki-kenri-ryu.pdf', 'bin:', 'bin:a'), '本の形の PDF'],
+    ['英語の本の PDF を、組んだものと違えて置く', rep('book/tenki-kenri-ryu.en.pdf', 'bin:', 'bin:b'), '本の形の PDF'],
+    ['控えの本の中身を古くする', json('book/book.json', (o) => { o.editions.ja.source_sha256 = '0'.repeat(64); }), '本の形の PDF'],
+    ['控えのもとのコミットを短くする', json('book/book.json', (o) => { o.commit = o.commit.slice(0, 7); }), '本の形の PDF'],
+    ['このサイトについての頁から本へのつなぎを外す', rep('site/about.html', 'href="book/tenki-kenri-ryu.pdf"', 'href="book/x.pdf"'), '本の形の PDF'],
+    ['このサイトについての頁の本の日を変える', rep('site/about.en.html', 'Edition 1, 2026-12-15, PDF', 'Edition 1, 2026-12-16, PDF'), '本の形の PDF'],
+    ['本の字に名乗りの呼び方を入れる', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s + '\n' + cc(0x7406, 0x4e3b) + '\n'), '本の形の PDF'],
+    ['英語の本の字から暴力の断りを外す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.split('does not encourage').join('does encourage')), '本の形の PDF'],
+    ['本の奥付から発行者を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.split('発行者').join('')), '本の形の PDF'],
+    ['本の奥付と表紙から、もとのコミットを外す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.replace(/[0-9a-f]{40}/g, 'abc')), '本の形の PDF'],
+    ['本の安全の文を一つ外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(new RegExp([...'受身は、日々の一人稽古に入れません。'].join('\\s*'), 'g'), '')), '本の形の PDF'],
+    ['本の奥付に DOI を書く', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(/\f?$/, '\nDOI 10.5281/zenodo.1\n\f')), '本の形の PDF'],
+    ['目次に仮の頁の番号を残す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => { const p = s.split('\f'); p[2] += '\n000\n'; return p.join('\f'); }), '本の形の PDF'],
+        ['本の奥付に所属を書く', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.replace(/\f?$/, '\nExample University\n\f')), '本の形の PDF'],
+    ['本の字が読めない', ptx('site/book/tenki-kenri-ryu.pdf', () => null), '本の形の PDF'],
+    ['本の PDF を保存させる見出しを外す', json('site/vercel.json', (o) => { o.headers = o.headers.slice(0, 1); }), '本の形の PDF'],
   ];
 }
 
