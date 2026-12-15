@@ -1,6 +1,6 @@
 {
   "_": "サイトに出してよい識別子の一覧（2026-12-01）。どれも運営者の記録から写したもので、推測で書かない（cpsbvbng26-dotcom の決めごと 1）。check.js が、サイトと文に出る DOI・SSRN・NDL の番号がここにあることを見る。--online のときは、記録のファイルに番号があることを GitHub の記録で確かめる。",
-  "source": { "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom", "commit": "8af297bd37c3bff081ded8262ed4258411bc9650", "file": "docs/doi-index.md" },
+  "source": { "repository": "cpsbvbng26-dotcom/cpsbvbng26-dotcom", "commit": "935dc9f5de135ca103b150d6c013f7c65cd03381", "file": "docs/doi-index.md" },
   "ids": {
     "10.5281/zenodo.22765695": "独我流の覚書（solitary-school）の版の DOI",
     "10.5281/zenodo.22057583": "Manifesto of Imperial Selfhood",
