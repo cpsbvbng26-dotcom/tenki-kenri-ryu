@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS } = require(path.join(ROOT, 'build.js'));
+const { build, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS, AYUMI } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -184,6 +184,20 @@ const DAILY = {
     'Breakfalls are not part of daily solo practice.', "They are done on a flat, non-slip floor, within the limits of one's own physical condition."],
     nowrite: /writ|record|note|paper|\blog|journal|diary|breakfall/i },
 };
+/* 型の譜の欄（2026-12-15）。掟・基本の要・体系の言明・拍。 */
+const KATA_FIELDS = { ja: ['掟：', '要：', '体系：', '拍：'], en: ['Precept:', 'Fundamentals:', 'System:', 'Beats:'] };
+/* オフィシャルファンクラブの案（2026-12-15、利用者が求めた）。案であり、いまは会員を募らない。申し込みの欄・会費・名簿を置かず、何も集めない。 */
+const FANCLUB = {
+  ja: { head: 'いまの状態', says: ['いまは会員を募っていません。', 'この頁は案です。', '申し込みの欄も、会費も、名簿もありません。', 'この頁から何かを送る道はなく、この案のために集めている情報もありません。',
+    '会員は門下生ではありません。', '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。会員の書き込みも同じです。'], index: 'いまは会員を募っていません。',
+    pointers: { legality: 'オフィシャルファンクラブは案の段階で、いまは会員を募っていません。', privacy: 'この案のために集めている情報はありません。' } },
+  en: { head: 'Where things stand', says: ['At present, no members are being sought.', 'This page is a draft.', 'There is no application form, no membership fee and no list of members.',
+    'There is no way to send anything from this page, and no information is being collected for this draft.', 'Members are not disciples.',
+    'Nothing written by anyone other than the operator is given to any language model. The same applies to what members write.'], index: 'No members are sought now.',
+    pointers: { legality: 'The official fan club is at the draft stage, and no members are being sought at present.', privacy: 'No information is being collected for this draft.' } },
+};
+/* 名が記録に出た日（流儀の頁の名の由来）。あゆみの年表で、変更の記録の日のほかに許す一日。 */
+const NAME_DAY = '2026-09-15';
 /* 同じ欄の並び（2026-12-01）。技域・基本の要・型・日々の稽古・騎士道の徳は、どれも同じ欄を同じ順に持つ。
  * [頁, 節の見出し（日・英）, 札の数, 欄（日・英）, 数を言う文（日・英）] */
 const STRUCT = [
@@ -192,6 +206,10 @@ const STRUCT = [
   ['keiko', ['相対型', 'Paired forms'], 5, [['目的：', '役：', '運び：', '安全：', '誤り：'], ['Aim:', 'Roles:', 'Course:', 'Safety:', 'Errors:']], ['相対型は 5 本である。', 'There are 5 paired forms.']],
   ['keiko', ['日々の稽古', 'Daily practice'], 5, [DAILY.ja.fields, DAILY.en.fields], ['日々の稽古は 5 つである。', 'There are 5 daily practices.']],
   ['kishido', ['七つの徳と、稽古での振る舞い', 'Seven virtues, and conduct in training'], 7, [['徳：', '振る舞い：'], ['Virtue:', 'Conduct:']], ['採る徳は 7 つである。', 'The virtues adopted are 7.']],
+  /* 型の譜と段の目安（2026-12-15）。型の譜は、一人型と相対型を同じ四つの欄で書く。 */
+  ['kata', ['一人型の譜', 'Solo forms, beat by beat'], 5, [KATA_FIELDS.ja, KATA_FIELDS.en], ['一人型の譜は 5 本である。', 'The score has 5 solo forms.']],
+  ['kata', ['相対型の譜', 'Paired forms, beat by beat'], 5, [KATA_FIELDS.ja, KATA_FIELDS.en], ['相対型の譜は 5 本である。', 'The score has 5 paired forms.']],
+  ['dan', ['五つの段', 'The five stages'], 5, [['稽古すること：', '進む目安：', 'よくある崩れ：', '確かめ方：'], ['What is practised:', 'Marker for moving on:', 'Common breaks:', 'How to check:']], ['稽古の段は 5 つである。', 'There are 5 stages of training.']],
 ];
 /* 四つの技域（2026-12-01）。どの技域も同じ五つの欄を持つ。 */
 const DOMAINS = {
@@ -510,9 +528,10 @@ function checks(x, root) {
     if (!b.includes(`aria-labelledby="fig-${['tachiwaza', 'atemi', 'newaza', 'kumite'][i]}"`)) bad.push(`${l}：${hd} に図が無い`);
     return bad;
   })));
-  t('図：体術の五つの図と、技域・型・学び方・機前先測の図が、決めた節に一度ずつあり、どれも題を持つ（日英）', () => {
+  t('図：体術の五つの図と、技域・型・学び方・通し・段・頁の組み・支持基底・印・あゆみの図が、決めた頁に一度ずつあり、どれも題を持つ（日英）', () => {
     const bad = [];
-    const where = { taijutsu: FIGS.concat(['tachiwaza', 'atemi', 'newaza', 'kumite']), keiko: ['k1', 'k2', 'k3', 'k4', 'k5', 'p1', 'p2', 'p3', 'p4', 'p5', 'manabi'] };
+    const where = { taijutsu: FIGS.concat(['tachiwaza', 'atemi', 'newaza', 'kumite']), keiko: ['k1', 'k2', 'k3', 'k4', 'k5', 'p1', 'p2', 'p3', 'p4', 'p5', 'manabi'],
+      kata: ['embu'], dan: ['michi'], about: ['kozo'], taikei: ['shiji'], design: ['shirushi'], ayumi: ['ayumi'] };
     for (const l of L2) {
       for (const [n, names] of Object.entries(where)) {
         const h = page(x, n, l);
@@ -542,7 +561,7 @@ function checks(x, root) {
   /* 中身の頁は流として語る（2026-12-01）。運営者の語は決まりの頁と、どの頁にもある下の欄の開示だけに置く。 */
   t('中身の頁の本文が、運営者と言わず、流として語る（日英）', () => {
     const bad = [];
-    for (const n of ['index', 'riron', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq']) for (const l of L2) {
+    for (const n of ['index', 'riron', 'taijutsu', 'keiko', 'kata', 'dan', 'ryuha', 'ayumi', 'kishido', 'yougo', 'bigaku', 'faq']) for (const l of L2) {
       const m = strip((page(x, n, l).match(/<main[\s\S]*<\/main>/) || [''])[0]);
       if (l === 'ja' ? m.includes('運営者') : /\bthe operator\b|operator's/i.test(m)) bad.push(`${l} ${n}`);
     }
@@ -809,6 +828,85 @@ function checks(x, root) {
     const n = (sm.match(/<loc>/g) || []).length;
     return n === PAGES.length * 2 ? [] : [`地図の頁が ${n}`];
   });
+  /* 型の譜（2026-12-15）。名と順は稽古の頁と同じで、掟・基本の要・体系の言明は実在のものだけを指し、拍は（一）から順に数える。 */
+  t('型の譜が、稽古の頁の型の名と順に合い、実在の掟・基本の要・体系の言明だけを指し、拍を順に数える（日英）', () => {
+    const bad = [];
+    const h3s = (b) => [...(b || '').matchAll(/<h3 id="[^"]*">([^<]*)<\/h3>/g)].map((m) => m[1]);
+    for (const [i, l] of L2.entries()) {
+      const kata = page(x, 'kata', l), keiko = page(x, 'keiko', l), taikei = page(x, 'taikei', l);
+      const ess = h3s(section(page(x, 'taijutsu', l), STRUCT[0][1][i])).map((s) => s.replace(/\s*[（(].*$/, '').toLowerCase());
+      if (ess.length !== 9) bad.push(`${l}：基本の要の名が ${ess.length}`);
+      for (const [kHead, sHead] of [[STRUCT[5][1][i], STRUCT[1][1][i]], [STRUCT[6][1][i], STRUCT[2][1][i]]]) {
+        const kb = section(kata, kHead), sb = section(keiko, sHead);
+        if (h3s(kb).join('|') !== h3s(sb).join('|') || !h3s(kb).length) bad.push(`${l}：「${kHead}」の型の名と順が、稽古の頁の「${sHead}」と違う`);
+        cards(kb).forEach((lis, j) => {
+          const tag = `${l} ${kHead} ${j + 1}`, [ok, yo, tk, ha] = lis.map((v) => v.replace(/^[^：:]*[：:]\s*/, ''));
+          const om = l === 'ja' ? /^([一二三四五])、(\S{4})。/.exec(ok || '') : /^(\d), (\S{4}) \(/.exec(ok || '');
+          const k = om ? (l === 'ja' ? OKITE.findIndex((o) => o.no === om[1]) : Number(om[1]) - 1) : -1;
+          if (!om || !OKITE[k] || OKITE[k].kanji !== om[2]) bad.push(`${tag}：掟が流の掟と合わない`);
+          const names = (yo || '').split(l === 'ja' ? '。' : '.')[0].split(l === 'ja' ? '・' : ', ').map((s) => s.trim().toLowerCase());
+          for (const nm of names) if (!ess.includes(nm)) bad.push(`${tag}：基本の要に無い「${nm}」`);
+          const ids = (tk || '').match(/\b[DPTHN]\d+\b/g) || [];
+          if (!ids.length && !(tk || '').includes(l === 'ja' ? '模型の外にある' : 'outside the model')) bad.push(`${tag}：体系の言明も、模型の外とも言わない`);
+          for (const id of ids) if (!new RegExp(`(<li>|<h3 id="[^"]*">)${id} `).test(taikei)) bad.push(`${tag}：体系の頁に無い ${id}`);
+          const beats = [...(ha || '').matchAll(l === 'ja' ? /(?:^|。)（([一二三四五六七八九])）/g : /(?:^|\. )\((\d)\) [A-Z]/g)].map((m) => (l === 'ja' ? '一二三四五六七八九'.indexOf(m[1]) + 1 : Number(m[1])));
+          if (!beats.length || beats.some((v, q) => v !== q + 1)) bad.push(`${tag}：拍が（一）から順でない`);
+        });
+      }
+    }
+    return bad;
+  });
+  /* 段の目安（2026-12-15）。段の名と順は、稽古の頁の稽古の順と同じ。 */
+  t('段の目安の段の名と順が、稽古の頁の稽古の順と合う（日英）', () => L2.flatMap((l, i) => {
+    const want = (((section(page(x, 'keiko', l), LISTS[l][2][1]) || '').match(/<ul>([\s\S]*?)<\/ul>/) || ['', ''])[1].match(/<li>[\s\S]*?<\/li>/g) || []).map((v) => strip(v).split(/[：:]/)[0]);
+    const got = [...(section(page(x, 'dan', l), STRUCT[7][1][i]) || '').matchAll(/<h3 id="[^"]*">([^<]*)<\/h3>/g)].map((m) => m[1]);
+    return want.length === 5 && want.join('|') === got.join('|') ? [] : [`${l}：段の目安が ${got.join('・')}、稽古の順が ${want.join('・')}`];
+  }));
+  /* あゆみ（2026-12-15）。年表の日は、変更の記録に節のある日か、名が記録に出た日だけ。日は古い順で重ならず、図の点も同じ数。 */
+  t('あゆみの年表の日が、変更の記録の節の日か名が記録に出た日で、古い順に重ならず、図の点と同じ数である（日英）', () => {
+    const bad = [], days = ((x['CHANGELOG.md'] || '').match(/^## (\d{4}-\d{2}-\d{2})\s*$/gm) || []).map((s) => s.slice(3, 13));
+    for (const l of L2) {
+      const h = page(x, 'ayumi', l), list = (h.match(/<ol class="ayumi">[\s\S]*?<\/ol>/) || [''])[0];
+      const ds = [...list.matchAll(/<li><time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time><span>[^<]{8,}<\/span><\/li>/g)].map((m) => m[1]);
+      if (!ds.length || ds.length !== (list.match(/<li>/g) || []).length) bad.push(`${l}：年表の項目の形が崩れている`);
+      if (ds.join() !== AYUMI.map((a) => a.date).join()) bad.push(`${l}：年表が AYUMI と違う`);
+      ds.forEach((d, k) => { if (k && !(d > ds[k - 1])) bad.push(`${l}：${d} が古い順でない`); if (!days.includes(d) && !(d === NAME_DAY && strip(page(x, 'ryuha', l)).includes(NAME_DAY))) bad.push(`${l}：${d} は変更の記録の日でも、名が記録に出た日でもない`); });
+      const fig = (h.match(/<svg class="fig-svg"[^>]*aria-labelledby="fig-ayumi">[\s\S]*?<\/svg>/) || [''])[0];
+      const nodes = (fig.match(/<circle class="fig-node"/g) || []).length;
+      if (nodes !== ds.length) bad.push(`${l}：図の点が ${nodes}（${ds.length} のはず）`);
+    }
+    return bad;
+  });
+  /* オフィシャルファンクラブの案（2026-12-15）。いまは募らないと頭の節で言い、様式も送る道も持たず、どの頁の下の欄からも開け、数は参加の規程と同じ。 */
+  t('ファンクラブの案が、いまは会員を募らないと頭の節で言い、様式も送る道も持たず、はじめの頁・適法性・個人情報も募らないと言う（日英）', () => {
+    const bad = [];
+    for (const l of L2) {
+      const F = FANCLUB[l], h = page(x, 'fanclub', l), main = (h.match(/<main[\s\S]*<\/main>/) || [''])[0];
+      const first = (main.match(/<section[^>]*>[\s\S]*?<\/section>/) || [''])[0];
+      if (!first.includes(`>${F.head}</h2>`) || !strip(first).includes(F.says[0])) bad.push(`${l}：頭の節が「${F.head}」でないか、募らない旨が無い`);
+      for (const s of F.says) if (!strip(main).includes(s)) bad.push(`${l}：${s.slice(0, 16)}`);
+      if (/<(form|input|textarea|select|button)\b|mailto:|href="https?:\/\/(?!github\.com\/cpsbvbng26-dotcom\/|orcid\.org\/)/i.test(main)) bad.push(`${l}：案の頁に様式か外へ送る道がある`);
+      if (!strip(page(x, 'index', l)).includes(F.index)) bad.push(`${l}：はじめの頁に募らない旨が無い`);
+      for (const [n, s] of Object.entries(F.pointers)) if (!strip(page(x, n, l)).includes(s)) bad.push(`${l}：${n} に案を指す文が無い`);
+      const sk = strip(page(x, 'sanka', l)), tx = strip(main);
+      for (const re of [l === 'ja' ? /(\d+) 歳以上/ : /aged (\d+) or over/, l === 'ja' ? /(\d+) 日前/ : /at least (\d+) days/]) {
+        const a = re.exec(tx), b = re.exec(sk);
+        if (!a || !b || a[1] !== b[1]) bad.push(`${l}：案の数（${a ? a[1] : '無し'}）が参加の規程（${b ? b[1] : '無し'}）と違う`);
+      }
+    }
+    for (const f of htmlPages()) { const foot = (x[f].match(/<footer[\s\S]*<\/footer>/) || [''])[0]; if (!/href="\/?fanclub(\.en)?\.html"/.test(foot)) bad.push(`${f}：下の欄に案へのつなぎが無い`); }
+    return bad;
+  });
+  /* 表（2026-12-15）。「|」の行が段落のまま出ていたので、表として組む。記号のままの表を残さない。 */
+  t('表が表として組まれ、記号のままの表がどの頁にも無く、はじめの頁の位置づけの表が日英で同じ形を持つ', () => {
+    const bad = [];
+    for (const f of htmlPages()) if (/<p>\|/.test(x[f])) bad.push(`${f}：記号のままの表`);
+    const shape = (l) => { const tb = ((section(page(x, 'index', l), l === 'ja' ? '位置づけ' : 'Where this stands') || '').match(/<table>[\s\S]*?<\/table>/) || [''])[0];
+      return [(tb.match(/<th scope="col">/g) || []).length, (tb.match(/<th scope="row">/g) || []).length, (tb.match(/<td>/g) || []).length]; };
+    const [a, b] = L2.map(shape);
+    if (!a[0] || a.join() !== b.join() || a[2] !== a[1] * (a[0] - 1)) bad.push(`位置づけの表の形：${a.join('・')} と ${b.join('・')}`);
+    return bad;
+  });
   return res;
 }
 
@@ -927,7 +1025,7 @@ function breaks(x) {
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
-    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 20 です。', '頁は日英それぞれ 19 です。'), '散文の数'],
+    ['変更の記録の頁の数を崩す', rep('CHANGELOG.md', '頁は日英それぞれ 24 です。', '頁は日英それぞれ 23 です。'), '散文の数'],
     ['英語の頁の見出しを一つ足す', rep('site/terms.en.html', '<h2 id="law">', '<h2 id="z">Extra</h2>\n<h2 id="law">'), '見出しの数'],
     ['適法性の句を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[1].quotes[0].text = '学位その他の称号'; }), '適法性の表'],
     ['適法性の保つ文を作り出す', json('verification/legal-matrix.json', (o) => { o.laws[0].by[0].ja = '稽古は木刀で行います。'; }), '適法性の表'],
@@ -960,6 +1058,30 @@ function breaks(x) {
     ['一つの頁から Search Console の二つ目の meta を外す', rep('site/keiko.en.html', '<meta name="google-site-verification" content="' + GSC[GSC.length - 1] + '">\n', ''), 'IndexNow の鍵'],
     ['一つの頁の Search Console の meta を二重にする', rep('site/index.html', '<meta name="google-site-verification" content="' + GSC[0] + '">\n', '<meta name="google-site-verification" content="' + GSC[0] + '">\n<meta name="google-site-verification" content="' + GSC[0] + '">\n'), 'IndexNow の鍵'],
     ['頁を地図から外す', rep('site/sitemap.xml', '<loc>https://tenki-kenri-ryu.vercel.app/design.html</loc>', ''), 'サイトの地図'],
+    /* 型の譜・段の目安・あゆみ・ファンクラブの案・表（2026-12-15） */
+    ['型の譜の型の名を、稽古の頁と変える', rep('site/kata.html', '<h3 id="二本目-一足">二本目　一足</h3>', '<h3 id="二本目-一足">二本目　一歩</h3>'), '型の譜が'],
+    ['型の譜で、体系の頁に無い言明を指す', rep('site/kata.en.html', 'System: D6, D7, T3.', 'System: D6, D7, T9.'), '型の譜が'],
+    ['型の譜の掟を取り違える', rep('site/kata.html', '掟：三、機前先測。一歩で', '掟：三、正中不譲。一歩で'), '型の譜が'],
+    ['型の譜に、基本の要に無い名を書く', rep('site/kata.html', '要：立ち・構え・残心。', '要：立ち・構え・跳躍。'), '型の譜が'],
+    ['英語の型の譜で、要の名を崩す', rep('site/kata.en.html', 'Fundamentals: posture, footwork, distance, the remaining mind.', 'Fundamentals: posture, footwork, range, the remaining mind.'), '型の譜が'],
+    ['型の譜の拍を一つ飛ばす', rep('site/kata.html', '（三）手刀を額の前まで静かに上げる。', '（四）手刀を額の前まで静かに上げる。'), '型の譜が'],
+    ['型の譜に型を一本足す（見出しだけ）', rep('site/kata.html', '<h3 id="三本目-開き">', '<h3 id="x">足した型</h3>\n<h3 id="三本目-開き">'), '同じ欄の並び'],
+    ['段の目安の段の名を変える', rep('site/dan.en.html', '>Application</h3>', '>Applying</h3>'), '段の目安の段の名'],
+    ['段の目安の欄を崩す', rep('site/dan.html', 'よくある崩れ：', 'よくある誤り：'), '同じ欄の並び'],
+    ['年表に、変更の記録に無い日を書く', rep('site/ayumi.html', '<time datetime="2026-12-08">2026-12-08</time>', '<time datetime="2026-12-09">2026-12-09</time>'), 'あゆみの年表'],
+    ['変更の記録から一日の節を外す', rep('CHANGELOG.md', '## 2026-12-07\n', ''), 'あゆみの年表'],
+    ['あゆみの図の点を一つ外す', rep('site/ayumi.en.html', '<circle class="fig-node" cx="50"', '<circle class="fig-x" cx="50"'), 'あゆみの年表'],
+    ['案の頁で、募っていることにする', rep('site/fanclub.html', 'いまは会員を募っていません。', 'いまは会員を募っています。'), 'ファンクラブの案'],
+    ['案の頁に申し込みの様式を置く', rep('site/fanclub.en.html', '</main>', '<form><input name="email"></form>\n</main>'), 'ファンクラブの案'],
+    ['案の頁の頭に別の節を置く', rep('site/fanclub.html', '<section aria-labelledby="いまの状態">', '<section aria-labelledby="z"><h2 id="z">前置き</h2></section>\n<section aria-labelledby="いまの状態">'), 'ファンクラブの案'],
+    ['英語のはじめの頁から、募らない旨を外す', rep('site/index.en.html', 'No members are sought now.', 'Members are welcome now.'), 'ファンクラブの案'],
+    ['個人情報の取り扱いから、案を指す文を外す', rep('site/privacy.html', 'この案のために集めている情報はありません。', ''), 'ファンクラブの案'],
+    ['一つの頁の下の欄から、案へのつなぎを外す', rep('site/riron.html', '<li><a href="fanclub.html">', '<li><a href="x.html">'), 'ファンクラブの案'],
+    ['案の年齢を、参加の規程と変える', rep('site/fanclub.html', '18 歳以上の人とする案です。', '16 歳以上の人とする案です。'), 'ファンクラブの案'],
+    ['表を記号のまま出す', rep('site/index.html', '<div class="table-wrap"><table>', '<p>| 基準 |</p><div class="table-wrap"><table>'), '表が表として'],
+    ['英語の位置づけの表の行の見出しを崩す', rep('site/index.en.html', '<th scope="row">Strength</th>', '<td>Strength</td>'), '表が表として'],
+    ['あゆみの図を外す', rep('site/ayumi.en.html', 'aria-labelledby="fig-ayumi"', 'aria-labelledby="fig-z"'), '図：'],
+    ['支持基底の図を外す', rep('site/taikei.html', 'aria-labelledby="fig-shiji"', 'aria-labelledby="fig-z"'), '図：'],
   ];
 }
 

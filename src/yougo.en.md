@@ -82,6 +82,28 @@ Most are words in wide use across the martial arts, and none is the proper name 
 - Kiwami (極): the last stage of training. It is neither a grade nor a rank.
 - Application, variation and reversal (応用・変化・返し): the higher layer of each domain. Application is choosing a family to fit the situation, variation is moving from one family to the next, and reversal is turning the other's line against itself.
 
+## Forms and stages
+
+- Form (型): a set order of movement through which the reason is carried into the body. There are solo forms and paired forms.
+- Score (譜): the order of a form written out beat by beat. See [Forms, beat by beat](kata.en.html).
+- Beat (拍): in the score, one unit that divides the movement. One movement is finished within one beat.
+- Run-through (通し): the way of training that does the five solo forms one after another on a single line, without a break. It is not a new form.
+- Floor line (演武線): in the run-through, the line the feet travel, pictured on the floor.
+- Stage (段): a division in the order of training: fundamentals, forms, paired practice, application and the final stage. It is the order in which understanding deepens, neither a grade nor a rank.
+- Marker (目安): for each stage, what one checks by oneself before moving on to the next. No one else confirms it. See the [Stage guide](dan.en.html).
+- Cycle (巡り): the ring of how training is learned: try, find the break, cut the cause to one, correct and retry, confirm.
+- Going back a stage (段を戻る): returning to the previous stage when breaks persist. It is not retreat.
+
+## Figures and the site
+
+- Window of the moment (機の窓): the narrow interval from 1/φ to 2/3 on a line from 0 to 1. It gives form to the short time in which the other's guard is open.
+- Mark (印): a square of ink carrying a window band and one line of slope 1/φ. It is the favicon and the mark at the head of each page.
+- Base of support (支持基底): the smallest convex polygon enclosing every point where the feet touch the floor. The S of the [System](taikei.en.html) page.
+- Margin (余裕): when the point straight below the centre of gravity lies inside the base of support, the shortest distance from that point to the edge of the base. The m(g) of the System page.
+- Chronology (あゆみ): the dated records since the name of Tenki Kenri-ryū first appeared. See the [Chronology](ayumi.en.html) page.
+- Keeper (守り手): the role of looking after this site and repository. It is neither a rank nor a certificate, and does not take on the self-given name. It is set out in the [Disclaimer](legal.en.html#keeper).
+- Official fan club (オフィシャルファンクラブ): Takuya Nemoto's official fan club. It is planned to have this site as its home; no members are being sought at present. See the [Official fan club draft](fanclub.en.html).
+
 ## Inner method
 
 - Inner method (心法): the working of the mind that supports the body art. It is not anything hidden; it is judgement.

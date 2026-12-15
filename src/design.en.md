@@ -1,6 +1,6 @@
 # Design
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-15.
 
 ## The idea
 
@@ -25,6 +25,11 @@ The ends of the window are 1/φ and 2/3, with φ = (1+√5)/2.
 The slope of the cut line is also 1/φ.
 The height of the head plate is 1/φ³ of its width.
 The five figures of the body art (the centre line, posture, body movement, distance, the three ranges) are drawn from numbers by the same script.
+The figures on the Forms, Stage guide, Chronology, System and About pages are drawn by the same script as well.
+The figure of the support base on the System page computes the convex polygon and the largest inscribed circle from the shapes of the feet, and the chronology figure computes the place of each point from the dates of the timeline.
+The figure below shows how the mark is made.
+
+{{FIG:shirushi}}
 The proportions follow φ for the sake of how they look; this is not a claim that φ is the best proportion for moving the body.
 
 ## What is not used

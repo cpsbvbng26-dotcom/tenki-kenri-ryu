@@ -48,7 +48,7 @@ These are the criteria that fix its place, and how it differs from either side.
 | Who bears the name | An imagined figure | Takuya Nemoto under his real name, with the ORCID sentence on every page | A school and its successors |
 | Lineage and succession | May tell of an imagined lineage | Has none, and says so | Handed from teacher to student |
 | System | Scattered words | Puts its philosophy, precepts, system, terms and revision policy on pages, and never renumbers | Transmitted teachings and a training system |
-| Training | None | Only a few minutes of daily training alone; training with a partner is said to belong under a qualified instructor | Training between teacher and student in a dojo |
+| Training | None | Centred on a few minutes of daily training alone; training with a partner (the paired forms) is said to belong under a qualified instructor | Training between teacher and student in a dojo |
 | Safety and the law | Not considered | Puts the refusal to encourage violence at the head, holds no blade, and sets out the relevant law from copies of the statutes | The norms of a school or an organisation |
 | Strength | Spoken of in words alone | Not compared; strength is said only to rest on daily training | Shown in matches or demonstrations |
 | Recognition from outside | None | Not sought | Upheld by history and organisations |
@@ -59,6 +59,7 @@ What puts it above a game of make-believe settings is that a real person answers
 Tenki Kenri-ryū is also to serve as the home of Takuya Nemoto's official fan club.
 A member of the fan club is not a student of the school: no technique is taught, and no rank or certificate is given.
 No members are sought now. Before the fan club starts, the participation rules, the handling of personal information and the account of legality will be revised first.
+What will be decided before it starts is set out in the [Official fan club draft](fanclub.en.html).
 
 ## Strength
 
@@ -84,7 +85,10 @@ The details are on the [Disclaimer](legal.en.html) page.
 - [System](taikei.en.html): kinds of statement, the model, definitions, postulates, propositions with proofs, hypotheses that can fail, norms, and where the techniques stand
 - [Body art](taijutsu.en.html): the design, the three ranges, the nine fundamentals, the four domains, the line of the sword and the line of the body, the inner method, figures
 - [Training](keiko.en.html): the order of training, five solo forms, five paired forms, paired practice, application, the final stage, how training is learned, daily practice
+- [Forms, beat by beat](kata.en.html): the forms divided into beats, their links to the precepts, fundamentals and System, the order of the forms, the run-through
+- [Stage guide](dan.en.html): for each stage of training, what is practised, the marker for moving on, common breaks and how to check
 - [Way](ryuha.en.html): the name, the founding idea, the precepts, symbols and origins, the meaning of the characters, sources in experience
+- [Chronology](ayumi.en.html): a timeline of dated records only, from the day the name first appeared
 - [Chivalry](kishido.en.html): the seven virtues of chivalry the school keeps, with their history and its critique
 - [Glossary](yougo.en.html): definitions of the words this art uses
 - [Aesthetics](bigaku.en.html): the beauty that follows from the founding idea
@@ -95,5 +99,8 @@ The details are on the [Disclaimer](legal.en.html) page.
 - [Terms of use](terms.en.html)
 - [Privacy](privacy.en.html)
 - [Requests](requests.en.html)
+- [Participation rules](sanka.en.html)
+- [Official fan club draft](fanclub.en.html): no members are sought now; what will be decided before it starts
+- [Revision policy](kaitei.en.html)
 - [Names and rights](names.en.html): the name and title, people of the same name, the name search
 - [Design](design.en.html): the design and how its rights are handled

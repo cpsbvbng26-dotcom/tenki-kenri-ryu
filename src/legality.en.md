@@ -1,6 +1,6 @@
 # Legality
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-15.
 
 ## Where this page stands
 
@@ -31,6 +31,10 @@ The explanation below rests on the following facts. Each can be checked in the p
 - No members are sought, and no certificate or rank is issued.
 - The site collects nothing from readers. The places where others can post are limited to GitHub issues and Discord, and are handled as the Participation rules set out.
 - No real person or organisation is criticised by name.
+
+The official fan club is at the draft stage, and no members are being sought at present.
+Before it starts, the facts on this page and the review law by law will be revised first.
+The draft is at [Official fan club draft](fanclub.en.html).
 
 ## Law by law
 

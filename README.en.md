@@ -11,7 +11,7 @@
 </div>
 
 This is the repository of the site of Tenki Kenri-ryū (天機剣理流), a martial art created by Takuya Nemoto.
-It carries the founding idea, the precepts, the body art, training, theory, chivalry, a glossary, aesthetics and notices.
+It carries the founding idea, the precepts, the body art, training, the forms beat by beat, the stage guide, theory, chivalry, a chronology, a glossary, aesthetics and notices.
 The self-given name is Master of Reason of Tenki Kenri-ryū.
 The site is [tenki-kenri-ryu.vercel.app](https://tenki-kenri-ryu.vercel.app/).
 
@@ -57,10 +57,13 @@ On 2026-12-01 the name was raised as the name of a created martial art, and this
 | System | `src/taikei.en.md` | Kinds of statement, the model, definitions, postulates, propositions with proofs, hypotheses with failure conditions, norms, where the techniques stand, limits |
 | Body art | `src/taijutsu.en.md` | Design, the three ranges, the nine fundamentals, the four domains, the line of the sword and of the body, the inner method. Figures drawn from numbers by `build.js` |
 | Training | `src/keiko.en.md` | Stages, five solo forms, five paired forms, paired practice, application, kiwami, how training is learned, daily practice |
+| Forms, beat by beat | `src/kata.en.md` | The forms divided into beats; for each form, the precept, fundamentals and System statements; the order of the forms; the run-through, with a figure of its floor line |
+| Stage guide | `src/dan.en.md` | For each stage of training, what is practised, the marker for moving on, common breaks and how to check; going back a stage; stages are not ranks. A figure of the stages |
 | Way | `src/ryuha.en.md` | The name, the founding idea, the origin of the precepts (`OKITE` in `build.js`), symbols and origins, the meaning of the characters, sources in experience |
 | Chivalry | `src/kishido.en.md` | Handbooks of chivalry, the gap between ideal and reality, Jünger, seven virtues, what is rejected, sources |
+| Chronology | `src/ayumi.en.md` | A timeline of dated records only (`AYUMI` in `build.js`), what it leaves out, what comes next. A chronology figure |
 | Glossary, Aesthetics, Questions, About | `src/yougo.en.md`, `src/bigaku.en.md`, `src/faq.en.md`, `src/about.en.md` | Definitions, beauty, common questions, where to start and how it is made |
-| Disclaimer, Legality, Terms, Privacy, Requests, Participation rules, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
+| Disclaimer, Legality, Terms, Privacy, Requests, Participation rules, Official fan club draft, Revision policy, Names and rights, Design | `src/legal.en.md` and the others | Policies. Legality is built from the table in `verification/legal-matrix.json`, with statutory phrases from `verification/statutes-texts.json` |
 
 ## Contents
 

@@ -31,15 +31,15 @@ const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('h
 const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
 /* 頁の順と名。題は頁の h1 から取る。 */
-const PAGES = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'ryuha', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'sanka', 'kaitei', 'names', 'design'];
+const PAGES = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'kata', 'dan', 'ryuha', 'ayumi', 'kishido', 'yougo', 'bigaku', 'faq', 'about', 'legal', 'legality', 'terms', 'privacy', 'requests', 'sanka', 'fanclub', 'kaitei', 'names', 'design'];
 /* 上の欄に並べる頁（中身）と、下の欄に並べる頁（決まり）。 */
 const NAV = {
-  ja: [['riron', '理論'], ['taikei', '体系'], ['taijutsu', '体術'], ['keiko', '稽古'], ['ryuha', '流儀'], ['kishido', '騎士道'], ['yougo', '用語'], ['bigaku', '美学'], ['faq', '問い']],
-  en: [['riron', 'Theory'], ['taikei', 'System'], ['taijutsu', 'Body art'], ['keiko', 'Training'], ['ryuha', 'Way'], ['kishido', 'Chivalry'], ['yougo', 'Glossary'], ['bigaku', 'Aesthetics'], ['faq', 'Questions']],
+  ja: [['riron', '理論'], ['taikei', '体系'], ['taijutsu', '体術'], ['keiko', '稽古'], ['kata', '型'], ['ryuha', '流儀'], ['kishido', '騎士道'], ['yougo', '用語'], ['bigaku', '美学'], ['faq', '問い']],
+  en: [['riron', 'Theory'], ['taikei', 'System'], ['taijutsu', 'Body art'], ['keiko', 'Training'], ['kata', 'Forms'], ['ryuha', 'Way'], ['kishido', 'Chivalry'], ['yougo', 'Glossary'], ['bigaku', 'Aesthetics'], ['faq', 'Questions']],
 };
 const FOOT = {
-  ja: [['about', 'このサイトについて'], ['legal', '免責事項'], ['legality', '適法性の説明'], ['terms', '利用規約'], ['privacy', '個人情報の取り扱い'], ['requests', '求めと連絡'], ['sanka', '参加の規程'], ['kaitei', '改訂の方針'], ['names', '名称と権利'], ['design', '意匠']],
-  en: [['about', 'About'], ['legal', 'Disclaimer'], ['legality', 'Legality'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['requests', 'Requests'], ['sanka', 'Participation'], ['kaitei', 'Revision policy'], ['names', 'Names and rights'], ['design', 'Design']],
+  ja: [['about', 'このサイトについて'], ['legal', '免責事項'], ['legality', '適法性の説明'], ['terms', '利用規約'], ['privacy', '個人情報の取り扱い'], ['requests', '求めと連絡'], ['sanka', '参加の規程'], ['fanclub', 'ファンクラブの案'], ['kaitei', '改訂の方針'], ['names', '名称と権利'], ['design', '意匠']],
+  en: [['about', 'About'], ['legal', 'Disclaimer'], ['legality', 'Legality'], ['terms', 'Terms'], ['privacy', 'Privacy'], ['requests', 'Requests'], ['sanka', 'Participation'], ['fanclub', 'Fan club (draft)'], ['kaitei', 'Revision policy'], ['names', 'Names and rights'], ['design', 'Design']],
 };
 const OKITE = [
   { no: '一', kanji: '正中不譲', yomi: 'せいちゅうゆずらず', gloss: '正中は自らのもの。誰にも明け渡さない。',
@@ -322,6 +322,31 @@ function worksBlock(lang) {
   return `<aside class="works" aria-labelledby="works-h"><h2 id="works-h">${esc(t.head)}</h2>${t.lead.map((x) => `<p>${esc(x)}</p>`).join('')}<ol class="work-list">${items}</ol></aside>`;
 }
 
+/* ---- あゆみ（2026-12-15、利用者が世界観の資料を求めた） ----
+ * 日のある記録だけを並べる。日は、変更の記録（CHANGELOG.md）に節のある日か、名の由来の日（2026-09-15、流儀の頁）に限り、検査が突き合わせる。
+ * 系譜・先人・古い時代の由来・作った逸話は置かない。あゆみの頁の年表と、あゆみの図の点は、ここ一か所から出る。 */
+const AYUMI = [
+  { date: '2026-09-15', ja: 'リポジトリ solitary-school の CLAUDE.md の冒頭に、「「独我流」天機剣理流格闘術」と記された。天機剣理流の名が、記録に出た最初の日である。',
+    en: 'At the head of the CLAUDE.md of the solitary-school repository, the words 「「独我流」天機剣理流格闘術」 were written. It is the first day on which the name Tenki Kenri-ryū appears in a record.' },
+  { date: '2026-12-01', ja: 'この名を創作武術の名として立て、このサイトを置いた。名乗り、理念、流の掟、体術、稽古、騎士道、用語を記した。',
+    en: 'The name was set up as the name of a created martial art, and this site was opened. The self-given name, the founding idea, the precepts, the body art, training, chivalry and the glossary were set down.' },
+  { date: '2026-12-03', ja: '強さを、稽古が目指す身の働きとしてだけ書くことにし、理論の頁を改めた。体系の頁と、改訂の方針の頁を置いた。',
+    en: 'Strength was from then on written only as the working of the body that training aims at, and the Theory page was revised. The System page and the Revision policy page were added.' },
+  { date: '2026-12-04', ja: '参加の規程を置き、読む人が GitHub の issue と Discord で加われる形にした。免責事項に、法的な立場と守り手の節を置いた。',
+    en: 'The Participation page was added, so that readers can take part through GitHub issues and Discord. Sections on legal status and on the keeper were added to the Disclaimer.' },
+  { date: '2026-12-07', ja: '頁の文の主語を「この剣理」にそろえた。', en: 'The subject of the sentences on the pages was made “this art” throughout.' },
+  { date: '2026-12-08', ja: '見た目を整えた。文は変えていない。', en: 'The look was refined; the text was not changed.' },
+  { date: '2026-12-10', ja: '法的な危険を下げる点検を受けて、決まりの頁の文を直した。名乗りを使う場所に、ニコニコ大百科の「根本卓哉」の記事を足した。',
+    en: 'After a review aimed at lowering legal risk, the text of the policy pages was corrected. The Niconico Pedia article “根本卓哉” was added to the places where the self-given name is used.' },
+  { date: '2026-12-11', ja: '位置づけと、両側と比べる表を、はじめの頁に置いた。オフィシャルファンクラブの受け皿としても使う予定を書いた。',
+    en: 'The positioning, and the table comparing it with both sides, were put on the first page. The plan to use the site also as the home of an official fan club was written down.' },
+  { date: '2026-12-15', ja: '型の譜、段の目安、このあゆみ、ファンクラブの案の頁を置いた。図を足し、用語を広げた。はじめの頁の表を、表として組むようにした。',
+    en: 'The pages Forms, beat by beat, Stage guide, this Chronology and the Fan club draft were added. Figures were added and the glossary was widened. The table on the first page is now set as a table.' },
+];
+function ayumiList(lang) {
+  return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${esc(a[lang])}</span></li>`).join('') + '</ol>';
+}
+
 /* ---- 適法性の表（verification/legal-matrix.json から組む、2026-12-01） ---- */
 function legalMatrix(lang) {
   const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'verification', 'legal-matrix.json'), 'utf8'));
@@ -375,6 +400,15 @@ const PLAN = (() => {
   const stop = (x, y, vertical = true) => vertical ? line(x, y - 16, x, y + 16, 'fig-stop') : line(x - 16, y, x + 16, y, 'fig-stop');
   const lying = (x1, x2, y) => `<rect class="fig-lying" x="${x1}" y="${y - 16}" width="${x2 - x1}" height="32" rx="16"/>`;
   const floor = (y) => line(30, y, 570, y, 'fig-line');
+  /* 二行の字（「\n」で分ける）。二行のときは、一行目を上へ一行分あげる。 */
+  const tl = (x, y, s, a = 'middle', cls = 'fig-label') => { const ls = String(s).split('\n'), y0 = y - 24 * (ls.length - 1);
+    return `<text class="${cls}" x="${r3(x)}" y="${r3(y0)}" text-anchor="${a}">${ls.map((v, i) => (i ? `<tspan x="${r3(x)}" dy="24">${esc(v)}</tspan>` : esc(v))).join('')}</text>`; };
+  const box = (x, y, w, h, s, cls = '') => `<rect class="fig-box${cls ? ' ' + cls : ''}" x="${x}" y="${y}" width="${w}" height="${h}"/>` + tl(x + w / 2, y + h / 2 + 7, s, 'middle', 'fig-strong');
+  /* 凸包（単調鎖）。点の並びから、反時計回りの頂点を返す。 */
+  const hull = (pts) => { const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+    return lo.slice(0, -1).concat(up.slice(0, -1)); };
   const D = {
     tachiwaza: { L: { ja: ['前へ断つ', '後ろへ断つ', '横へ断つ', '支え', '相手の重心'], en: ['cut forward', 'cut backward', 'cut sideways', 'support', "the other's centre of gravity"] },
       cap: { ja: '立技の三つの系の図。相手の重心を、前の支えの外、後ろの支えの外、両足を結ぶ線の外へ導く、三つの向きを示します。', en: "The three families of standing techniques. The other's centre of gravity is led outside the front support, outside the rear support, or outside the line joining the two feet." },
@@ -441,6 +475,82 @@ const PLAN = (() => {
         for (let k = 0; k < 5; k++) { const [x, y] = pt(k), [x2, y2] = pt(k + 1), mid = -Math.PI / 2 + (2 * Math.PI * (k + 0.5)) / 5;
           o.push(`<circle class="fig-node" cx="${x}" cy="${y}" r="9"/>`, `<path class="fig-move" d="M ${r3(cx + R * Math.cos(mid - 0.42))} ${r3(cy + R * Math.sin(mid - 0.42))} A ${R} ${R} 0 0 1 ${r3(cx + R * Math.cos(mid + 0.42))} ${r3(cy + R * Math.sin(mid + 0.42))}"/>`);
           const ax = x > cx + 5 ? 'start' : x < cx - 5 ? 'end' : 'middle', dx = ax === 'start' ? 18 : ax === 'end' ? -18 : 0, dy = y < cy - 60 ? -18 : y > cy + 60 ? 34 : 6; o.push(t(x + dx, y + dy, L[k], ax)); }
+        return o.join(''); } },
+    /* ---- 型の譜・段の目安・頁の組み・体系・印・あゆみの図（2026-12-15） ----
+     * 同じ言葉で描く。箱は理と頁の組み、段は階、点は日。支持基底の図と印の図とあゆみの図は、数から計算する。 */
+    embu: { L: { ja: ['一・二：始めの位置', '三：左右へ開く', '四：一歩入って断つ', '五：四方へ向きを変える', '終わりに一歩下がる', '前'],
+      en: ['1, 2: starting place', '3: open left and right', '4: one step in, cut', '5: turn to four sides', 'step back at the end', 'front'] },
+      cap: { ja: '通しの演武線の図。上から見ています。一本目と二本目は始めの位置で行い、三本目はそこから左右へ開いて戻ります。四本目で一歩入って断ち、その断ちを五本目の初めの断ちとして数え、同じ位置で四方へ向きを変えます。終わりに一歩下がって、始めの位置に戻ります。',
+        en: 'The floor line of the run-through, seen from above. The first and second solo forms are done at the starting place, and the third opens to the left and right from there and comes back. The fourth steps in and cuts; that cut is counted as the opening cut of the fifth, which turns to the four sides on the same spot. At the end, one step back returns to the starting place.' },
+      draw: (L) => { const ax = 300, ay = 286, bx = 300, by = 146, R = 44, o = [dash(300, 316, 300, 60), person(ax, ay, -90), person(bx, by, -90, 'ghost'),
+        curve(282, 300, 244, 306, 244, 270), curve(318, 300, 356, 306, 356, 270), move([[292, ay - 22], [292, by + R + 8]]), move([[310, by + R + 8], [310, ay - 22]])];
+        for (let k = 0; k < 4; k++) { const a0 = -Math.PI / 2 + (k * Math.PI) / 2 + 0.25, a1 = a0 + Math.PI / 2 - 0.5;
+          o.push(`<path class="fig-move" d="M ${r3(bx + R * Math.cos(a0))} ${r3(by + R * Math.sin(a0))} A ${R} ${R} 0 0 1 ${r3(bx + R * Math.cos(a1))} ${r3(by + R * Math.sin(a1))}"/>`); }
+        o.push(move([[60, 124], [60, 54]]), t(372, 300, L[0], 'start'), t(300, 352, L[1]), t(282, 236, L[2], 'end'), t(356, 100, L[3], 'start'), t(322, 236, L[4], 'start'), t(76, 66, L[5], 'start'));
+        return o.join(''); } },
+    michi: { L: { ja: ['基本', '型', '相対稽古', '応用', '極', '崩れが続けば、一つ前の段へ戻る'], en: ['Fundamentals', 'Forms', 'Paired\npractice', 'Application', 'The final\nstage', 'If breaks persist, go back one stage'] },
+      cap: { ja: '稽古の段の図。基本・型・相対稽古・応用・極の順に上ります。段は理解の深まりの順で、級でも位でもありません。崩れが続くときは、一つ前の段へ戻ります。',
+        en: 'The stages of training. They rise in the order fundamentals, forms, paired practice, application and the final stage. The stages are the order in which understanding deepens, not grades or ranks. When breaks persist, one goes back one stage.' },
+      draw: (L) => { const x0 = 20, w = 112, h = 48, floorY = 300, o = [line(x0, floorY, x0 + 5 * w, floorY, 'fig-line')];
+        for (let i = 0; i < 5; i++) { const x = x0 + i * w, top = floorY - h * (i + 1);
+          o.push(`<rect class="fig-step" x="${x}" y="${top}" width="${w}" height="${floorY - top}"/>`, tl(x + w / 2, top - 14, L[i], 'middle', 'fig-label fig-small'));
+          if (i) o.push(move([[x + 40, 326], [x - 40, 326]])); }
+        o.push(t(300, 362, L[5]));
+        return o.join(''); } },
+    kozo: { L: { ja: ['理念と流の掟', '理論：一つの理', '体系：言明と証明', '体術：基本の要と四つの技域', '稽古：段・型・日々の稽古'],
+      en: ['Founding idea and precepts', 'Theory: one reason', 'System: statements and proofs', 'Body art: fundamentals and four domains', 'Training: stages, forms, daily practice'] },
+      cap: { ja: '中身の頁の組みの図。理念と流の掟から、理論の一つの理と、体系の言明が出ます。二つは体術の基本の要と四つの技域に通り、稽古の段と型と日々の稽古で、身に通します。',
+        en: 'How the content pages fit together. The theory of one reason and the statements of the System both come from the founding idea and the precepts. Both run into the fundamentals and the four domains of the body art, which training carries into the body through stages, forms and daily practice.' },
+      draw: (L) => [box(90, 18, 420, 50, L[0]), box(30, 112, 260, 50, L[1], 'win'), box(310, 112, 260, 50, L[2], 'win'), box(60, 206, 480, 50, L[3]), box(60, 300, 480, 50, L[4], 'win'),
+        move([[250, 70], [170, 108]]), move([[350, 70], [430, 108]]), move([[160, 164], [250, 202]]), move([[440, 164], [350, 202]]), move([[300, 258], [300, 296]])].join('') },
+    shiji: { L: { ja: ['両足を並べた立ち', '半身の立ち', 'S', 'g', '前'], en: ['feet side by side', 'half-facing', 'S', 'g', 'front'] },
+      cap: { ja: '支持基底と余裕の図。上から見ています。左は両足を腰幅に並べた立ち、右は半身の立ちです。点線の多角形が支持基底 S、点が g、円は g を中心に S に収まる最も大きい円で、その半径が余裕 m(g) です。どちらの g も、余裕が最も大きくなる位置に置いています。矢は、g を S の外へ出すのに最も小さい動きの向きで、いちばん近い縁へ垂直に向かいます（T1）。左の太い線は、余裕を最も大きくする点の集まりで、両足の間の中点を含みます（T2）。',
+        en: 'The support base and the margin, seen from above. On the left, the feet stand side by side at hip width; on the right, in the half-facing posture. The dotted polygon is the support base S, the dot is g, and the circle is the largest circle centred on g that fits in S; its radius is the margin m(g). In both, g is placed where the margin is largest. The arrow is the direction of the smallest movement that takes g out of S, perpendicular to the nearest edge (T1). The thick line on the left is the set of points that make the margin largest, and it contains the midpoint between the feet (T2).' },
+      draw: (L) => { const o = [];
+        const panel = (cx, cy, feet, title, showSet) => {
+          const pts = feet.flatMap(([a, b, c, d]) => [[a, b], [c, b], [c, d], [a, d]]), H = hull(pts);
+          const E = H.map((p, i) => { const q = H[(i + 1) % H.length], ex = q[0] - p[0], ey = q[1] - p[1], n = Math.hypot(ex, ey), nx = ey / n, ny = -ex / n; return { nx, ny, c: nx * p[0] + ny * p[1] }; });
+          const m = (x, y) => Math.min(...E.map((e) => e.c - e.nx * x - e.ny * y));
+          const xs = H.map((p) => p[0]), ys = H.map((p) => p[1]), mx = xs.reduce((s, v) => s + v, 0) / H.length, my = ys.reduce((s, v) => s + v, 0) / H.length;
+          let best = -Infinity, g = null; const top = [];
+          for (let y = Math.min(...ys); y <= Math.max(...ys); y += 0.5) for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.5) {
+            const v = m(x, y);
+            if (v > best + 1e-9) { best = v; g = [x, y]; top.length = 0; top.push([x, y]); }
+            else if (Math.abs(v - best) <= 1e-9) { top.push([x, y]); if (Math.hypot(x - mx, y - my) < Math.hypot(g[0] - mx, g[1] - my)) g = [x, y]; }
+          }
+          const j = E.findIndex((e) => Math.abs(e.c - e.nx * g[0] - e.ny * g[1] - best) <= 1e-9), P = (x, y) => [r3(cx + x), r3(cy + y)];
+          for (const [a, b, c, d] of feet) o.push(`<rect class="fig-foot" x="${r3(cx + a)}" y="${r3(cy + b)}" width="${c - a}" height="${d - b}" rx="7"/>`);
+          o.push(`<polygon class="fig-base" points="${H.map(([x, y]) => P(x, y).join(',')).join(' ')}"/>`, `<circle class="fig-ring" cx="${P(...g)[0]}" cy="${P(...g)[1]}" r="${r3(best)}"/>`);
+          const tx = top.map((p) => p[0]);
+          if (showSet && Math.max(...tx) - Math.min(...tx) > 2) o.push(line(...P(Math.min(...tx), g[1]), ...P(Math.max(...tx), g[1]), 'fig-cut'));
+          o.push(move([P(...g), P(g[0] + best * E[j].nx, g[1] + best * E[j].ny)]), `<circle class="fig-self" cx="${P(...g)[0]}" cy="${P(...g)[1]}" r="6"/>`);
+          o.push(t(cx, 50, title), t(cx + Math.min(...xs) - 12, cy + Math.max(...ys) + 26, L[2], 'end'));
+          if (showSet) o.push(t(P(...g)[0] + 10, P(...g)[1] + 24, L[3], 'start'));
+        };
+        panel(150, 190, [[-84, -53, -42, 53], [42, -53, 84, 53]], L[0], true);
+        panel(450, 196, [[0, -120, 42, -14], [-63, -8, -21, 98]], L[1], false);
+        o.push(move([[300, 250], [300, 170]]), t(300, 280, L[4]));
+        return o.join(''); } },
+    shirushi: { L: { ja: ['地：墨の正方形', '窓の帯：\nS/φ − 4 から 2S/3 + 4', '線：傾き 1/φ、\n中心を通る'], en: ['Ground: a square of ink', 'Window band:\nS/φ − 4 to 2S/3 + 4', 'Line: slope 1/φ,\nthrough the centre'] },
+      cap: { ja: '印の成り立ちの図。印は、一辺 S の墨の正方形に、窓の帯と一本の線を置いた形です。窓の帯は、左の端が S/φ − 4、右の端が 2S/3 + 4 です。線は正方形の中心を通り、傾きは 1/φ です。favicon と頭の印は、どれもこの形から描きます。',
+        en: 'How the mark is made. The mark is a square of ink with side S, carrying a window band and one line. The window band runs from S/φ − 4 on the left to 2S/3 + 4 on the right. The line passes through the centre of the square with slope 1/φ. The favicon and the mark at the head of each page are all drawn from this shape.' },
+      draw: (L) => { const S = 64, k = 4, X = 40, Y = 57, m = 32, dy = 24, dx = dy * PHI, wx0 = S / PHI - 4, wx1 = (S * 2) / 3 + 4, at = (x, y) => [r3(X + k * x), r3(Y + k * y)];
+        const o = [`<clipPath id="fig-shirushi-clip"><rect width="${S}" height="${S}"/></clipPath>`,
+          `<g transform="translate(${X} ${Y}) scale(${k})" clip-path="url(#fig-shirushi-clip)"><rect class="m-ground" width="${S}" height="${S}"/>`
+          + `<rect class="m-window" x="${r3(wx0)}" y="8" width="${r3(wx1 - wx0)}" height="${S - 16}"/><line class="m-cut" x1="${r3(m - dx)}" y1="${m + dy}" x2="${r3(m + dx)}" y2="${m - dy}"/></g>`];
+        const yl = m - (56 - m) / PHI;
+        o.push(line(...at(60, 4), 330, 80), line(...at(44, 50), 330, 244), line(...at(56, yl), 330, 150));
+        o.push(tl(336, 86, L[0], 'start'), tl(336, 250, L[1], 'start'), tl(336, 156, L[2], 'start'));
+        return o.join(''); } },
+    ayumi: { L: { ja: ['名が記録に出た日', 'サイトを置いてからの記録'], en: ['the name first recorded', 'records since the site was set up'] },
+      cap: { ja: 'あゆみの図。2026 年の日を、月と日で記しています。名が記録に出た日から、サイトを置いた日までのあいだは、詰めて描いています。サイトを置いてからは、変更の記録に節のある日ごとに、一つずつ点を打っています。',
+        en: 'The chronology. Dates in 2026 are given as month and day. The stretch from the day the name was first recorded to the day the site was set up is drawn shortened. From the setting up of the site onward, there is one point for each day that has a section in the change log.' },
+      draw: (L) => { const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5, first = AYUMI[0].date, rest = AYUMI.slice(1), d0 = day(rest[0].date), d1 = day(rest[rest.length - 1].date);
+        const X = (d) => (d === first ? 50 : r3(140 + ((day(d) - d0) * 420) / Math.max(1, d1 - d0))), y = 190, o = [line(50, y, 88, y, 'fig-line'), line(108, y, 560, y, 'fig-line'),
+          line(92, y + 10, 100, y - 10, 'fig-tick'), line(100, y + 10, 108, y - 10, 'fig-tick')];
+        AYUMI.forEach((a, i) => { const x = X(a.date), up = i % 2 === 0;
+          o.push(line(x, y - 14, x, y + 14, 'fig-tick'), `<circle class="fig-node" cx="${x}" cy="${y}" r="7"/>`, t(x, up ? y - 34 : y + 52, a.date.slice(5))); });
+        o.push(t(50, 110, L[0], 'start'), line(140, 290, 560, 290, 'fig-line'), line(140, 282, 140, 298, 'fig-line'), line(560, 282, 560, 298, 'fig-line'), t(350, 324, L[1]));
         return o.join(''); } },
   };
   return D;
@@ -540,8 +650,21 @@ function md(src, lang) {
   let inCard = false;
   const closeCard = () => { if (inCard) { html.push('</div>'); inCard = false; } };
   const closeSection = () => { closeCard(); if (inSection) { html.push('</section>'); inSection = false; } };
+  /* 表（2026-12-15）。「|」で始まり「|」で終わる行の並び。一行目が見出し、二行目が区切り、三行目からが中身で、各行の一つ目の欄は行の見出しにする。 */
+  let table = [];
+  const flushT = () => {
+    if (!table.length) return;
+    const rows = table.map((r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+    if (rows.length < 3 || !rows[1].every((c) => /^:?-{3,}:?$/.test(c)) || rows.some((r) => r.length !== rows[0].length)) throw new Error('表の形が崩れている：' + table[0]);
+    html.push('<div class="table-wrap"><table><thead><tr>' + rows[0].map((c) => `<th scope="col">${inline(c, lang)}</th>`).join('') + '</tr></thead><tbody>'
+      + rows.slice(2).map((r) => '<tr>' + r.map((c, i) => (i ? `<td>${inline(c, lang)}</td>` : `<th scope="row">${inline(c, lang)}</th>`)).join('') + '</tr>').join('') + '</tbody></table></div>');
+    table = [];
+  };
   for (const line of lines) {
     let m;
+    if (/^\|.*\|$/.test(line.trim())) { flushP(); flushL(); table.push(line.trim()); continue; }
+    flushT();
+    if (line.trim() === '{{AYUMI}}') { flushP(); flushL(); html.push(ayumiList(lang)); continue; }
     if ((m = /^\{\{FIG:([a-z0-9]+)\}\}$/.exec(line.trim()))) { flushP(); flushL(); html.push(figure(m[1], lang)); continue; }
     if (line.trim() === '{{LEGAL_MATRIX}}') { flushP(); flushL(); html.push(legalMatrix(lang)); continue; }
     if (line.trim() === '{{WORKS}}') { flushP(); flushL(); html.push(worksBlock(lang)); continue; }
@@ -584,7 +707,7 @@ function md(src, lang) {
     flushL();
     para.push(line.trim());
   }
-  flushP(); flushL(); closeSection();
+  flushT(); flushP(); flushL(); closeSection();
   return { title, body: html.join('\n') };
 }
 
@@ -739,4 +862,4 @@ function build(out, update = true) {
 }
 
 if (require.main === module) build(OUT);
-module.exports = { build, PLAN, WORKS, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
+module.exports = { build, PLAN, WORKS, AYUMI, NAV, FOOT, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };

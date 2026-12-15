@@ -13,6 +13,10 @@ If you are new, reading the founding idea and the precepts on the top page first
 How the body is used is on [Body art](taijutsu.en.html), the order of training and the forms on [Training](keiko.en.html), and the reason behind them on [Theory](riron.en.html).
 The techniques, put together again with definitions and proofs, are on [System](taikei.en.html).
 If a word is unclear, the [Glossary](yougo.en.html) is there to come back to.
+The forms divided into beats are in [Forms, beat by beat](kata.en.html), the markers for each stage in the [Stage guide](dan.en.html), and the dates since the name first appeared in the [Chronology](ayumi.en.html).
+The figure below shows how the content pages fit together.
+
+{{FIG:kozo}}
 
 ## Who wrote it
 
