@@ -36,6 +36,15 @@ const INPUTS = ['src', 'build.js', 'assets/style.css', 'tools/book.js', 'verific
 
 /* 本に入れる頁（章）。はじめの頁は「はじめに」、免責事項は付録にする。決まりの頁のうち、サイトの運営の頁（規約・個人情報・求めと連絡・参加の規程・ファンクラブの案・改訂の方針・名称と権利・意匠・このサイトについて・適法性の説明）は入れない。 */
 const CHAPTERS = ['index', 'riron', 'taikei', 'taijutsu', 'keiko', 'kata', 'dan', 'ryuha', 'ayumi', 'kishido', 'yougo', 'bigaku', 'faq', 'legal'];
+/* 相対型（2026-12-15、利用者が決めた）。本には、暴力の手ほどきと読めるものを置かない。相対型は、名と、体系の中の位置（掟・要・体系の欄）と、安全の欄と、
+ * 節の頭の断り（当てずに止める、絞め・関節を含まない、受身を身につけるまで崩しで止める）だけを置き、拍・運び・役・目的・誤りの欄と図を外す。
+ * 一人型（相手なしで、手刀を空で振る型）は、サイトのとおりに置く。サイトの頁は変えない。 */
+const PAIRED = {
+  kata: { ja: ['相対型の譜', ['掟', '要', '体系', '安全']], en: ['Paired forms, beat by beat', ['Precept', 'Fundamentals', 'System', 'Safety']] },
+  keiko: { ja: ['相対型', ['安全']], en: ['Paired forms', ['Safety']] },
+};
+const PAIRED_NOTE = { ja: 'この本には、相対型の運びと拍と図を載せない。名と、体系の中の位置と、安全の欄だけを置く。',
+  en: 'This book leaves out the course, the beats and the figures of the paired forms; it keeps only their names, their place in the system and the safety lines.' };
 /* 外す節（h2 の字）。名乗りの節と、サイトの頁の一覧。 */
 const DROP = { index: { ja: ['名乗り', '頁'], en: ['The self-given name', 'Pages'] }, ryuha: { ja: ['名乗り'], en: ['The self-given name'] } };
 
@@ -77,18 +86,25 @@ const prose = (s, lang) => B.jaWrap(esc(s), lang).replace(/https?:\/\/[^\s）)<]
 /* 章の文：外す節を外し、最終更新の行と関連する著作の差し込みを外す。名乗りの呼び方の差し込みが残れば止める。 */
 function chapterSrc(name, lang) {
   const text = fs.readFileSync(path.join(ROOT, 'src', name + (lang === 'en' ? '.en' : '') + '.md'), 'utf8').replace(/\r/g, '');
-  const drop = ((DROP[name] || {})[lang]) || [];
+  const drop = ((DROP[name] || {})[lang]) || [], paired = (PAIRED[name] || {})[lang];
   const out = [];
-  let skip = false;
+  let skip = false, inPaired = false, seenPaired = false;
   for (const line of text.split('\n')) {
     const h2 = /^## (.*?)(?:\s*\{#[a-z0-9-]+\})?$/.exec(line);
-    if (h2) skip = drop.includes(h2[1]);
+    if (h2) { skip = drop.includes(h2[1]); inPaired = !!paired && h2[1] === paired[0]; }
     if (skip) continue;
+    if (inPaired) {
+      if (h2) { seenPaired = true; out.push(line, '', PAIRED_NOTE[lang]); continue; }
+      if (/^\{\{FIG:p\d\}\}$/.test(line.trim())) continue;
+      const item = /^- ([^：:]+)[：:]/.exec(line);
+      if (item && !paired[1].includes(item[1])) continue;
+    }
     if (/^(最終更新|Last updated)[：:]/.test(line) || line.trim() === '{{WORKS}}') continue;
     out.push(line);
   }
   const s = out.join('\n');
   for (const d of drop) if (!text.includes(`## ${d}\n`)) throw new Error(`${name}（${lang}）に外す節「${d}」が無い`);
+  if (paired && !seenPaired) throw new Error(`${name}（${lang}）に相対型の節「${paired[0]}」が無い`);
   if (s.includes('{{TITLE}}')) throw new Error(`${name}（${lang}）に名乗りの呼び方の差し込みが残る`);
   return s;
 }
@@ -341,5 +357,5 @@ async function main() {
   for (const lang of ['ja', 'en']) console.log(`${rec.editions[lang].file}：${rec.editions[lang].pages} 頁、第${BOOK.edition}版 ${BOOK.date}`);
 }
 
-module.exports = { BOOK, INPUTS, CHAPTERS, DROP, NOTICE, W, FILES, html, chapterSrc, squash, sha256 };
+module.exports = { BOOK, INPUTS, PAIRED, PAIRED_NOTE, CHAPTERS, DROP, NOTICE, W, FILES, html, chapterSrc, squash, sha256 };
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
