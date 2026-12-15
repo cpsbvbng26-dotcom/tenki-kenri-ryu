@@ -27,8 +27,8 @@
         81,
         86
       ],
-      "source_sha256": "a84ed70281d581cd8dbc543b13931ef9e29bcd0db47c4b65194e4f286a658092",
-      "pdf_sha256": "fd7ce45383a70fea735f16afb10c67baf86960126cf892e6e35a945571691180"
+      "source_sha256": "0dc371a7557294605a367d2393f077e9523688e6cc7819b0efaf94a5677a6b86",
+      "pdf_sha256": "f898c3b4514e17c0d702af72bbcb65ba5d5e292e8fbf396c739e05a3bb9db2c0"
     },
     "en": {
       "file": "book/tenki-kenri-ryu.en.pdf",
@@ -52,10 +52,10 @@
         92,
         98
       ],
-      "source_sha256": "cd623bf67cb68ccd1062d1fdc1294550bb1caebd39dfb209f079aaf64eb4ccba",
-      "pdf_sha256": "730a839f952d9433d6bd51d206fa7e0c52a4a814eadc223f89edb3c1ff121b01"
+      "source_sha256": "6e440e32a243a8c66f28795c838b887a2bffcb75fd9d5a21b2ea610f1e27c67b",
+      "pdf_sha256": "93c3e6dc3b9a88745aa88dfdb511bb810e4c0bd6644e3dac1060562648226ba4"
     }
   },
-  "commit": "90a2e90c3c5e8864a6f1a57778c633e1b0d67293",
+  "commit": "9b548f7fea51055d2ca9b5c27874b618a430e34d",
   "chromium": "158.0.8127.36"
 }
