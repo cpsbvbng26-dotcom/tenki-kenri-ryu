@@ -1,10 +1,12 @@
 # Names and rights
 
-Last updated: 2026-12-10.
+Last updated: 2026-12-15.
 
 ## Where the name came from
 
 The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
+The first record is the page on Dokuga-ryū, notes/solitary-school.html, on the profile site (the repository cpsbvbng26-dotcom); its title is 「独我流 —— 天機剣理流格闘術」 (commit b64d37c, Japan time).
+The CLAUDE.md of the repository solitary-school carries the name from the next day, 2026-09-16 (Japan time) (commit 68c86e6).
 Its origin and the meaning of its characters are on the [Way](ryuha.en.html) page.
 
 ## The title

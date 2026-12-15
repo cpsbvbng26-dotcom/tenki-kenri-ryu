@@ -6,7 +6,7 @@ Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
 It is not a traditional school and belongs to the lineage of no school.
 This page lists, using dated records only, what has happened from the day the name of Tenki Kenri-ryū first appeared in a record up to now.
 The dates are copied from the days of the sections of the repository's change log (CHANGELOG.md), and from the day given under Where the name came from on the [Way](ryuha.en.html) page.
-Every date can be checked in the history of the public repositories (tenki-kenri-ryu and solitary-school). The dates are in Japan time.
+Every date can be checked in the history of the public repositories (tenki-kenri-ryu, cpsbvbng26-dotcom and solitary-school). The dates are in Japan time.
 
 ## Timeline
 

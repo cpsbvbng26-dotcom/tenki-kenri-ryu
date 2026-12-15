@@ -328,8 +328,8 @@ function worksBlock(lang) {
  * 日のある記録だけを並べる。日は、変更の記録（CHANGELOG.md）に節のある日か、名の由来の日（2026-09-15、流儀の頁）に限り、検査が突き合わせる。
  * 系譜・先人・古い時代の由来・作った逸話は置かない。あゆみの頁の年表と、あゆみの図の点は、ここ一か所から出る。 */
 const AYUMI = [
-  { date: '2026-09-15', ja: 'リポジトリ solitary-school の CLAUDE.md の冒頭に、「「独我流」天機剣理流格闘術」と記された。天機剣理流の名が、記録に出た最初の日である。',
-    en: 'At the head of the CLAUDE.md of the solitary-school repository, the words 「「独我流」天機剣理流格闘術」 were written. It is the first day on which the name Tenki Kenri-ryū appears in a record.' },
+  { date: '2026-09-15', ja: 'プロフィールのサイト（リポジトリ cpsbvbng26-dotcom）に、独我流の頁 notes/solitary-school.html が置かれ、その題に「独我流 —— 天機剣理流格闘術」と記された（コミット b64d37c、日本時間の 17:01）。天機剣理流の名が、記録に出た最初の日である。',
+    en: 'The page on Dokuga-ryū, notes/solitary-school.html, was put on the profile site (the repository cpsbvbng26-dotcom), with the title 「独我流 —— 天機剣理流格闘術」 (commit b64d37c, 17:01 Japan time). It is the first day on which the name Tenki Kenri-ryū appears in a record.' },
   { date: '2026-12-01', ja: 'この名を創作武術の名として立て、このサイトを置いた。名乗り、理念、流の掟、体術、稽古、騎士道、用語を記した。',
     en: 'The name was set up as the name of a created martial art, and this site was opened. The self-given name, the founding idea, the precepts, the body art, training, chivalry and the glossary were set down.' },
   { date: '2026-12-03', ja: '強さを、稽古が目指す身の働きとしてだけ書くことにし、理論の頁を改めた。体系の頁と、改訂の方針の頁を置いた。',
