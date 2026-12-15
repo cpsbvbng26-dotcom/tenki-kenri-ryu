@@ -182,8 +182,8 @@ ${fig}
 .card .fig { border-left: 0; border-right: 0; }
 .fig figcaption { font-size: 7.5pt; line-height: 1.7; margin-top: 1.5mm; padding-left: 2mm; }
 .colophon { break-before: page; padding-top: 6mm; }
-.colophon dl { display: grid; grid-template-columns: ${lang === 'ja' ? '25mm' : '31mm'} 1fr; gap: 1.2mm 3mm; margin: 0 0 6mm; border-top: 0.75pt solid var(--fg); border-bottom: 0.75pt solid var(--fg); padding: 3mm 0; }
-.colophon dt { color: var(--muted); }
+.colophon dl { display: grid; grid-template-columns: ${lang === 'ja' ? '27mm' : '31mm'} 1fr; gap: 1.2mm 3mm; margin: 0 0 6mm; border-top: 0.75pt solid var(--fg); border-bottom: 0.75pt solid var(--fg); padding: 3mm 0; }
+.colophon dt { color: var(--muted); white-space: nowrap; }
 .colophon dd { margin: 0; overflow-wrap: anywhere; }
 .colophon p { font-size: 7.5pt; color: var(--muted); margin: 0 0 1.5mm; }
 `;
