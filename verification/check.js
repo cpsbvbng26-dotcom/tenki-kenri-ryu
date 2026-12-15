@@ -15,7 +15,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const BOOKJS = require(path.join(ROOT, 'tools', 'book.js'));
-const { build, BOOK_FILES, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS, AYUMI } = require(path.join(ROOT, 'build.js'));
+const { build, BOOK_FILES, PLAN, ICONS, PAGES, GSC, INDEXNOW_KEY, sha256, OKITE, WORKS, AYUMI } = require(path.join(ROOT, 'build.js'));
 const cc = (...codes) => String.fromCharCode(...codes);
 
 /* ---- 読む ---- */
@@ -1004,6 +1004,19 @@ function checks(x, root) {
       if (/\b10\.\d{4,9}\//.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に DOI がある`);
       if (/XXX|TODO|未定|大学|University|Institute|研究所/i.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に仮の字か所属がある`);
       if (/(?<![\d-])000(?![\d-])/.test(pages[2] || '')) bad.push(`${l}：目次に仮の頁の番号が残る`);
+      /* 相対型（2026-12-15、利用者が決めた）。拍と運びと、そのほか外した欄と図の題は、本の字に無い。名と安全の欄と、外した旨の注はある。 */
+      if (!txt.includes(N(BOOKJS.PAIRED_NOTE[l]))) bad.push(`${l}：相対型を外した旨の注が無い`);
+      for (const [n, [head, keep]] of Object.entries(BOOKJS.PAIRED).map(([n, v]) => [n, v[l]])) {
+        const sec = ((src(x, n, l).split(new RegExp('^## ' + reEsc(head) + '\\s*(?:\\{#[a-z0-9-]+\\})?$', 'm'))[1] || '').split(/^## /m)[0]);
+        if (!sec) { bad.push(`${l}：${n} に「${head}」の節が無い`); continue; }
+        const items = [...sec.matchAll(/^- ([^：:]+)[：:]\s*(.+)$/gm)];
+        const gone = items.filter((m) => !keep.includes(m[1])), kept = items.filter((m) => keep.includes(m[1]));
+        if (!gone.length || !kept.length) bad.push(`${l}：${n} の相対型の欄が読めない`);
+        for (const m of gone) if (txt.includes(N(m[2]))) bad.push(`${l}：${n} の相対型の「${m[1]}」の欄が本にある：${m[2].slice(0, 16)}`);
+        for (const m of kept) if (!txt.includes(N(m[2]))) bad.push(`${l}：${n} の相対型の「${m[1]}」の欄が本に無い：${m[2].slice(0, 16)}`);
+        for (const h of sec.match(/^### .+$/gm) || []) if (!txt.includes(N(h.slice(4)))) bad.push(`${l}：相対型の名「${h.slice(4)}」が本に無い`);
+      }
+      for (const f of ['p1', 'p2', 'p3', 'p4', 'p5']) if (txt.includes(N(PLAN[f].cap[l]))) bad.push(`${l}：相対型の図 ${f} が本にある`);
       const allow = Object.keys(JSON.parse(x['verification/dois.json'] || '{"ids":{}}').ids);
       for (const d of raw.match(/\b10\.\d{4,9}\/[A-Za-z0-9._;()\/:-]*[A-Za-z0-9]/g) || []) if (!allow.includes(d)) bad.push(`${l}：記録に無い番号 ${d}`);
     });
@@ -1211,6 +1224,10 @@ function breaks(x) {
     ['本の奥付に DOI を書く', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(/\f?$/, '\nDOI 10.5281/zenodo.1\n\f')), '本の形の PDF'],
     ['目次に仮の頁の番号を残す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => { const p = s.split('\f'); p[2] += '\n000\n'; return p.join('\f'); }), '本の形の PDF'],
         ['本の奥付に所属を書く', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.replace(/\f?$/, '\nExample University\n\f')), '本の形の PDF'],
+    ['本の字に、相対型の拍を一つ戻す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s + '\n' + (/^- 拍：(.+)$/m.exec(x['src/kata.md'].split('## 相対型の譜')[1]) || ['', ''])[1] + '\n'), '本の形の PDF'],
+    ['英語の本の字に、相対型の運びを一つ戻す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s + '\n' + (/^- Course: (.+)$/m.exec(x['src/keiko.en.md'].split('## Paired forms\n')[1]) || ['', ''])[1] + '\n'), '本の形の PDF'],
+    ['本の字から、相対型の安全の欄を一つ外す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.replace(/the\s+hand-blade\s+stops\s+where\s+it\s+does\s+not\s+touch/g, '')), '本の形の PDF'],
+    ['本の字から、相対型を外した旨の注を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(new RegExp([...'この本には、相対型の運び'].join('\\s*')), '')), '本の形の PDF'],
     ['本の字が読めない', ptx('site/book/tenki-kenri-ryu.pdf', () => null), '本の形の PDF'],
     ['本の PDF を保存させる見出しを外す', json('site/vercel.json', (o) => { o.headers = o.headers.slice(0, 1); }), '本の形の PDF'],
   ];
