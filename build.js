@@ -318,7 +318,7 @@ function worksBlock(lang) {
   const items = WORKS.map((w) => `<li class="work"><p class="work-title"${w.titleLang !== lang ? ` lang="${w.titleLang}"` : ''}>${esc(w.title)}</p>`
     + `<p class="work-kind">${esc(w.kind[lang])}</p>`
     + `<p class="work-ids">${esc(t.ids)}${lang === 'ja' ? '：' : ': '}${w.ids.map(([k, id]) => idLink(k, id)).join(lang === 'ja' ? '、' : ', ')}</p>`
-    + `<p class="work-corr">${esc(t.corr)}${lang === 'ja' ? '：' : ': '}${w.corr.map(([pg, anchor, ja, en]) => `<a href="${file(pg, lang)}#${anchor}">${esc(lang === 'ja' ? ja : en)}</a>`).join(lang === 'ja' ? '、' : '; ')}</p></li>`).join('');
+    + `<p class="work-corr">${esc(t.corr)}${lang === 'ja' ? '：' : ': '}${w.corr.map(([pg, anchor, ja, en]) => `<a href="${file(pg, lang)}#${anchor}">${jaWrap(esc(lang === 'ja' ? ja : en), lang)}</a>`).join(lang === 'ja' ? '、' : '; ')}</p></li>`).join('');
   return `<aside class="works" aria-labelledby="works-h"><h2 id="works-h">${esc(t.head)}</h2>${t.lead.map((x) => `<p>${esc(x)}</p>`).join('')}<ol class="work-list">${items}</ol></aside>`;
 }
 
@@ -344,7 +344,7 @@ const AYUMI = [
     en: 'The pages Forms, beat by beat, Stage guide, this Chronology and the Fan club draft were added. Figures were added and the glossary was widened. The table on the first page is now set as a table.' },
 ];
 function ayumiList(lang) {
-  return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${esc(a[lang])}</span></li>`).join('') + '</ol>';
+  return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${jaWrap(esc(a[lang]), lang)}</span></li>`).join('') + '</ol>';
 }
 
 /* ---- 適法性の表（verification/legal-matrix.json から組む、2026-12-01） ---- */
@@ -358,7 +358,7 @@ function legalMatrix(lang) {
       + `<li>${T.el}${lang === 'ja' ? '：' : ': '}${els.map(esc).join(lang === 'ja' ? '、' : '; ')}</li>`
       + `<li>${T.no}${lang === 'ja' ? '：' : ': '}${esc(els[law.denied])}</li>`
       + `<li>${T.by}${lang === 'ja' ? '：' : ': '}${law.by.map((b) => `<a href="${file(b.page, lang)}">${esc(label(b.page))}</a>${lang === 'ja' ? '「' : ' “'}${esc(b[lang])}${lang === 'ja' ? '」' : '”'}`).join(lang === 'ja' ? '、' : '; ')}</li>`
-      + (law.quotes.length ? `<li>${T.q}${lang === 'ja' ? '：' : ': '}${law.quotes.map((q) => `${esc(q.key)}<q lang="${/^(GitHub|Vercel)/.test(q.key) ? 'en' : 'ja'}">${esc(q.text)}</q>`).join(lang === 'ja' ? '、' : '; ')}</li>` : '')
+      + (law.quotes.length ? `<li>${T.q}${lang === 'ja' ? '：' : ': '}${law.quotes.map((q) => `${jaWrap(esc(q.key), lang)}<q lang="${/^(GitHub|Vercel)/.test(q.key) ? 'en' : 'ja'}">${esc(q.text)}</q>`).join(lang === 'ja' ? '、' : '; ')}</li>` : '')
       + (law.note ? `<li>${T.note}${lang === 'ja' ? '：' : ': '}${esc(law.note[lang])}</li>` : '')
       + '</ul></div>';
   }).join('\n');
@@ -561,7 +561,7 @@ function figure(name, lang) {
     const P = PLAN[name], id = `fig-${name}`, desc = P.cap[lang];
     const defs = `<defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>`;
     const body = P.draw(P.L[lang]).replace(/class="fig-move"/g, `class="fig-move" marker-end="url(#${id}-ar)"`);
-    return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 600 371" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${esc(desc)}</figcaption></figure>`;
+    return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 600 371" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${jaWrap(esc(desc), lang)}</figcaption></figure>`;
   }
   const L = FIG[name][lang], id = `fig-${name}`, desc = L[L.length - 1];
   const W = 600, H = r3(W / PHI), o = [];
@@ -607,22 +607,26 @@ function figure(name, lang) {
   }
   const defs = `<defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>`;
   const body = o.join('').replace(/class="fig-move"/g, `class="fig-move" marker-end="url(#${id}-ar)"`);
-  return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${esc(desc)}</figcaption></figure>`;
+  return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${jaWrap(esc(desc), lang)}</figcaption></figure>`;
 }
 
 /* ---- Markdown（このサイトが使う分だけ） ---- */
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+/* 英語の頁に出る日本語の字（掟の四字、名、引いた語）に lang="ja" を付ける（2026-12-15）。読み上げと書体の選びが、日本語として扱う。
+ * 漢字・平仮名・片仮名で始まる並びを一つの span にする。かぎ括弧と読点は、並びの中にあるときだけ含める。esc を通した字にだけ掛ける。 */
+const JA_RUN = /[「『（]*[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}][\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー「」『』、。・（）：]*/gu;
+function jaWrap(s, lang) { return lang === 'en' ? String(s).replace(JA_RUN, (m) => `<span lang="ja">${m}</span>`) : String(s); }
 function inline(s, lang) {
   const parts = [];
   let t = String(s);
   t = t.replace(/`([^`]+)`/g, (_, c) => { parts.push(`<code>${esc(c)}</code>`); return `\u0000${parts.length - 1}\u0000`; });
   t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
-    parts.push(`<a href="${esc(url)}">${esc(label)}</a>`);
+    parts.push(`<a href="${esc(url)}">${jaWrap(esc(label), lang)}</a>`);
     return `\u0000${parts.length - 1}\u0000`;
   });
-  t = esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = jaWrap(esc(t), lang).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return t.replace(/\u0000(\d+)\u0000/g, (_, i) => parts[Number(i)]);
 }
 function slug(text, used) {
@@ -650,13 +654,16 @@ function md(src, lang) {
   let inCard = false;
   const closeCard = () => { if (inCard) { html.push('</div>'); inCard = false; } };
   const closeSection = () => { closeCard(); if (inSection) { html.push('</section>'); inSection = false; } };
-  /* 表（2026-12-15）。「|」で始まり「|」で終わる行の並び。一行目が見出し、二行目が区切り、三行目からが中身で、各行の一つ目の欄は行の見出しにする。 */
-  let table = [];
+  /* 表（2026-12-15）。「|」で始まり「|」で終わる行の並び。一行目が見出し、二行目が区切り、三行目からが中身で、各行の一つ目の欄は行の見出しにする。
+   * 表の題（caption）は、表を置いた節の見出しの字とする。横に送れる囲み（.table-wrap）は、キーボードで着けるよう tabindex="0" を持ち、題を名にした region とする。 */
+  let table = [], head = null;
   const flushT = () => {
     if (!table.length) return;
     const rows = table.map((r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
     if (rows.length < 3 || !rows[1].every((c) => /^:?-{3,}:?$/.test(c)) || rows.some((r) => r.length !== rows[0].length)) throw new Error('表の形が崩れている：' + table[0]);
-    html.push('<div class="table-wrap"><table><thead><tr>' + rows[0].map((c) => `<th scope="col">${inline(c, lang)}</th>`).join('') + '</tr></thead><tbody>'
+    if (!head) throw new Error('表の前に見出しが無い：' + table[0]);
+    const cap = slug(head.id + '-table', used);
+    html.push(`<div class="table-wrap" role="region" tabindex="0" aria-labelledby="${cap}"><table><caption id="${cap}">${inline(head.text, lang)}</caption><thead><tr>` + rows[0].map((c) => `<th scope="col">${inline(c, lang)}</th>`).join('') + '</tr></thead><tbody>'
       + rows.slice(2).map((r) => '<tr>' + r.map((c, i) => (i ? `<td>${inline(c, lang)}</td>` : `<th scope="row">${inline(c, lang)}</th>`)).join('') + '</tr>').join('') + '</tbody></table></div>');
     table = [];
   };
@@ -699,6 +706,7 @@ function md(src, lang) {
         inSection = true;
       }
       if (level === 3) { closeCard(); html.push('<div class="card">'); inCard = true; }
+      head = { id, text };
       html.push(`<h${level} id="${id}">${inline(text, lang)}</h${level}>`);
       continue;
     }
