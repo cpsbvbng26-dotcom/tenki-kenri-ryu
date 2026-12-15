@@ -26,6 +26,8 @@ const GSC = ['UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8', 'HWemd_KiNp8n_TDdIuI
 const INDEXNOW_KEY = '81ed98fac40acef391c5afa4edb7dc41';
 /* sitemap の lastmod の控え。頁ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物。 */
 const LASTMOD_FILE = path.join(ROOT, 'data', 'lastmod.json');
+/* 本の形の PDF（2026-12-15）。tools/book.js が book/ に組み、ここでは site/book/ へ写すだけ（Playwright を要しないため）。 */
+const BOOK_FILES = ['tenki-kenri-ryu.pdf', 'tenki-kenri-ryu.en.pdf'];
 const LASTMOD_NOTE = 'sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。';
 const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('hex');
 const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -823,6 +825,10 @@ const VERCEL = {
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
     ],
+  }, {
+    /* 本の PDF は保存させる（2026-12-15）。上の CSP（default-src 'none'）は緩めず、ブラウザの中の表示に頼らない。 */
+    source: '/book/(.*)',
+    headers: [{ key: 'Content-Disposition', value: 'attachment' }],
   }],
 };
 
@@ -867,7 +873,13 @@ function build(out, update = true) {
   fs.writeFileSync(path.join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify(VERCEL, null, 2) + '\n');
+  fs.mkdirSync(path.join(out, 'book'), { recursive: true });
+  for (const f of BOOK_FILES) {
+    const from = path.join(ROOT, 'book', f);
+    if (!fs.existsSync(from)) throw new Error(`本の PDF が無い：book/${f}（node tools/book.js で組む）`);
+    fs.copyFileSync(from, path.join(out, 'book', f));
+  }
 }
 
 if (require.main === module) build(OUT);
-module.exports = { build, PLAN, WORKS, AYUMI, NAV, FOOT, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
+module.exports = { BOOK_FILES, jaWrap, mark, REPO, build, PLAN, WORKS, AYUMI, NAV, FOOT, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
