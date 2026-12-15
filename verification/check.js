@@ -1232,7 +1232,7 @@ function breaks(x) {
     ['控えのもとのコミットを、入力の違う古いコミットにする', json('book/book.json', (o) => { o.commit = 'c7e3310564603768da9751a2f24b7486183746fc'; }), '本の形の PDF'],
         ['控えのもとのコミットを短くする', json('book/book.json', (o) => { o.commit = o.commit.slice(0, 7); }), '本の形の PDF'],
     ['このサイトについての頁から本へのつなぎを外す', rep('site/about.html', 'href="book/tenki-kenri-ryu.pdf"', 'href="book/x.pdf"'), '本の形の PDF'],
-    ['このサイトについての頁の本の日を変える', rep('site/about.en.html', 'Edition 1, 2026-12-15, PDF', 'Edition 1, 2026-12-16, PDF'), '本の形の PDF'],
+    ['このサイトについての頁の本の日を変える', rep('site/about.en.html', `Edition ${BOOKJS.BOOK.edition}, ${BOOKJS.BOOK.date}, PDF`, `Edition ${BOOKJS.BOOK.edition}, 2000-01-01, PDF`), '本の形の PDF'],
     ['本の字に名乗りの呼び方を入れる', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s + '\n' + cc(0x7406, 0x4e3b) + '\n'), '本の形の PDF'],
     ['英語の本の字から暴力の断りを外す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.split('does not encourage').join('does encourage')), '本の形の PDF'],
     ['本の奥付から発行者を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.split('発行者').join('')), '本の形の PDF'],
