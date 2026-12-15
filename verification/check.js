@@ -956,6 +956,20 @@ function checks(x, root) {
     for (const l of L2) for (const w of says[l]) if (!strip(page(x, 'design', l)).includes(w)) bad.push(`${l}：${w.slice(0, 20)}`);
     return bad;
   });
+  /* 名が最初に記録に出た所（2026-12-15 に直した）。最初の記録は、cpsbvbng26-dotcom の独我流の頁（コミット b64d37c、2026-09-15 の日本時間）。
+   * solitary-school の CLAUDE.md は、日本時間で翌日の 2026-09-16（コミット 68c86e6）から。流儀・名称と権利・README・あゆみの年表がそろう。 */
+  t('名が最初に記録に出た所が、独我流の頁（cpsbvbng26-dotcom、b64d37c）で、solitary-school の CLAUDE.md は翌日（68c86e6）からと、流儀・名称と権利・README・あゆみがそろって言う（日英）', () => {
+    const bad = [], first = ['cpsbvbng26-dotcom', 'notes/solitary-school.html', 'b64d37c', '独我流 —— 天機剣理流格闘術'], next = ['2026-09-16', '68c86e6'];
+    const texts = [];
+    for (const l of L2) { texts.push([`${l} ryuha`, strip(page(x, 'ryuha', l)), true], [`${l} names`, strip(page(x, 'names', l)), true], [`${l} ayumi`, strip((page(x, 'ayumi', l).match(/<ol class="ayumi">[\s\S]*?<\/li>/) || [''])[0]), false]); }
+    texts.push(['README.md', x['README.md'] || '', true], ['README.en.md', x['README.en.md'] || '', true]);
+    for (const [k, body, both] of texts) {
+      for (const w of first) if (!body.includes(w)) bad.push(`${k}：「${w}」が無い`);
+      if (both) for (const w of next) if (!body.includes(w)) bad.push(`${k}：「${w}」が無い`);
+      if (/solitary-school の CLAUDE\.md の冒頭に、「/.test(body) || /CLAUDE\.md of the solitary-school repository, the words/.test(body)) bad.push(`${k}：solitary-school の CLAUDE.md を最初の記録とする古い言い方`);
+    }
+    return bad;
+  });
   /* 本の形の PDF（2026-12-15）。サイトに公開した日の姿を記録する一次資料。tools/book.js が組み、build.js が site/book/ へ写す。
    * 控え（book/book.json）の SHA-256 と同じバイトで、今の src/ から組む本の HTML が控えと同じ（古くなっていない）こと。
    * このサイトについての頁から指され、そこに書いた版と日が本と控えと同じこと。字（pdftotext）に、奥付の欄・資料について・断り・安全・開示があり、
@@ -1207,6 +1221,9 @@ function breaks(x) {
     ['英語の位置づけの表の行の見出しを崩す', rep('site/index.en.html', '<th scope="row">Strength</th>', '<td>Strength</td>'), '表が表として'],
     ['あゆみの図を外す', rep('site/ayumi.en.html', 'aria-labelledby="fig-ayumi"', 'aria-labelledby="fig-z"'), '図：'],
     ['支持基底の図を外す', rep('site/taikei.html', 'aria-labelledby="fig-shiji"', 'aria-labelledby="fig-z"'), '図：'],
+    ['名の最初の記録を、solitary-school の CLAUDE.md に戻す', rep('site/ryuha.html', 'b64d37c', '68c86e6'), '名が最初に記録に出た所'],
+    ['英語のあゆみの年表から、最初の記録のコミットを外す', rep('site/ayumi.en.html', '(commit b64d37c, 17:01 Japan time)', ''), '名が最初に記録に出た所'],
+    ['名称と権利から、翌日の記録を外す', rep('site/names.html', '（コミット 68c86e6）', ''), '名が最初に記録に出た所'],
     /* 本の形の PDF（2026-12-15） */
     ['本の PDF を手で差し替える', rep('site/book/tenki-kenri-ryu.pdf', 'bin:', 'bin:a'), '本の形の PDF'],
     ['英語の本の PDF を、組んだものと違えて置く', rep('book/tenki-kenri-ryu.en.pdf', 'bin:', 'bin:b'), '本の形の PDF'],
@@ -1227,7 +1244,7 @@ function breaks(x) {
     ['本の字に、相対型の拍を一つ戻す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s + '\n' + (/^- 拍：(.+)$/m.exec(x['src/kata.md'].split('## 相対型の譜')[1]) || ['', ''])[1] + '\n'), '本の形の PDF'],
     ['英語の本の字に、相対型の運びを一つ戻す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s + '\n' + (/^- Course: (.+)$/m.exec(x['src/keiko.en.md'].split('## Paired forms\n')[1]) || ['', ''])[1] + '\n'), '本の形の PDF'],
     ['本の字から、相対型の安全の欄を一つ外す', ptx('site/book/tenki-kenri-ryu.en.pdf', (s) => s.replace(/the\s+hand-blade\s+stops\s+where\s+it\s+does\s+not\s+touch/g, '')), '本の形の PDF'],
-    ['本の字から、相対型を外した旨の注を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(new RegExp([...'この本には、相対型の運び'].join('\\s*')), '')), '本の形の PDF'],
+    ['本の字から、相対型を外した旨の注を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(new RegExp([...'この本には、相対型の運び'].join('\\s*'), 'g'), '')), '本の形の PDF'],
     ['本の字が読めない', ptx('site/book/tenki-kenri-ryu.pdf', () => null), '本の形の PDF'],
     ['本の PDF を保存させる見出しを外す', json('site/vercel.json', (o) => { o.headers = o.headers.slice(0, 1); }), '本の形の PDF'],
   ];
