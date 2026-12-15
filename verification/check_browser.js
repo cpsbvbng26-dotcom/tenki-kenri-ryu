@@ -7,7 +7,7 @@
  *   node verification/check_browser.js --shots <出力先>   頁の写しを撮る（検査はしない）
  *
  * 見るもの：コンソールの誤りと CSP の違反が無いこと／幅 360・390・1280 の明暗で横にはみ出さないこと／
- * キーボードで最初に「本文へ」に着き、どのつなぎにも目に見える枠が出ること／動きを減らす設定では斬り筋が動かないこと／
+ * キーボードで最初に「本文へ」に着き、どのつなぎにも表の囲みにも目に見える枠が出ること／動きを減らす設定では斬り筋が動かないこと／
  * 印刷では頭の絵と帯を出さず、影を消し、はみ出さないこと／暴力を推奨しない旨が、どの頁の下の欄にも見えていること。 */
 const fs = require('fs');
 const os = require('os');
@@ -69,14 +69,15 @@ async function run(dir, opts = {}) {
             await page.keyboard.press('Tab');
             const first = await page.evaluate(() => document.activeElement && document.activeElement.className);
             ok(first === 'skip', `${f}: 最初の Tab が「本文へ」に着かない（${first}）`);
-            const links = await page.evaluate(() => document.querySelectorAll('a[href]').length);
+            /* つなぎと、キーボードで着ける表の囲み（tabindex="0"、2026-12-15）の数だけ Tab を押す。 */
+            const links = await page.evaluate(() => document.querySelectorAll('a[href], [tabindex="0"]').length);
             let shown = 0;
             for (let i = 0; i < links; i++) {
               const vis = await page.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return false; const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2; });
               if (vis) shown++;
               await page.keyboard.press('Tab');
             }
-            ok(shown === links, `${f}: キーボードの枠が見えるつなぎ ${shown} / ${links}`);
+            ok(shown === links, `${f}: キーボードの枠が見えるつなぎと囲み ${shown} / ${links}`);
             const moving = await page.evaluate(() => { const c = document.querySelector('.hero .cut'); return c ? getComputedStyle(c).animationName : 'none'; });
             ok(moving === 'none', `${f}: 動きを減らす設定でも斬り筋が動く`);
             await page.emulateMedia({ media: 'print' });

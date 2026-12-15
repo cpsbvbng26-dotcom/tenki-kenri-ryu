@@ -590,7 +590,7 @@ function checks(x, root) {
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/')) continue;
       for (const w of DENY) if (text.toLowerCase().includes(w.toLowerCase())) bad.push(`${f}：${w}`);
-      const body = text.split(TENNEN.ja).join('').split(TENNEN.en).join('');
+      const body = (f.endsWith('.html') ? strip(text) : text).split(TENNEN.ja).join('').split(TENNEN.en).join('');
       if (/天然理心流|Tennen Rishin/i.test(body)) bad.push(`${f}：名の調べの一文の外に天然理心流`);
     }
     return bad;
@@ -867,7 +867,7 @@ function checks(x, root) {
     const bad = [], days = ((x['CHANGELOG.md'] || '').match(/^## (\d{4}-\d{2}-\d{2})\s*$/gm) || []).map((s) => s.slice(3, 13));
     for (const l of L2) {
       const h = page(x, 'ayumi', l), list = (h.match(/<ol class="ayumi">[\s\S]*?<\/ol>/) || [''])[0];
-      const ds = [...list.matchAll(/<li><time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time><span>[^<]{8,}<\/span><\/li>/g)].map((m) => m[1]);
+      const ds = [...list.matchAll(/<li><time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time><span>(?:[^<]|<span lang="ja">[^<]+<\/span>){8,}<\/span><\/li>/g)].map((m) => m[1]);
       if (!ds.length || ds.length !== (list.match(/<li>/g) || []).length) bad.push(`${l}：年表の項目の形が崩れている`);
       if (ds.join() !== AYUMI.map((a) => a.date).join()) bad.push(`${l}：年表が AYUMI と違う`);
       ds.forEach((d, k) => { if (k && !(d > ds[k - 1])) bad.push(`${l}：${d} が古い順でない`); if (!days.includes(d) && !(d === NAME_DAY && strip(page(x, 'ryuha', l)).includes(NAME_DAY))) bad.push(`${l}：${d} は変更の記録の日でも、名が記録に出た日でもない`); });
@@ -905,6 +905,47 @@ function checks(x, root) {
       return [(tb.match(/<th scope="col">/g) || []).length, (tb.match(/<th scope="row">/g) || []).length, (tb.match(/<td>/g) || []).length]; };
     const [a, b] = L2.map(shape);
     if (!a[0] || a.join() !== b.join() || a[2] !== a[1] * (a[0] - 1)) bad.push(`位置づけの表の形：${a.join('・')} と ${b.join('・')}`);
+    /* 表の題と、横に送れる囲み（2026-12-15）。どの表も caption を持ち、囲みはキーボードで着けて、その題を名にする。 */
+    for (const f of htmlPages()) {
+      const n = (x[f].match(/<table>/g) || []).length;
+      const ok = [...x[f].matchAll(/<div class="table-wrap" role="region" tabindex="0" aria-labelledby="([^"]+)"><table><caption id="([^"]+)">([^<]+|<[^>]+>)+?<\/caption>/g)].filter((m) => m[1] === m[2]).length;
+      if (ok !== n || (x[f].match(/class="table-wrap"/g) || []).length !== n) bad.push(`${f}：表 ${n} のうち、題と着ける囲みを持つのは ${ok}`);
+    }
+    return bad;
+  });
+  /* 英語の頁の日本語（2026-12-15）。本文の日本語の字は、どれも lang="ja" の要素の中にある。図の svg の題は、要素を分けられないので除く。 */
+  t('英語の頁の本文に出る日本語の字が、どれも lang="ja" の中にある', () => {
+    const bad = [];
+    for (const f of htmlPages().filter((f) => langOf(f) === 'en')) {
+      let m = (x[f].match(/<main[\s\S]*<\/main>/) || [''])[0].replace(/<svg[\s\S]*?<\/svg>/g, '');
+      for (let k = 0; k < 3; k++) m = m.replace(/<(\w+)\b[^>]*\blang="ja"[^>]*>[\s\S]*?<\/\1>/g, '');
+      const left = strip(m).match(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]+/gu);
+      if (left) bad.push(`${f}：${left.slice(0, 3).join('、')}`);
+    }
+    return bad;
+  });
+  /* 頁の中のつなぎ（2026-12-15）。「頁.html#名」と「#名」の先の名が、その頁に実在する。 */
+  t('頁と頁をつなぐ道の先の頁と名が、どれも実在する', () => {
+    const bad = [];
+    for (const f of htmlPages()) for (const [, pg, id] of x[f].matchAll(/href="\/?((?:[a-z0-9-]+(?:\.en)?\.html)?)(?:#([^"]+))?"/g)) {
+      const target = pg ? 'site/' + pg : f;
+      if (pg && !x[target]) { bad.push(`${f}：${pg} が無い`); continue; }
+      if (id && !(x[target] || '').includes(` id="${id}"`)) bad.push(`${f}：${pg}#${id} の名が無い`);
+    }
+    return [...new Set(bad)];
+  });
+  /* 印の窓の帯（2026-12-15）。意匠の頁が言う帯の両端（S/φ − 4 と 2S/3 + 4）が、印のファイルの帯と合う。頭の絵の窓（1/φ と 2/3）とは別のもの。 */
+  t('意匠の頁が言う印の窓の帯の両端が、印のファイルの帯と合い、頭の絵の窓と分けて書かれる（日英）', () => {
+    const bad = [], S = 64, phi = (1 + Math.sqrt(5)) / 2;
+    const r = /<rect x="([\d.]+)" y="8" width="([\d.]+)" height="48" fill="#3b4b5c"\/>/.exec(x['site/assets/mark.svg'] || '');
+    if (!r) bad.push('印のファイルに帯が無い');
+    else {
+      if (Math.abs(Number(r[1]) - (S / phi - 4)) > 0.002) bad.push(`帯の左の端が ${r[1]}（S/φ − 4 のはず）`);
+      if (Math.abs(Number(r[1]) + Number(r[2]) - ((2 * S) / 3 + 4)) > 0.003) bad.push(`帯の右の端が ${Number(r[1]) + Number(r[2])}（2S/3 + 4 のはず）`);
+    }
+    const says = { ja: ['頭の絵の窓の両端は 1/φ と 2/3 で、', '一辺 S の印の上で、帯は S/φ − 4 から 2S/3 + 4 までです。'],
+      en: ['In the header picture, the ends of the window are 1/φ and 2/3,', 'On a mark of side S, the band runs from S/φ − 4 to 2S/3 + 4.'] };
+    for (const l of L2) for (const w of says[l]) if (!strip(page(x, 'design', l)).includes(w)) bad.push(`${l}：${w.slice(0, 20)}`);
     return bad;
   });
   return res;
@@ -959,7 +1000,7 @@ function breaks(x) {
     ['関連する著作を頭から下げる', rep('site/index.html', '<aside class="works"', '<div class="works"'), '関連する著作'],
     ['関連する著作の一つ目を入れ替える', rep('site/index.html', 'DOI 10.5281/zenodo.22765695</a>', 'DOI 10.5281/zenodo.22058254</a>'), '関連する著作'],
     ['対応の先の名を消す', rep('site/riron.html', ' id="adversarial"', ' id="x"'), '関連する著作'],
-    ['英語の対応を一つ外す', rep('site/index.en.html', '<p class="work-corr">Corresponds to: <a href="ryuha.en.html#okite-2">Precept 2, 独立自足</a>; <a href="riron.en.html#adversarial">The school\'s first question (the three things solo training leaves out)</a></p>', '<p class="work-corr">Corresponds to: Precept 2</p>'), '関連する著作'],
+    ['英語の対応を一つ外す', rep('site/index.en.html', '<p class="work-corr">Corresponds to: <a href="ryuha.en.html#okite-2">Precept 2, <span lang="ja">独立自足</span></a>; <a href="riron.en.html#adversarial">The school\'s first question (the three things solo training leaves out)</a></p>', '<p class="work-corr">Corresponds to: Precept 2</p>'), '関連する著作'],
     ['記録に無い DOI を書く', add('src/kishido.md', '\n- 10.5281/zenodo.99999999\n'), 'DOI・SSRN・NDL'],
     ['記録に無い NDL の番号を書く', add('README.md', '\ninfo:ndljp/pid/99999999\n'), 'DOI・SSRN・NDL'],
     ['一覧から DOI を一つ外す', json('verification/dois.json', (o) => { delete o.ids['10.5281/zenodo.22765695']; }), 'DOI・SSRN・NDL'],
@@ -1021,7 +1062,7 @@ function breaks(x) {
     ['開祖を名乗る', add('src/index.md', '\n根本卓哉は開祖です。\n'), '開祖などの呼び方'],
     ['英語で founder と呼ぶ', add('src/ryuha.en.md', '\nThe founder speaks.\n'), '開祖などの呼び方'],
     ['理主を名乗りの外で使う', add('CHANGELOG.md', '\n- 理主が決めました。\n'), '開祖などの呼び方'],
-    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
+    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (<span lang=\"ja\">理主</span>, rishu) is a word coined from the reason (<span lang=\"ja\">理</span>) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
@@ -1078,7 +1119,14 @@ function breaks(x) {
     ['個人情報の取り扱いから、案を指す文を外す', rep('site/privacy.html', 'この案のために集めている情報はありません。', ''), 'ファンクラブの案'],
     ['一つの頁の下の欄から、案へのつなぎを外す', rep('site/riron.html', '<li><a href="fanclub.html">', '<li><a href="x.html">'), 'ファンクラブの案'],
     ['案の年齢を、参加の規程と変える', rep('site/fanclub.html', '18 歳以上の人とする案です。', '16 歳以上の人とする案です。'), 'ファンクラブの案'],
-    ['表を記号のまま出す', rep('site/index.html', '<div class="table-wrap"><table>', '<p>| 基準 |</p><div class="table-wrap"><table>'), '表が表として'],
+    ['表を記号のまま出す', rep('site/index.html', '<div class="table-wrap" role="region"', '<p>| 基準 |</p><div class="table-wrap" role="region"'), '表が表として'],
+    ['表の題を外す', rep('site/index.en.html', '<caption id="where-this-stands-table">Where this stands</caption>', ''), '表が表として'],
+    ['表の囲みをキーボードで着けなくする', rep('site/index.html', 'role="region" tabindex="0"', 'role="region"'), '表が表として'],
+    ['英語の頁の日本語から lang を外す', rep('site/kata.en.html', '<span lang="ja">独立自足</span>', '独立自足'), '英語の頁の本文に出る日本語'],
+    ['段の目安から、稽古の頁に無い名を指す', rep('site/dan.html', 'href="keiko.html#daily"', 'href="keiko.html#mainichi"'), '頁と頁をつなぐ道'],
+    ['無い頁を指す', rep('site/about.en.html', 'href="kata.en.html"', 'href="kata2.en.html"'), '頁と頁をつなぐ道'],
+    ['意匠の頁で、印の帯を頭の絵の窓と同じに書く', rep('site/design.html', '帯は S/φ − 4 から 2S/3 + 4 までです。', '帯は 1/φ から 2/3 までです。'), '印の窓の帯'],
+    ['印の帯を細くする', rep('site/assets/mark.svg', 'height="48" fill="#3b4b5c"', 'height="48" fill="#3b4b5d"'), '印の窓の帯'],
     ['英語の位置づけの表の行の見出しを崩す', rep('site/index.en.html', '<th scope="row">Strength</th>', '<td>Strength</td>'), '表が表として'],
     ['あゆみの図を外す', rep('site/ayumi.en.html', 'aria-labelledby="fig-ayumi"', 'aria-labelledby="fig-z"'), '図：'],
     ['支持基底の図を外す', rep('site/taikei.html', 'aria-labelledby="fig-shiji"', 'aria-labelledby="fig-z"'), '図：'],
