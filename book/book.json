@@ -1,0 +1,61 @@
+{
+  "_": "本の形の PDF の控え（2026-12-15）。node tools/book.js が書く生成物で、手で直さない。source_sha256 は、目次の頁の番号を入れる前の本の HTML の SHA-256。",
+  "fonts": [
+    "Noto Sans CJK JP",
+    "DejaVu Sans"
+  ],
+  "editions": {
+    "ja": {
+      "file": "book/tenki-kenri-ryu.pdf",
+      "edition": 1,
+      "date": "2026-12-15",
+      "pages": 86,
+      "starts": [
+        4,
+        8,
+        13,
+        20,
+        33,
+        45,
+        51,
+        55,
+        60,
+        63,
+        71,
+        76,
+        79,
+        81,
+        86
+      ],
+      "source_sha256": "0dc371a7557294605a367d2393f077e9523688e6cc7819b0efaf94a5677a6b86",
+      "pdf_sha256": "f898c3b4514e17c0d702af72bbcb65ba5d5e292e8fbf396c739e05a3bb9db2c0"
+    },
+    "en": {
+      "file": "book/tenki-kenri-ryu.en.pdf",
+      "edition": 1,
+      "date": "2026-12-15",
+      "pages": 98,
+      "starts": [
+        4,
+        9,
+        14,
+        22,
+        37,
+        51,
+        58,
+        62,
+        68,
+        72,
+        80,
+        87,
+        90,
+        92,
+        98
+      ],
+      "source_sha256": "6e440e32a243a8c66f28795c838b887a2bffcb75fd9d5a21b2ea610f1e27c67b",
+      "pdf_sha256": "93c3e6dc3b9a88745aa88dfdb511bb810e4c0bd6644e3dac1060562648226ba4"
+    }
+  },
+  "commit": "9b548f7fea51055d2ca9b5c27874b618a430e34d",
+  "chromium": "158.0.8127.36"
+}

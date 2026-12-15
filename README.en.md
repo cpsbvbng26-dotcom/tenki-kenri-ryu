@@ -45,7 +45,8 @@ Posts are given to no language model.
 ## Where the name came from
 
 The name Tenki Kenri-ryū first appears in the record on 2026-09-15.
-The opening line of CLAUDE.md in the repository solitary-school reads 「「独我流」天機剣理流格闘術」.
+The first record is the page on Dokuga-ryū, notes/solitary-school.html, on the profile site (the repository cpsbvbng26-dotcom); its title is 「独我流 —— 天機剣理流格闘術」 (commit b64d37c, Japan time).
+From the next day, 2026-09-16 (Japan time), the opening line of CLAUDE.md in the repository solitary-school reads 「「独我流」天機剣理流格闘術」 (commit 68c86e6).
 On 2026-12-01 the name was raised as the name of a created martial art, and this site was set up.
 
 ## Pages

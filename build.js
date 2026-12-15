@@ -26,6 +26,8 @@ const GSC = ['UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8', 'HWemd_KiNp8n_TDdIuI
 const INDEXNOW_KEY = '81ed98fac40acef391c5afa4edb7dc41';
 /* sitemap の lastmod の控え。頁ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物。 */
 const LASTMOD_FILE = path.join(ROOT, 'data', 'lastmod.json');
+/* 本の形の PDF（2026-12-15）。tools/book.js が book/ に組み、ここでは site/book/ へ写すだけ（Playwright を要しないため）。 */
+const BOOK_FILES = ['tenki-kenri-ryu.pdf', 'tenki-kenri-ryu.en.pdf'];
 const LASTMOD_NOTE = 'sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。';
 const sha256 = (t) => require('crypto').createHash('sha256').update(t).digest('hex');
 const jstDay = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -318,7 +320,7 @@ function worksBlock(lang) {
   const items = WORKS.map((w) => `<li class="work"><p class="work-title"${w.titleLang !== lang ? ` lang="${w.titleLang}"` : ''}>${esc(w.title)}</p>`
     + `<p class="work-kind">${esc(w.kind[lang])}</p>`
     + `<p class="work-ids">${esc(t.ids)}${lang === 'ja' ? '：' : ': '}${w.ids.map(([k, id]) => idLink(k, id)).join(lang === 'ja' ? '、' : ', ')}</p>`
-    + `<p class="work-corr">${esc(t.corr)}${lang === 'ja' ? '：' : ': '}${w.corr.map(([pg, anchor, ja, en]) => `<a href="${file(pg, lang)}#${anchor}">${esc(lang === 'ja' ? ja : en)}</a>`).join(lang === 'ja' ? '、' : '; ')}</p></li>`).join('');
+    + `<p class="work-corr">${esc(t.corr)}${lang === 'ja' ? '：' : ': '}${w.corr.map(([pg, anchor, ja, en]) => `<a href="${file(pg, lang)}#${anchor}">${jaWrap(esc(lang === 'ja' ? ja : en), lang)}</a>`).join(lang === 'ja' ? '、' : '; ')}</p></li>`).join('');
   return `<aside class="works" aria-labelledby="works-h"><h2 id="works-h">${esc(t.head)}</h2>${t.lead.map((x) => `<p>${esc(x)}</p>`).join('')}<ol class="work-list">${items}</ol></aside>`;
 }
 
@@ -326,8 +328,8 @@ function worksBlock(lang) {
  * 日のある記録だけを並べる。日は、変更の記録（CHANGELOG.md）に節のある日か、名の由来の日（2026-09-15、流儀の頁）に限り、検査が突き合わせる。
  * 系譜・先人・古い時代の由来・作った逸話は置かない。あゆみの頁の年表と、あゆみの図の点は、ここ一か所から出る。 */
 const AYUMI = [
-  { date: '2026-09-15', ja: 'リポジトリ solitary-school の CLAUDE.md の冒頭に、「「独我流」天機剣理流格闘術」と記された。天機剣理流の名が、記録に出た最初の日である。',
-    en: 'At the head of the CLAUDE.md of the solitary-school repository, the words 「「独我流」天機剣理流格闘術」 were written. It is the first day on which the name Tenki Kenri-ryū appears in a record.' },
+  { date: '2026-09-15', ja: 'プロフィールのサイト（リポジトリ cpsbvbng26-dotcom）に、独我流の頁 notes/solitary-school.html が置かれ、その題に「独我流 —— 天機剣理流格闘術」と記された（コミット b64d37c、日本時間の 17:01）。天機剣理流の名が、記録に出た最初の日である。',
+    en: 'The page on Dokuga-ryū, notes/solitary-school.html, was put on the profile site (the repository cpsbvbng26-dotcom), with the title 「独我流 —— 天機剣理流格闘術」 (commit b64d37c, 17:01 Japan time). It is the first day on which the name Tenki Kenri-ryū appears in a record.' },
   { date: '2026-12-01', ja: 'この名を創作武術の名として立て、このサイトを置いた。名乗り、理念、流の掟、体術、稽古、騎士道、用語を記した。',
     en: 'The name was set up as the name of a created martial art, and this site was opened. The self-given name, the founding idea, the precepts, the body art, training, chivalry and the glossary were set down.' },
   { date: '2026-12-03', ja: '強さを、稽古が目指す身の働きとしてだけ書くことにし、理論の頁を改めた。体系の頁と、改訂の方針の頁を置いた。',
@@ -344,7 +346,7 @@ const AYUMI = [
     en: 'The pages Forms, beat by beat, Stage guide, this Chronology and the Fan club draft were added. Figures were added and the glossary was widened. The table on the first page is now set as a table.' },
 ];
 function ayumiList(lang) {
-  return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${esc(a[lang])}</span></li>`).join('') + '</ol>';
+  return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${jaWrap(esc(a[lang]), lang)}</span></li>`).join('') + '</ol>';
 }
 
 /* ---- 適法性の表（verification/legal-matrix.json から組む、2026-12-01） ---- */
@@ -358,7 +360,7 @@ function legalMatrix(lang) {
       + `<li>${T.el}${lang === 'ja' ? '：' : ': '}${els.map(esc).join(lang === 'ja' ? '、' : '; ')}</li>`
       + `<li>${T.no}${lang === 'ja' ? '：' : ': '}${esc(els[law.denied])}</li>`
       + `<li>${T.by}${lang === 'ja' ? '：' : ': '}${law.by.map((b) => `<a href="${file(b.page, lang)}">${esc(label(b.page))}</a>${lang === 'ja' ? '「' : ' “'}${esc(b[lang])}${lang === 'ja' ? '」' : '”'}`).join(lang === 'ja' ? '、' : '; ')}</li>`
-      + (law.quotes.length ? `<li>${T.q}${lang === 'ja' ? '：' : ': '}${law.quotes.map((q) => `${esc(q.key)}<q lang="${/^(GitHub|Vercel)/.test(q.key) ? 'en' : 'ja'}">${esc(q.text)}</q>`).join(lang === 'ja' ? '、' : '; ')}</li>` : '')
+      + (law.quotes.length ? `<li>${T.q}${lang === 'ja' ? '：' : ': '}${law.quotes.map((q) => `${jaWrap(esc(q.key), lang)}<q lang="${/^(GitHub|Vercel)/.test(q.key) ? 'en' : 'ja'}">${esc(q.text)}</q>`).join(lang === 'ja' ? '、' : '; ')}</li>` : '')
       + (law.note ? `<li>${T.note}${lang === 'ja' ? '：' : ': '}${esc(law.note[lang])}</li>` : '')
       + '</ul></div>';
   }).join('\n');
@@ -561,7 +563,7 @@ function figure(name, lang) {
     const P = PLAN[name], id = `fig-${name}`, desc = P.cap[lang];
     const defs = `<defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>`;
     const body = P.draw(P.L[lang]).replace(/class="fig-move"/g, `class="fig-move" marker-end="url(#${id}-ar)"`);
-    return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 600 371" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${esc(desc)}</figcaption></figure>`;
+    return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 600 371" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${jaWrap(esc(desc), lang)}</figcaption></figure>`;
   }
   const L = FIG[name][lang], id = `fig-${name}`, desc = L[L.length - 1];
   const W = 600, H = r3(W / PHI), o = [];
@@ -607,22 +609,26 @@ function figure(name, lang) {
   }
   const defs = `<defs><marker id="${id}-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fig-head" d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>`;
   const body = o.join('').replace(/class="fig-move"/g, `class="fig-move" marker-end="url(#${id}-ar)"`);
-  return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${esc(desc)}</figcaption></figure>`;
+  return `<figure class="fig"><svg class="fig-svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(desc)}</title>${defs}${body}</svg><figcaption>${jaWrap(esc(desc), lang)}</figcaption></figure>`;
 }
 
 /* ---- Markdown（このサイトが使う分だけ） ---- */
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
+/* 英語の頁に出る日本語の字（掟の四字、名、引いた語）に lang="ja" を付ける（2026-12-15）。読み上げと書体の選びが、日本語として扱う。
+ * 漢字・平仮名・片仮名で始まる並びを一つの span にする。かぎ括弧と読点は、並びの中にあるときだけ含める。esc を通した字にだけ掛ける。 */
+const JA_RUN = /[「『（]*[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}][\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ー「」『』、。・（）：]*/gu;
+function jaWrap(s, lang) { return lang === 'en' ? String(s).replace(JA_RUN, (m) => `<span lang="ja">${m}</span>`) : String(s); }
 function inline(s, lang) {
   const parts = [];
   let t = String(s);
   t = t.replace(/`([^`]+)`/g, (_, c) => { parts.push(`<code>${esc(c)}</code>`); return `\u0000${parts.length - 1}\u0000`; });
   t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => {
-    parts.push(`<a href="${esc(url)}">${esc(label)}</a>`);
+    parts.push(`<a href="${esc(url)}">${jaWrap(esc(label), lang)}</a>`);
     return `\u0000${parts.length - 1}\u0000`;
   });
-  t = esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = jaWrap(esc(t), lang).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   return t.replace(/\u0000(\d+)\u0000/g, (_, i) => parts[Number(i)]);
 }
 function slug(text, used) {
@@ -650,13 +656,16 @@ function md(src, lang) {
   let inCard = false;
   const closeCard = () => { if (inCard) { html.push('</div>'); inCard = false; } };
   const closeSection = () => { closeCard(); if (inSection) { html.push('</section>'); inSection = false; } };
-  /* 表（2026-12-15）。「|」で始まり「|」で終わる行の並び。一行目が見出し、二行目が区切り、三行目からが中身で、各行の一つ目の欄は行の見出しにする。 */
-  let table = [];
+  /* 表（2026-12-15）。「|」で始まり「|」で終わる行の並び。一行目が見出し、二行目が区切り、三行目からが中身で、各行の一つ目の欄は行の見出しにする。
+   * 表の題（caption）は、表を置いた節の見出しの字とする。横に送れる囲み（.table-wrap）は、キーボードで着けるよう tabindex="0" を持ち、題を名にした region とする。 */
+  let table = [], head = null;
   const flushT = () => {
     if (!table.length) return;
     const rows = table.map((r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
     if (rows.length < 3 || !rows[1].every((c) => /^:?-{3,}:?$/.test(c)) || rows.some((r) => r.length !== rows[0].length)) throw new Error('表の形が崩れている：' + table[0]);
-    html.push('<div class="table-wrap"><table><thead><tr>' + rows[0].map((c) => `<th scope="col">${inline(c, lang)}</th>`).join('') + '</tr></thead><tbody>'
+    if (!head) throw new Error('表の前に見出しが無い：' + table[0]);
+    const cap = slug(head.id + '-table', used);
+    html.push(`<div class="table-wrap" role="region" tabindex="0" aria-labelledby="${cap}"><table><caption id="${cap}">${inline(head.text, lang)}</caption><thead><tr>` + rows[0].map((c) => `<th scope="col">${inline(c, lang)}</th>`).join('') + '</tr></thead><tbody>'
       + rows.slice(2).map((r) => '<tr>' + r.map((c, i) => (i ? `<td>${inline(c, lang)}</td>` : `<th scope="row">${inline(c, lang)}</th>`)).join('') + '</tr>').join('') + '</tbody></table></div>');
     table = [];
   };
@@ -699,6 +708,7 @@ function md(src, lang) {
         inSection = true;
       }
       if (level === 3) { closeCard(); html.push('<div class="card">'); inCard = true; }
+      head = { id, text };
       html.push(`<h${level} id="${id}">${inline(text, lang)}</h${level}>`);
       continue;
     }
@@ -815,6 +825,10 @@ const VERCEL = {
       { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
     ],
+  }, {
+    /* 本の PDF は保存させる（2026-12-15）。上の CSP（default-src 'none'）は緩めず、ブラウザの中の表示に頼らない。 */
+    source: '/book/(.*)',
+    headers: [{ key: 'Content-Disposition', value: 'attachment' }],
   }],
 };
 
@@ -859,7 +873,13 @@ function build(out, update = true) {
   fs.writeFileSync(path.join(out, INDEXNOW_KEY + '.txt'), INDEXNOW_KEY);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify(VERCEL, null, 2) + '\n');
+  fs.mkdirSync(path.join(out, 'book'), { recursive: true });
+  for (const f of BOOK_FILES) {
+    const from = path.join(ROOT, 'book', f);
+    if (!fs.existsSync(from)) throw new Error(`本の PDF が無い：book/${f}（node tools/book.js で組む）`);
+    fs.copyFileSync(from, path.join(out, 'book', f));
+  }
 }
 
 if (require.main === module) build(OUT);
-module.exports = { build, PLAN, WORKS, AYUMI, NAV, FOOT, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };
+module.exports = { BOOK_FILES, jaWrap, mark, REPO, build, PLAN, WORKS, AYUMI, NAV, FOOT, ogPng, feed, OKITE, FIG, ICONS, markPng, markIco, PAGES, PHI, CSP, ORIGIN, UPDATED, T, md, TITLE, GSC, INDEXNOW_KEY, LASTMOD_FILE, sha256 };

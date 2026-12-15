@@ -31,6 +31,13 @@ The figures, the mark and the share card are all drawn from numbers by the same 
 No outside fonts or images are loaded, and the pages request nothing from any outside server.
 The checks confirm the fixed sentences, counts, statutory phrases, colour contrast and page structure on every change.
 
+## The book form
+
+A PDF that gathers the content of this site in the form of a book is at [Tenki Kenri-ryū (Edition 1, 2026-12-15, PDF)](book/tenki-kenri-ryu.en.pdf).
+The Japanese edition is at [天機剣理流（第1版、2026-12-15、PDF）](book/tenki-kenri-ryu.pdf).
+Each edition is a record of the site as published on its date.
+When the text of a page in the book is changed, a new edition is set.
+
 ## The policy pages
 
 The [Disclaimer](legal.en.html), [Legality](legality.en.html), [Terms](terms.en.html), [Privacy](privacy.en.html), [Requests](requests.en.html), [Participation rules](sanka.en.html), [Revision policy](kaitei.en.html), [Names and rights](names.en.html) and [Design](design.en.html) pages can be opened from the footer of every page.

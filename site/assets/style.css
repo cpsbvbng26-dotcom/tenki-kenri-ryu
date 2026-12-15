@@ -350,6 +350,7 @@ code { font-size: 0.88em; background: var(--panel); padding: 0.08em 0.35em; box-
 /* 表：細い線で行を分け、見出しの行だけを墨の線で切る（2026-12-15） */
 .table-wrap { margin: 1.5rem 0; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.7; }
+caption { caption-side: top; text-align: left; padding: 0 0.55rem 0.45rem; color: var(--muted); font-family: var(--serif); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.06em; }
 th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.55rem 0.55rem; border-bottom: 1px solid var(--rule); }
 thead th { font-family: var(--serif); font-weight: 600; letter-spacing: 0.06em; border-bottom: 2px solid var(--fg); }
 tbody th { font-family: var(--serif); font-weight: 600; color: var(--steel); }

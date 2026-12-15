@@ -31,6 +31,13 @@
 外の書体も画像も読まず、頁は外のサーバーに何も要求しません。
 検査が、決めた文・数・条文の句・色の比・頁の形を、変更のたびに確かめます。
 
+## 本の形
+
+このサイトの中身を本の形にまとめた PDF を、[天機剣理流（第1版、2026-12-15、PDF）](book/tenki-kenri-ryu.pdf)に置いています。
+英語の版は、[Tenki Kenri-ryū（Edition 1、2026-12-15、PDF）](book/tenki-kenri-ryu.en.pdf)です。
+どの版も、その日の時点でサイトに公開していた姿を記録する資料です。
+本に入る頁の文を直したときは、版を上げて組み直します。
+
 ## 決まりの頁
 
 [免責事項](legal.html)・[適法性の説明](legality.html)・[利用規約](terms.html)・[個人情報の取り扱い](privacy.html)・[求めと連絡](requests.html)・[参加の規程](sanka.html)・[改訂の方針](kaitei.html)・[名称と権利](names.html)・[意匠](design.html)は、どの頁の下の欄からも開けます。

@@ -201,7 +201,7 @@ Of the breaks the receiver reports, the cutter chooses just one to correct.
 After correcting, they try again at the same speed, in the same roles.
 The receiver and the cutter change roles, and go through the same cycle.
 
-## Daily practice
+## Daily practice {#daily}
 
 The strength of Tenki Kenri-ryū rests on daily practice.
 It rests neither on inborn talent, nor on grip, arm or muscle strength, nor on lineage, nor on hidden teaching.
