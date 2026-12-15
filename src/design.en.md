@@ -21,12 +21,14 @@ The checks confirm the contrast of the colour pairs (WCAG ratios) in both scheme
 ## Where the shapes come from
 
 Every shape is drawn from numbers by `build.js` in this repository.
-The ends of the window are 1/φ and 2/3, with φ = (1+√5)/2.
-The slope of the cut line is also 1/φ.
+In the header picture, the ends of the window are 1/φ and 2/3, with φ = (1+√5)/2.
+The slope of its cut line is also 1/φ.
 The height of the head plate is 1/φ³ of its width.
 The five figures of the body art (the centre line, posture, body movement, distance, the three ranges) are drawn from numbers by the same script.
 The figures on the Forms, Stage guide, Chronology, System and About pages are drawn by the same script as well.
 The figure of the support base on the System page computes the convex polygon and the largest inscribed circle from the shapes of the feet, and the chronology figure computes the place of each point from the dates of the timeline.
+The window band of the mark is a little wider than the window of the header picture.
+On a mark of side S, the band runs from S/φ − 4 to 2S/3 + 4.
 The figure below shows how the mark is made.
 
 {{FIG:shirushi}}

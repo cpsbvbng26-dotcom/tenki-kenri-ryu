@@ -17,7 +17,7 @@ Every stage moves forward by the cycle in [How training is learned](keiko.en.htm
 
 ### Fundamentals
 
-- What is practised: the first four fundamentals, standing, posture, footwork and body movement, made one's own alone. [Daily practice](keiko.en.html) also starts at this stage.
+- What is practised: the first four fundamentals, standing, posture, footwork and body movement, made one's own alone. [Daily practice](keiko.en.html#daily) also starts at this stage.
 - Marker for moving on: each of the four can be repeated in left and right postures, without the breaks listed under Errors on the [Body art](taijutsu.en.html) page.
 - Common breaks: weight settling on the heels and getting stuck. Changing direction with the upper body alone, so that the feet stay behind.
 - How to check: see whether the checks of daily practice are met every time, in each practice.
