@@ -54,6 +54,7 @@ For that reason, whether to give the role will be decided together with the revi
 - Legality: revising the premise that no members are sought, and redoing the review law by law.
 - Disclaimer: how to revise the sentences "It is not an organisation. It seeks no members."
 - Terms: whether to add rules that apply to members.
+- How news would be sent: sending news to members needs a new channel of contact. How this fits the decision not to create new contact addresses is decided first.
 - Of the revised rules, any that are to the disadvantage of participants will be shown at least 14 days before they take effect, as the Participation page sets out.
 
 ## What will not change

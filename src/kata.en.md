@@ -70,7 +70,7 @@ Even with no partner present, the partner's line is always there inside the form
 The score has 5 paired forms.
 Paired forms are done under a qualified instructor, on mats, starting slowly.
 When the receiver signals, the cutter stops at once.
-The safety notes are with the paired forms on the [Training](keiko.en.html) page. Until the receiver has learned the breakfall, one stops at unbalancing, short of the beat that cuts.
+The safety notes of the paired forms on the [Training](keiko.en.html) page are copied into each score as well. Until the receiver has learned the breakfall, one stops at unbalancing, short of the beat that cuts. Atemi is stopped short without contact, and no form includes chokes or joint locks.
 The first form is the gateway to standing techniques, the second and third are cutting forward and cutting backward in standing techniques, the fourth is breaking holds, and the fifth is ground techniques.
 
 ### First form: taking the line away
@@ -79,13 +79,15 @@ The first form is the gateway to standing techniques, the second and third are c
 - Fundamentals: distance, body movement, the moment, the remaining mind.
 - System: D7, D10, D11.
 - Beats: (1) Both take posture at the one-step-one-cut distance. (2) The receiver enters straight, one hand reaching forward. (3) The cutter takes the receiver's line away by opening, and takes a position at the side. (4) The cutter places the hand-blade in front of the receiver's centre line and stops it short without contact. (5) Both return to posture and keep the remaining mind.
+- Safety: the hand-blade stops where it does not touch the receiver. The receiver keeps the speed of entry steady.
 
 ### Second form: cutting forward
 
 - Precept: 4, 不握而断 (Cut without gripping). Without pushing at the point of contact, the line is shifted to unbalance.
 - Fundamentals: unbalancing, breakfalls, the remaining mind.
 - System: D5, T1, T5, T6.
-- Beats: (1) The receiver stands with the back of the hand against the cutter's front hand. (2) Without pushing at the point of contact, the cutter shifts the line toward the front of the receiver. (3) When the receiver's weight leaves the front foot, the cutter enters with the body and cuts forward in a single beat. (4) The receiver takes a forward breakfall. (5) The cutter keeps the remaining mind.
+- Beats: (1) The receiver stands with the back of the hand against the cutter's front hand. (2) Without pushing at the point of contact, the cutter shifts the line toward the front of the receiver. (3) When the receiver's weight moves out beyond the front foot, the cutter enters with the body and cuts forward in a single beat. (4) The receiver takes a forward breakfall. (5) The cutter keeps the remaining mind.
+- Safety: until the receiver has learned the forward breakfall, one stops at unbalancing and does not cut. When cutting, the height and speed do not exceed what the receiver can take a breakfall from.
 
 ### Third form: cutting backward
 
@@ -93,6 +95,7 @@ The first form is the gateway to standing techniques, the second and third are c
 - Fundamentals: body movement, unbalancing, breakfalls, the remaining mind.
 - System: D5, T1, T6.
 - Beats: (1) Both face each other at the near distance, standing in posture. (2) The cutter enters at the receiver's side with an entering movement. (3) The cutter sends the centre line into the receiver's, and leads the receiver's weight outside the rear support. (4) The receiver takes a backward breakfall. (5) The cutter keeps the remaining mind.
+- Safety: until the receiver has learned the backward breakfall, one stops at unbalancing and does not cut. Attention is always on where the receiver's head is.
 
 ### Fourth form: freeing
 
@@ -100,6 +103,7 @@ The first form is the gateway to standing techniques, the second and third are c
 - Fundamentals: body movement, the moment, the remaining mind.
 - System: outside the model. The force at a held point of contact does not fit the form of the unheld contact in P2.
 - Beats: (1) The receiver lightly holds the cutter's sleeve or wrist. (2) The cutter does not pull the held place, keeps the centre line upright, and changes the angle of the body toward the thumb side of the holding hand. (3) When the hold loses its force, the cutter sends the line to the receiver's centre line and stops the hand-blade short without contact. (4) Both return to posture and keep the remaining mind.
+- Safety: the receiver starts by holding lightly and raises the force a little at a time. The wrist and elbow are not twisted.
 
 ### Fifth form: laying down
 
@@ -107,6 +111,7 @@ The first form is the gateway to standing techniques, the second and third are c
 - Fundamentals: unbalancing. Together with pinning and slipping out from ground techniques.
 - System: outside the model. The model is for a standing body and does not express the balance of a body on the floor.
 - Beats: (1) Both kneel, facing each other. (2) The cutter changes the angle of the hips toward the side the receiver's weight has tilted, and lays the receiver down on the back. (3) The cutter places their weight over the receiver's centre line at the right angle, and pins. (4) The roles change. (5) The one who was the receiver slips out toward the side the weight is not on, by changing the angle of the hips and shoulders.
+- Safety: it begins from a low, kneeling position and is not done from standing. No weight is put on the receiver's neck or head.
 
 ## The order of the forms
 

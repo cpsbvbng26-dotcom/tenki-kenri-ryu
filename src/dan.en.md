@@ -63,3 +63,4 @@ Even at the final stage, training in the fundamentals does not stop.
 - Which stage one is at is not made into a title.
 - Stages are not used to compare strength with others, nor with the grades of any other martial art.
 - A stage is no qualification to teach. Tenki Kenri-ryū teaches no individual and opens no place of training.
+- "One can guide the training of others safely", listed under The final stage on the Training page, is a marker of how sound one's own training is. It does not encourage teaching others.

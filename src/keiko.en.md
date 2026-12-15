@@ -93,7 +93,7 @@ Atemi is stopped short without contact, and no form includes chokes or joint loc
 
 - Aim: to shift the line at the point of contact, lead the receiver's weight outside the front support, and cut forward.
 - Roles: the receiver stands with the back of the hand against the cutter's front hand. The cutter unbalances from that point of contact.
-- Course: without pushing at the point of contact, the cutter shifts the line toward the front of the receiver, and when the receiver's weight leaves the front foot, enters with the body and cuts forward in a single beat. The receiver takes a forward breakfall. The cutter keeps the remaining mind.
+- Course: without pushing at the point of contact, the cutter shifts the line toward the front of the receiver, and when the receiver's weight moves out beyond the front foot, enters with the body and cuts forward in a single beat. The receiver takes a forward breakfall. The cutter keeps the remaining mind.
 - Safety: until the receiver has learned the forward breakfall, one stops at unbalancing and does not cut. When cutting, the height and speed do not exceed what the receiver can take a breakfall from.
 - Errors: pulling the receiver with the arms. Entering before unbalancing has occurred.
 

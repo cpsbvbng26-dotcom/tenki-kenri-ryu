@@ -48,7 +48,7 @@ These are the criteria that fix its place, and how it differs from either side.
 | Who bears the name | An imagined figure | Takuya Nemoto under his real name, with the ORCID sentence on every page | A school and its successors |
 | Lineage and succession | May tell of an imagined lineage | Has none, and says so | Handed from teacher to student |
 | System | Scattered words | Puts its philosophy, precepts, system, terms and revision policy on pages, and never renumbers | Transmitted teachings and a training system |
-| Training | None | Only a few minutes of daily training alone; training with a partner is said to belong under a qualified instructor | Training between teacher and student in a dojo |
+| Training | None | Centred on a few minutes of daily training alone; training with a partner (the paired forms) is said to belong under a qualified instructor | Training between teacher and student in a dojo |
 | Safety and the law | Not considered | Puts the refusal to encourage violence at the head, holds no blade, and sets out the relevant law from copies of the statutes | The norms of a school or an organisation |
 | Strength | Spoken of in words alone | Not compared; strength is said only to rest on daily training | Shown in matches or demonstrations |
 | Recognition from outside | None | Not sought | Upheld by history and organisations |
