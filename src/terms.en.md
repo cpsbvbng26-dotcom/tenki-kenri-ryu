@@ -38,6 +38,8 @@ This site does not expect the following uses.
 ## Using the text and figures
 
 The text and figures may be used under CC BY 4.0. The code is under the MIT licence.
+Phrases quoted from statutes and from the texts of others, such as the terms of the services used, are not under CC BY 4.0.
+Statutes are not the subject of copyright under Article 13 of the Copyright Act of Japan; the texts of others belong to their rights holders.
 Uses give the attribution the licence requires.
 The list of uses this site does not expect adds no condition to the licences.
 
