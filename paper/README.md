@@ -5,7 +5,7 @@ Zenodo にプレプリントとして置いてあり、DOI は [`10.5281/zenodo.
 2026-12-16 に利用者が公開しました。
 
 `tenki-kenri-ryu-founding-record.pdf` は、Zenodo に上げたものと同じバイトの写しです。
-MD5 は `ba38a3f338d2c2b72be42c925180c7be` で、Zenodo の記録の値と一致しました。
+MD5 は `0b661eb702c15a23cb24e03541c86736` で、Zenodo の記録の値と一致しました。
 公開した稿なので、手を入れません。
 
 原稿（HTML）と組み立ての台本は、ここに置きません。
