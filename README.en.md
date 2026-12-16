@@ -113,6 +113,8 @@ Nothing written by anyone other than the operator is given to any language model
 ## Licence
 
 Text and figures under CC BY 4.0 (`LICENSE`); code under the MIT licence (`LICENSE-CODE`).
+Phrases quoted from statutes and from the texts of others, such as the terms of the services used, are not under CC BY 4.0.
+Statutes are not the subject of copyright under Article 13 of the Copyright Act of Japan; the texts of others belong to their rights holders.
 
 ## Reporting an error
 
