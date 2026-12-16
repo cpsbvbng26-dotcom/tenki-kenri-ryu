@@ -298,6 +298,8 @@ function markIco(sizes) {
 
 /* 関連する著作（2026-12-01、利用者が求めた）。はじめの頁の頭に置く。
  * 2026-12-03 から、流派の名と最初の問いが実際に出た独我流の覚書だけを載せる。研究の稿と論考は、武術の裏付けに見えるので載せない。
+ * 2026-12-16 に、利用者が求め、このサイトの成立を日付と変更の記録で確かめた稿（Zenodo のプレプリント）を二つ目に足した。
+ * 武術の裏付けではなく、このサイトそのものの来歴の記録であり、本の形の PDF はこの欄を外して組む。
  * 番号は、どれも運営者の記録（cpsbvbng26-dotcom の docs/doi-index.md と catalog.json、各リポジトリの README）から写したもので、推測で書かない。
  * 写した所は verification/dois.json に記し、検査が、サイトに出る番号がそこにあるかを見る。
  * corr は、その著作が流のどこに対応するかと、それを展開した節。 */
@@ -305,11 +307,14 @@ const WORKS = [
   { title: '自己実験としての名乗り —— 非流派が独我流を名乗るとき、何が欠けるか', titleLang: 'ja', short: { ja: '独我流の覚書', en: 'The Dokuga-ryū memo' },
     kind: { ja: 'エッセイ。公開ノート（2026-09）', en: 'Essay; a public note (September 2026)' },
     ids: [['DOI', '10.5281/zenodo.22765695']],
-    corr: [['ryuha', 'okite-2', '流の掟の二「独立自足」', 'Precept 2, 独立自足'], ['riron', 'adversarial', '流の最初の問い（一人の稽古が排除する三つ）', "The school's first question (the three things solo training leaves out)"]] },
+    corr: [['ryuha', 'okite-2', '流の掟の二「独立自足」', 'Precept 2, 独立自足'], ['riron', 'adversarial', '流の最初の問い（一人の稽古が排除する三つ）', "The school's first question (the three things solo training leaves out)"]] },  { title: '創作武術の成立の事例研究 ―― 天機剣理流の一次資料と、公開の版管理の履歴による来歴の検証', titleLang: 'ja', short: { ja: '成立の稿', en: 'The founding paper' },
+    kind: { ja: '稿。Zenodo のプレプリント（2026-12-16）', en: 'Paper; a preprint on Zenodo (16 December 2026)' },
+    ids: [['DOI', '10.5281/zenodo.25253067']],
+    corr: [['about', 'paper', 'このサイトについての「稿」', 'About this site, “The paper”']] },
 ];
 const WORKS_T = {
-  ja: { head: '関連する著作', lead: ['天機剣理流の名と最初の問いが出た、根本卓哉自身の覚書である。', '査読を経ていない公開の覚書で、番号は根本卓哉の記録から写した。'], corr: '対応', ids: '所在' },
-  en: { head: 'Related works', lead: ["Takuya Nemoto's own memo, in which the name of Tenki Kenri-ryū and its first question appeared.", "It is a public memo that has not been peer reviewed; the identifier is copied from Takuya Nemoto's records."], corr: 'Corresponds to', ids: 'Where' },
+  ja: { head: '関連する著作', lead: ['天機剣理流の名と最初の問いが出た根本卓哉自身の覚書と、このサイトの成立を記録から確かめた稿である。', 'どちらも査読を経ていない公開の文書で、番号は根本卓哉の記録から写した。'], corr: '対応', ids: '所在' },
+  en: { head: 'Related works', lead: ["Takuya Nemoto's own memo, in which the name of Tenki Kenri-ryū and its first question appeared, and a paper that checks the founding of this site against its records.", "Neither has been peer reviewed; the identifiers are copied from Takuya Nemoto's records."], corr: 'Corresponds to', ids: 'Where' },
 };
 function idLink(kind, id) {
   if (kind === 'NDL') return `<span class="id">NDL ${esc(id)}</span>`;
