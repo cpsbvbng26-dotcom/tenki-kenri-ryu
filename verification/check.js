@@ -486,6 +486,16 @@ function checks(x, root) {
     }
     return bad;
   });
+  /* 2026-12-16：ライセンスが、引いた条文とほかの者の文に及ばないことを、利用規約と README に置く（日英）。 */
+  t('引いた条文とほかの者の文が CC BY 4.0 の外にあると、利用規約と README が言う（日英）', () => {
+    const want = { ja: '法令の条文と、サービスの利用規約などほかの者の文から引いた句は、CC BY 4.0 の対象ではありません。', en: 'Phrases quoted from statutes and from the texts of others, such as the terms of the services used, are not under CC BY 4.0.' };
+    const bad = [];
+    for (const l of L2) {
+      if (!strip(page(x, 'terms', l)).includes(want[l])) bad.push(`${l}：利用規約`);
+      if (!(x[l === 'ja' ? 'README.md' : 'README.en.md'] || '').includes(want[l])) bad.push(`${l}：README`);
+    }
+    return bad;
+  });
   t('サイトと文に出る DOI・SSRN・NDL の番号が、記録から写した一覧にある', () => {
     const allow = Object.keys(JSON.parse(x['verification/dois.json'] || '{"ids":{}}').ids), bad = [];
     for (const [f, text] of Object.entries(x)) {
