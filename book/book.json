@@ -7,8 +7,8 @@
   "editions": {
     "ja": {
       "file": "book/tenki-kenri-ryu.pdf",
-      "edition": 6,
-      "date": "2026-12-23",
+      "edition": 7,
+      "date": "2026-12-24",
       "pages": 87,
       "starts": [
         4,
@@ -27,13 +27,13 @@
         82,
         87
       ],
-      "source_sha256": "9e08ff091700c751632e43d7813a7f646397593604ae96766b5f89f9a6214a49",
-      "pdf_sha256": "9e9355a1e17f1963d3fa570f04ac26c1cc62579fcfc1dbf7f2eecde95cedfb68"
+      "source_sha256": "96dce7863baed50664529460def646c67972f3b2a94c63e9acaddb4627339422",
+      "pdf_sha256": "706f95ce82f4c9598fb0f5d4c9a93420f5f5e98fe2a95e11cfd61bc0815ba8c1"
     },
     "en": {
       "file": "book/tenki-kenri-ryu.en.pdf",
-      "edition": 6,
-      "date": "2026-12-23",
+      "edition": 7,
+      "date": "2026-12-24",
       "pages": 100,
       "starts": [
         4,
@@ -52,10 +52,10 @@
         94,
         100
       ],
-      "source_sha256": "b61c8e9b99f96562556a56630affd4419bc57ed53517a7a6d7d74ec19699015e",
-      "pdf_sha256": "0b36b5fd285801e6f6bc6a21cb58fadb1a7386e28c498aace7749a8610a70b07"
+      "source_sha256": "b663082ec9d5c0b83cb4488d685ce7a59d5e1f233b37c89c95fb3275c68e9238",
+      "pdf_sha256": "c9c467d996342c9620f7501e86ce3a04b26c3f2fb7818ab71025af00404881c3"
     }
   },
-  "commit": "5b0abb4ba46f18648a46663323ae8a0b247f3107",
+  "commit": "a580a08032f3f3c58c1ca4b05468753885e71a91",
   "chromium": "158.0.8127.36"
 }
