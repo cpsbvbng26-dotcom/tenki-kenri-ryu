@@ -33,8 +33,8 @@ The checks confirm the fixed sentences, counts, statutory phrases, colour contra
 
 ## The book form
 
-A PDF that gathers the content of this site in the form of a book is at [Tenki Kenri-ryū (Edition 5, 2026-12-23, PDF)](book/tenki-kenri-ryu.en.pdf).
-The Japanese edition is at [天機剣理流（第5版、2026-12-23、PDF）](book/tenki-kenri-ryu.pdf).
+A PDF that gathers the content of this site in the form of a book is at [Tenki Kenri-ryū (Edition 6, 2026-12-23, PDF)](book/tenki-kenri-ryu.en.pdf).
+The Japanese edition is at [天機剣理流（第6版、2026-12-23、PDF）](book/tenki-kenri-ryu.pdf).
 Each edition is a record of the site as published on its date.
 When the text of a page in the book is changed, a new edition is set.
 
