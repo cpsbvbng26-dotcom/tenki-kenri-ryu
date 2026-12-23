@@ -34,6 +34,45 @@ Training in the body art carries a risk of injury. Training with a partner, thro
 No claim is made about any benefit to health, mind or spirit.
 The details are on the site's [Disclaimer](https://tenki-kenri-ryu.vercel.app/legal.en.html) page.
 
+## Machine checking (Lean 4)
+
+The chronology of the paper, and the conditions this site sets on itself, are written in Lean 4 and checked by machine.
+On every push and pull request, the CI job "[Lean](.github/workflows/lean.yml)" builds them again and checks the counts, the axioms and the chronology again.
+They are in [`lean/`](lean/).
+
+| Item | Result |
+| --- | --- |
+| Theorems | 14 (9 on the chronology, 5 on the model of the conditions) |
+| Build | Passes with Lean 4.15.0. No dependencies (no Mathlib) |
+| sorry, admit, own axioms | 0 |
+| Axiom audit | `#print axioms` for all 14; every one stays within propext, Quot.sound and Classical.choice |
+| Chronology and history | The 10 rows of table 2 of the paper are copied into Lean, and `verification/check_lean.js` compares them with the git history |
+| Scope | The form and order of the dates of the chronology, the conversion to Japan time, that the conditions hold together, and that the chronology does not settle a lineage |
+| Not shown | That the records are authentic, that the art works as a martial art, or any comparison with traditional martial arts. Nor is it a peer review |
+
+In the axiom audit, 12 use no axiom, 0 use propext only, 0 use propext and Quot.sound, and 2 use all three.
+The rows of the chronology are a copy of table 2 of the paper ([DOI 10.5281/zenodo.25253067](https://doi.org/10.5281/zenodo.25253067)).
+For the 8 rows in this repository, the check reads the history up to the commit `efc95fc` of section 2.1 of the paper, and finds that the number of commits of the day, the first commit and its time are those of the row.
+On a day with several commits in the same second, the first is the one that is an ancestor of all the others, as in the paper.
+The 2 rows in other repositories are checked only when their clones sit next to this one. CI has no such clones, so CI does not check them.
+The model of the conditions copies the conditions the site writes. Whether the pages keep them is checked by `verification/check.js`, by the words of the pages, not by Lean.
+The paper's text does not contain the Lean text. The Lean text is a separate writing of the paper's chronology.
+Claude Code (Anthropic) wrote the Lean text at Takuya Nemoto's request. Claude is not an author.
+
+| Paper or site | Lean name | What Lean checked |
+| --- | --- | --- |
+| Table 2 | `TenkiKenriRyu.table_valid` | Every row is a valid date and time of 2026 |
+| Table 2 | `TenkiKenriRyu.table_chain` | The rows are in strictly increasing order of time |
+| Table 2 | `TenkiKenriRyu.first_appearance_precedes_all` | The first appearance of the name (2026-09-15 17:01:02) comes before every other row |
+| Table 2 | `TenkiKenriRyu.founding_gap` | 77 days from the first appearance to the day the name was set up as a creative martial art (2026-12-01) |
+| Counts of table 2 | `TenkiKenriRyu.counts_total` | The counts of the 8 rows add to 171, and to 180 with the 3 days outside the table. Sums only |
+| Section 3.2 | `TenkiKenriRyu.first_appearance_in_jst` | The UTC times of the two commits fall on 2026-09-15 and 2026-09-16 in Japan time |
+| Section 3.2 | `TenkiKenriRyu.same_utc_day_different_jst_day` | Two times on the same UTC day fall on different days in Japan time |
+| Conditions of the site | `TenkiKenriRyu.conditions_consistent` | Being a creative martial art, not recommending violence, and having no lineage, no tie to a school, no ranks or licences, no recruiting of members, no fees, no succession and no real blade can hold together |
+| Conditions of the site | `TenkiKenriRyu.conditions_determine` | The conditions fix the value of every field |
+| Conditions of the site | `TenkiKenriRyu.lineage_condition_needed` | Without the lineage condition, the other eight do not exclude a claim of lineage |
+| Chronology and lineage | `TenkiKenriRyu.chronology_does_not_settle_lineage` | With the same chronology, one world claims a lineage and another does not (a countermodel). Provenance is not lineage |
+
 ## Taking part
 
 Readers can take part through GitHub issues and Discord, from the age of 18.
@@ -94,12 +133,15 @@ node verification/check.js                 # text, notices, precepts, counts, st
 node verification/check.js --online        # match quotations, statute and terms copies, and identifiers against the records on GitHub
 node verification/check_browser.js         # open every page in Chromium (--break)
 node tools/live.js                         # compare the live site with main
+(cd lean && lake build)                    # build the Lean text (Lean 4.15.0, no dependencies)
+node verification/check_lean.js           # Lean counts, words, README, chronology and history (--break)
 ```
 
 | Job | When | What it checks |
 | --- | --- | --- |
 | Checks (`check.yml`) | every push and PR | `check.js` (--break, --online) and `check_browser.js` (--break) |
 | Live site (`live.yml`) | after a push to main, and daily | whether the live site serves what `site/` on main holds; opens an issue on a difference and closes it when they match |
+| Lean (`lean.yml`) | every push and PR | builds `lean/` and runs `check_lean.js` (counts, words, README, chronology and history, axiom audit, --break) |
 | IndexNow (`indexnow.yml`) | after a push to main | announces changed pages |
 | Intake (`checked-intake.yml`, `empty-issue.yml`) | on each issue | copies identical to the canonical files in cpsbvbng26-dotcom |
 

@@ -76,10 +76,15 @@
 15. 枝を切って PR にする。コミットは種別ごとに分ける（文・組み立て・見た目・検査・生成物・記録）。マージの本文に開示の二行を入れる。
 16. **Claude は利用者に命令しない**（cpsbvbng26-dotcom の決めごと 16）。返答・PR・文書に利用者の作業の一覧を書かない。
 17. **合っているかを、最低 10 回確かめる**（cpsbvbng26-dotcom の決めごと 18）。
+18. **Lean の形式化**（2026-12-23、利用者が求めた）。稿の表 2 の年表と、サイトが自らに置く条件の模型を、Lean 4 で `lean/` に置く。2026-12-17 に Claude が運営者のほかの置き場で書いた四つの定理は、そのままでは移さず、Claude が書き直した（仮定をそのまま返すだけの定理があったため）。もとの置き場の名も所在も書かない。
+    README（日英）に、定理の数・ビルド・sorry と admit と独自の axiom の無いこと・公理監査の結果・年表と履歴・範囲・示さないことの表と、稿と Lean の名の対応表を置く。範囲は、年表の日付の形と並び・日本時間への換算・条件が同時に成り立つこと・年表が系譜を決めないことまでとし、史料の真正さ・武術としての実効・伝統武術との比べ・査読は示さないと書く。
+    年表の行は稿の表 2 の写しで、`verification/check_lean.js` が稿のコミット efc95fc までの履歴と突き合わせる。稿は凍結した成果物なので、年表の行を履歴に合わせて書き換えない。合わなくなれば、稿の誤りか写しの誤りかを調べ、写しの誤りだけを直す。CI の仕事「Lean」（`.github/workflows/lean.yml`）が push と PR のたびに回す。
 
 ```
 node build.js                          # src/ と assets/ から site/ を作り直す
 node verification/check.js             # 文・断り・流の掟・数・条文・典拠・写し・生成物（--break、--online）
 node verification/check_browser.js     # Chromium で全頁（--break、--shots <出力先>）
 node tools/book.js                     # 本の形の PDF を book/ に組む（--check で組み直してバイトを比べる。要: playwright・pdftotext・書体）
+(cd lean && lake build)                # Lean の形式化を組む（Lean 4.15.0、依存なし）
+node verification/check_lean.js       # Lean の数・語・README・年表と履歴（--break、--axioms <出力>）
 ```
