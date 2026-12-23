@@ -1060,6 +1060,31 @@ function checks(x, root) {
     if (!r2 || !r2.headers.some((h) => h.key === 'Content-Disposition' && h.value === 'attachment')) bad.push('vercel.json：本の PDF を保存させる見出しが無い');
     return bad;
   });
+  /* 機械検証の範囲（2026-12-23、利用者が求めた）。はじめにの頁と README の Lean の節の頭に、確かめたことと確かめていないことを対にして、同じ文で置く。
+   * 並びは lean/ にある定理と check_lean.js が確かめることだけ。並びの数は、lean/TenkiKenriRyu/Chronology.lean の表と定理から数え直す。 */
+  t('機械検証の範囲が、はじめにの頁と README で同じ文の対になり、並びの数が Lean の表と定理に合う（日英）', () => {
+    const bad = [];
+    const SCOPE = { ja: "確かめた範囲は、定義と前提からの含意、反例の模型、条件が同時に成り立つこと（無矛盾性）、日付と数の整合までです。\n条件や年表の中身が真であることは示していません。査読でも認可でもありません。\nビルドは通ります。sorry・admit・独自の axiom は 0 件です。push と PR のたびに、CI が組み直して確かめます。\n\n確かめたこと：\n\n- 稿の表 2：10 行のどれもが 2026 年の正しい日付と時刻で、時の順に狭義に並ぶ\n- 稿の表 2：名の初出（2026-09-15 17:01:02）が、ほかのすべての行より前にある。初出から、創作武術の名として立てた日（2026-12-01）まで 77 日\n- 稿の表 2 の件数：8 行の和が 171、表の外の 3 日を足して 180。足し算だけ\n- 稿の 3.2 節：二つのコミットの UTC の時刻を日本時間に直すと、2026-09-15 と 2026-09-16 になる\n- サイトの条件：創作武術であること、暴力を推奨しないこと、系譜・流派との関係・位と免状・会員の募集・費用・継承・実の刃物が無いことは、同時に成り立ち、どの欄の値も一つに決める\n- サイトの条件：系譜の条件を除くと、残りの八つでは系譜の主張を除けない\n- 年表と系譜：同じ年表で、系譜を主張する世界としない世界がある。来歴は系譜ではない\n- 年表と履歴：このリポジトリの 8 行は、git の履歴の、その日のコミットの数・最初のコミット・時刻と同じ。これは Lean の外で、`verification/check_lean.js` が確かめる\n\n確かめていないこと：\n\n- 年表のもとになった記録が本物であること。git の履歴は、確かめの前提であって、確かめの対象ではない\n- ほかのリポジトリの 2 行の履歴。複製が隣にあるときだけ確かめ、CI では確かめない\n- 頁が条件を守っていること。これは Lean ではなく、`verification/check.js` が頁の文と語で確かめる\n- 理論と体系の頁の命題。Lean に写したのは、年表と条件だけ\n- 技と稽古が武術として効くこと。伝統武術との比べ", en: "What is checked reaches implications from the definitions and premises, countermodels, that the conditions hold together (consistency), and the agreement of dates and numbers.\nIt does not show that the conditions or the chronology are true. It is neither a peer review nor an approval.\nThe build passes. There are 0 sorry, admit or own axioms. On every push and pull request, CI builds it again and checks it.\n\nChecked:\n\n- Table 2 of the paper: every one of the 10 rows is a valid date and time of 2026, and the rows are in strictly increasing order of time\n- Table 2 of the paper: the first appearance of the name (2026-09-15 17:01:02) comes before every other row, and 77 days pass from it to the day the name was set up as a creative martial art (2026-12-01)\n- Counts of table 2: the 8 rows add to 171, and to 180 with the 3 days outside the table. Sums only\n- Section 3.2 of the paper: the UTC times of the two commits fall on 2026-09-15 and 2026-09-16 in Japan time\n- Conditions of the site: being a creative martial art, not recommending violence, and having no lineage, no tie to a school, no ranks or licences, no recruiting of members, no fees, no succession and no real blade hold together, and fix the value of every field\n- Conditions of the site: without the lineage condition, the other eight do not exclude a claim of lineage\n- Chronology and lineage: with the same chronology, one world claims a lineage and another does not. Provenance is not lineage\n- Chronology and history: the 8 rows of this repository match the number of commits of the day, the first commit and its time in the git history. This is checked outside Lean, by `verification/check_lean.js`\n\nNot checked:\n\n- That the records behind the chronology are authentic. The git history is a premise of the check, not its object\n- The history of the 2 rows in other repositories. They are checked only when their clones sit next to this one, and not in CI\n- That the pages keep the conditions. This is checked by `verification/check.js`, by the words of the pages, not by Lean\n- The propositions of the theory and system pages. Only the chronology and the conditions are written in Lean\n- That the techniques and the training work as a martial art, or any comparison with traditional martial arts" };
+    for (const [f, l] of [['src/index.md', 'ja'], ['README.md', 'ja'], ['src/index.en.md', 'en'], ['README.en.md', 'en']]) if (!String(x[f] || '').includes(SCOPE[l])) bad.push(f + '：確かめたことと確かめていないことの対が、決めた文と違う');
+    if (!String(x['src/index.md'] || '').includes('\n## 機械検証の範囲\n\n頭と上の断りに書いた条件を、稿の年表とともに Lean 4 で書き、機械で確かめています。\n')) bad.push('src/index.md：節の頭が、断りの条件へつながない');
+    if (!String(x['src/index.en.md'] || '').includes('\n## The range of the machine check\n\nThe conditions written in the notices at the head and above are written in Lean 4, together with the chronology of the paper, and checked by machine.\n')) bad.push('src/index.en.md：節の頭が、断りの条件へつながない');
+    if (!/<h2[^>]*>機械検証の範囲<\/h2>/.test(x['site/index.html'] || '') || !/<h2[^>]*>The range of the machine check<\/h2>/.test(x['site/index.en.html'] || '')) bad.push('はじめにの頁に、機械検証の範囲の節が出ていない');
+    const lean = String(x['lean/TenkiKenriRyu/Chronology.lean'] || '');
+    const tab = (/def table : List Row := firstRow :: \[([\s\S]*?)\n\]/.exec(lean) || [, ''])[1];
+    const rows = 1 + (tab.match(/⟨\d+, \d+, hms /g) || []).length;
+    const here = (tab.match(/\.tenki,/g) || []).length;
+    const sum = (tab.match(/some (\d+)/g) || []).reduce((a, m) => a + Number(m.slice(5)), 0);
+    const ct = (/theorem counts_total :\s*\(table\.filterMap Row\.count\)\.sum = (\d+) ∧ \(table\.filterMap Row\.count\)\.sum((?: \+ \d+)+) = (\d+)/.exec(lean) || []);
+    const outside = ct[2] ? ct[2].trim().split('+').filter((v) => v.trim()).length : -1;
+    const fg = /theorem founding_gap : dayOfYear (\d+) (\d+) - dayOfYear (\d+) (\d+) = (\d+)/.exec(lean) || [];
+    const gap = fg[0] ? (Date.UTC(2026, fg[1] - 1, +fg[2]) - Date.UTC(2026, fg[3] - 1, +fg[4])) / 864e5 : -1;
+    if (Number(ct[1]) !== sum || gap !== Number(fg[5])) bad.push('Chronology.lean：表の件数の和か、日の差が、定理の数と合わない');
+    const want = { ja: [rows + ' 行のどれもが', here + ' 行の和が ' + sum + '、表の外の ' + outside + ' 日を足して ' + ct[3] + '。', 'まで ' + gap + ' 日', 'このリポジトリの ' + here + ' 行は', 'ほかのリポジトリの ' + (rows - here) + ' 行の履歴'],
+      en: ['every one of the ' + rows + ' rows', 'the ' + here + ' rows add to ' + sum + ', and to ' + ct[3] + ' with the ' + outside + ' days outside the table', 'and ' + gap + ' days pass', 'the ' + here + ' rows of this repository', 'The history of the ' + (rows - here) + ' rows in other repositories'] };
+    for (const l of L2) for (const w of want[l]) if (!SCOPE[l].includes(w)) bad.push(l + '：機械検証の範囲の数「' + w + '」が、Lean の表と定理から数えたものと合わない');
+    if (!(rows === 10 && here === 8 && outside === 3)) bad.push('Chronology.lean の表が、10 行・このリポジトリの 8 行・表の外の 3 日でない（' + rows + '・' + here + '・' + outside + '）');
+    return bad;
+  });
   return res;
 }
 
@@ -1271,6 +1296,14 @@ function breaks(x) {
     ['本の字から、相対型を外した旨の注を外す', ptx('site/book/tenki-kenri-ryu.pdf', (s) => s.replace(new RegExp([...'この本には、相対型の運び'].join('\\s*'), 'g'), '')), '本の形の PDF'],
     ['本の字が読めない', ptx('site/book/tenki-kenri-ryu.pdf', () => null), '本の形の PDF'],
     ['本の PDF を保存させる見出しを外す', json('site/vercel.json', (o) => { o.headers = o.headers.slice(0, 1); }), '本の形の PDF'],
+    ['はじめにから、確かめていないことの一つを外す', rep('src/index.md', '- 理論と体系の頁の命題。Lean に写したのは、年表と条件だけ\n', ''), '機械検証の範囲が'],
+    ['README から、確かめていないことの一つを外す', rep('README.en.md', '- That the records behind the chronology are authentic. The git history is a premise of the check, not its object\n', ''), '機械検証の範囲が'],
+    ['確かめたことに、史料が本物であることを足す', rep('src/index.md', '確かめたこと：\n\n', '確かめたこと：\n\n- 年表のもとになった記録が本物であること\n'), '機械検証の範囲が'],
+    ['英語の頁で、武術として効くことを確かめたことにする', rep('src/index.en.md', 'Sums only\n', 'Sums only\n- That the techniques work as a martial art\n'), '機械検証の範囲が'],
+    ['Lean の表に一行足して、並びの数とずらす', rep('lean/TenkiKenriRyu/Chronology.lean', '  ⟨12, 15, hms 8 53 25, .tenki, "82917cf", some 37⟩', '  ⟨12, 15, hms 8 53 25, .tenki, "82917cf", some 37⟩,\n  ⟨12, 16, hms 8 0 0, .tenki, "0000000", some 1⟩'), '機械検証の範囲が'],
+    ['日の差の定理の数を変える', rep('lean/TenkiKenriRyu/Chronology.lean', 'dayOfYear 9 15 = 77', 'dayOfYear 9 15 = 78'), '機械検証の範囲が'],
+    ['節の頭の、断りの条件へのつなぎを外す', rep('src/index.md', '頭と上の断りに書いた条件を、稿の年表とともに Lean 4 で書き、機械で確かめています。\n', ''), '機械検証の範囲が'],
+    ['はじめにの頁から、機械検証の範囲の節を外す', rep('site/index.en.html', 'The range of the machine check</h2>', 'Range</h2>'), '機械検証の範囲が'],
   ];
 }
 

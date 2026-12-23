@@ -40,6 +40,29 @@ The chronology of the paper, and the conditions this site sets on itself, are wr
 On every push and pull request, the CI job "[Lean](.github/workflows/lean.yml)" builds them again and checks the counts, the axioms and the chronology again.
 They are in [`lean/`](lean/).
 
+What is checked reaches implications from the definitions and premises, countermodels, that the conditions hold together (consistency), and the agreement of dates and numbers.
+It does not show that the conditions or the chronology are true. It is neither a peer review nor an approval.
+The build passes. There are 0 sorry, admit or own axioms. On every push and pull request, CI builds it again and checks it.
+
+Checked:
+
+- Table 2 of the paper: every one of the 10 rows is a valid date and time of 2026, and the rows are in strictly increasing order of time
+- Table 2 of the paper: the first appearance of the name (2026-09-15 17:01:02) comes before every other row, and 77 days pass from it to the day the name was set up as a creative martial art (2026-12-01)
+- Counts of table 2: the 8 rows add to 171, and to 180 with the 3 days outside the table. Sums only
+- Section 3.2 of the paper: the UTC times of the two commits fall on 2026-09-15 and 2026-09-16 in Japan time
+- Conditions of the site: being a creative martial art, not recommending violence, and having no lineage, no tie to a school, no ranks or licences, no recruiting of members, no fees, no succession and no real blade hold together, and fix the value of every field
+- Conditions of the site: without the lineage condition, the other eight do not exclude a claim of lineage
+- Chronology and lineage: with the same chronology, one world claims a lineage and another does not. Provenance is not lineage
+- Chronology and history: the 8 rows of this repository match the number of commits of the day, the first commit and its time in the git history. This is checked outside Lean, by `verification/check_lean.js`
+
+Not checked:
+
+- That the records behind the chronology are authentic. The git history is a premise of the check, not its object
+- The history of the 2 rows in other repositories. They are checked only when their clones sit next to this one, and not in CI
+- That the pages keep the conditions. This is checked by `verification/check.js`, by the words of the pages, not by Lean
+- The propositions of the theory and system pages. Only the chronology and the conditions are written in Lean
+- That the techniques and the training work as a martial art, or any comparison with traditional martial arts
+
 | Item | Result |
 | --- | --- |
 | Theorems | 14 (9 on the chronology, 5 on the model of the conditions) |

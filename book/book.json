@@ -7,55 +7,55 @@
   "editions": {
     "ja": {
       "file": "book/tenki-kenri-ryu.pdf",
-      "edition": 5,
+      "edition": 6,
       "date": "2026-12-23",
-      "pages": 86,
-      "starts": [
-        4,
-        8,
-        13,
-        20,
-        33,
-        45,
-        51,
-        55,
-        60,
-        63,
-        71,
-        76,
-        79,
-        81,
-        86
-      ],
-      "source_sha256": "3b3ec7d45d4e205ed0628c33b4e0a6761c1cebab04c13bf820c9dde9be341d47",
-      "pdf_sha256": "f95805be3941b592717f6f6c33213b389729e8a8439d1c0d783e9b4cc93c9a67"
-    },
-    "en": {
-      "file": "book/tenki-kenri-ryu.en.pdf",
-      "edition": 5,
-      "date": "2026-12-23",
-      "pages": 98,
+      "pages": 87,
       "starts": [
         4,
         9,
         14,
-        22,
-        37,
-        51,
-        58,
-        62,
-        68,
+        21,
+        34,
+        46,
+        52,
+        56,
+        61,
+        64,
         72,
+        77,
         80,
-        87,
-        90,
-        92,
-        98
+        82,
+        87
       ],
-      "source_sha256": "113e9d5b943093eb0d2481eb0bcb83fb97ae59158cf2685c6f69eae03defe76b",
-      "pdf_sha256": "9d58e7670af8828881809ad3aa9c9050ecefbe4af3888caef54c79bda47282a4"
+      "source_sha256": "9e08ff091700c751632e43d7813a7f646397593604ae96766b5f89f9a6214a49",
+      "pdf_sha256": "9e9355a1e17f1963d3fa570f04ac26c1cc62579fcfc1dbf7f2eecde95cedfb68"
+    },
+    "en": {
+      "file": "book/tenki-kenri-ryu.en.pdf",
+      "edition": 6,
+      "date": "2026-12-23",
+      "pages": 100,
+      "starts": [
+        4,
+        11,
+        16,
+        24,
+        39,
+        53,
+        60,
+        64,
+        70,
+        74,
+        82,
+        89,
+        92,
+        94,
+        100
+      ],
+      "source_sha256": "b61c8e9b99f96562556a56630affd4419bc57ed53517a7a6d7d74ec19699015e",
+      "pdf_sha256": "0b36b5fd285801e6f6bc6a21cb58fadb1a7386e28c498aace7749a8610a70b07"
     }
   },
-  "commit": "648bbd109a3c36a87149b90b27b03c322efa80c7",
+  "commit": "5b0abb4ba46f18648a46663323ae8a0b247f3107",
   "chromium": "158.0.8127.36"
 }
