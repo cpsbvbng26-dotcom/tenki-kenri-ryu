@@ -186,12 +186,12 @@
       "sha256": "a7f8f5c5a81547d5ec1fe04e9d7cf63fea5c08670d5e9b5b50fd20b56dca2338"
     },
     "design.html": {
-      "date": "2026-12-15",
-      "sha256": "026fda5489fc8f0189dc002273694dfe3b2f6048da88428014e7c173538b1c14"
+      "date": "2026-12-24",
+      "sha256": "4e07ef9909642c96b2e3db5de43c1e9bef1551720102ecb9caf9a1481e755cd3"
     },
     "design.en.html": {
-      "date": "2026-12-15",
-      "sha256": "df3d98875571d912bf74607828615af1424d88264694ccf6f845615f0288cc3b"
+      "date": "2026-12-24",
+      "sha256": "241e04c787a3b1da370a9b19943f39d363be56542b7d722a67d0f79cc72e2754"
     }
   }
 }
