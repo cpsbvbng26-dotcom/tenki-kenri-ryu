@@ -2,12 +2,12 @@
   "_": "sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。",
   "pages": {
     "index.html": {
-      "date": "2026-12-23",
-      "sha256": "c71e45706c638f12948d2ae38a9714393495fcfbf1d1b7f69017599948d6c965"
+      "date": "2026-12-24",
+      "sha256": "e96364ea80f902a78ff8cb32d05bc51d2d4760f071f14bf30400e087a30a4ee2"
     },
     "index.en.html": {
-      "date": "2026-12-23",
-      "sha256": "9f88862b58e00cf01fd171c815cf1d93f6421c9fade26bc5b7edde337e776fdf"
+      "date": "2026-12-24",
+      "sha256": "f05ecf2b929ca8db11ee1a227a27656187a8fbd8dcf9bd34079777bd5ef238bf"
     },
     "riron.html": {
       "date": "2026-12-15",
@@ -106,12 +106,12 @@
       "sha256": "d07be98c509fe7e1913af3386090f94c953c0d44436ce2db06db3a43bd7b53e3"
     },
     "about.html": {
-      "date": "2026-12-23",
-      "sha256": "6a0ee6cb2096ec8534c134664aeaa72be6d76b6f63f5c6eacbdfead1a042f69d"
+      "date": "2026-12-24",
+      "sha256": "4f52d41e484510f5da51f3cda3a9433f3908a95117758752edf7d846bc5df381"
     },
     "about.en.html": {
-      "date": "2026-12-23",
-      "sha256": "9802ac595c2ca2e39985a665fecf75820f62be3c7dd9206a2e4f586090784363"
+      "date": "2026-12-24",
+      "sha256": "ef43dc0c2eb53af8c06017f18803d51772c45f7629ddd473fcf9a30cd19e860c"
     },
     "legal.html": {
       "date": "2026-12-15",
@@ -186,12 +186,12 @@
       "sha256": "a7f8f5c5a81547d5ec1fe04e9d7cf63fea5c08670d5e9b5b50fd20b56dca2338"
     },
     "design.html": {
-      "date": "2026-12-15",
-      "sha256": "026fda5489fc8f0189dc002273694dfe3b2f6048da88428014e7c173538b1c14"
+      "date": "2026-12-24",
+      "sha256": "4e07ef9909642c96b2e3db5de43c1e9bef1551720102ecb9caf9a1481e755cd3"
     },
     "design.en.html": {
-      "date": "2026-12-15",
-      "sha256": "df3d98875571d912bf74607828615af1424d88264694ccf6f845615f0288cc3b"
+      "date": "2026-12-24",
+      "sha256": "241e04c787a3b1da370a9b19943f39d363be56542b7d722a67d0f79cc72e2754"
     }
   }
 }

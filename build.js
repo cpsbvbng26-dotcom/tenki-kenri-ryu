@@ -734,9 +734,25 @@ function file(name, lang) { return name + (lang === 'en' ? '.en' : '') + '.html'
 function href(name, lang) { return name === 'index' && lang === 'ja' ? './' : file(name, lang); }
 function url(name, lang) { return ORIGIN + '/' + (name === 'index' && lang === 'ja' ? '' : file(name, lang)); }
 
+/* はじめにの頁の二つの部品（2026-12-24）。本は md() の文から組むので、ここで組み替えても本の中身は変わらない。
+ * 機械検証の範囲：「確かめたこと：」と「確かめていないこと：」の二つの並びを、二枚の札に組む。項の頭の「〜：」は札の小見出しにする。
+ * 頁：頁の並びを、名と中身の二つの欄の目次にする。 */
+function proofPair(html, lang) {
+  const en = lang === 'en';
+  const re = en ? /<p>Checked:<\/p>\n?<ul>([\s\S]*?)<\/ul>\n?<p>Not checked:<\/p>\n?<ul>([\s\S]*?)<\/ul>/ : /<p>確かめたこと：<\/p>\n?<ul>([\s\S]*?)<\/ul>\n?<p>確かめていないこと：<\/p>\n?<ul>([\s\S]*?)<\/ul>/;
+  const items = (ul) => ul.replace(/<li>([\s\S]*?)<\/li>/g, (m, x) => { const k = x.search(en ? /: / : /：/); return k > 0 && k <= (en ? 40 : 16) ? '<li><b>' + x.slice(0, k) + '</b>' + x.slice(k + (en ? 2 : 1)) + '</li>' : m; });
+  const col = (cls, head, ul) => '<section class="proof-col ' + cls + '"><h3>' + head + '</h3><ul>' + items(ul) + '</ul></section>';
+  return html.replace(re, (m, yes, no) => '<div class="proof">' + col('proof-yes', en ? 'Checked' : '確かめたこと', yes) + col('proof-no', en ? 'Not checked' : '確かめていないこと', no) + '</div>');
+}
+function pageIndex(html, lang) {
+  const en = lang === 'en';
+  return html.replace(new RegExp('(<h2 id="[^"]*">' + (en ? 'Pages' : '頁') + '</h2>\\n?)<ul>([\\s\\S]*?)</ul>'), (m, h, ul) => h + '<ul class="index-list">'
+    + ul.replace(/<li>(<a [^>]*>[^<]*<\/a>)(?:(?:：|: )([\s\S]*?))?<\/li>/g, (mm, a, d) => '<li>' + a + (d ? '<span>' + d + '</span>' : '') + '</li>') + '</ul>');
+}
 function page(name, lang, title, body) {
   const t = T[lang], other = t.otherLang;
   const isIndex = name === 'index';
+  if (isIndex) body = pageIndex(proofPair(body, lang), lang);
   const docTitle = isIndex ? `${t.site} ―― ${t.motto}` : `${title} | ${t.site}`;
   const nav = NAV[lang].map(([n, label]) => `<li><a href="${href(n, lang)}"${n === name ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
   const foot = [

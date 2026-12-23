@@ -1094,6 +1094,16 @@ function checks(x, root) {
     else { try { require('child_process').execFileSync('git', ['cat-file', '-e', ja[1] + '^{commit}'], { cwd: root, stdio: 'ignore' }); } catch (e) { bad.push('保存の節：main ' + ja[1].slice(0, 7) + ' が履歴に無い'); } }
     return bad;
   });
+  /* はじめにの頁の二つの部品（2026-12-24）。二つの並びは二枚の札に、頁の並びは目次に組まれること。 */
+  t('はじめにの頁で、機械検証の範囲が二枚の札に、頁の並びが目次に組まれる（日英）', () => {
+    const bad = [];
+    for (const [f, y, n, p] of [['site/index.html', '確かめたこと', '確かめていないこと', '頁'], ['site/index.en.html', 'Checked', 'Not checked', 'Pages']]) {
+      const h = String(x[f] || '');
+      if (!h.includes('<div class="proof"><section class="proof-col proof-yes"><h3>' + y + '</h3><ul><li><b>') || !h.includes('</ul></section><section class="proof-col proof-no"><h3>' + n + '</h3><ul><li>')) bad.push(f + '：機械検証の範囲が二枚の札に組まれていない');
+      if (!new RegExp('<h2 id="[^"]*">' + p + '</h2>\\n?<ul class="index-list"><li><a href="riron(?:\\.en)?\\.html">[^<]+</a><span>').test(h)) bad.push(f + '：頁の並びが目次に組まれていない');
+    }
+    return bad;
+  });
   return res;
 }
 
@@ -1315,6 +1325,8 @@ function breaks(x) {
     ['はじめにの頁から、機械検証の範囲の節を外す', rep('site/index.en.html', 'The range of the machine check</h2>', 'Range</h2>'), '機械検証の範囲が'],
     ['英語の保存の節の main を一字変える', rep('README.en.md', 'swh:1:rev:1b7846adbcaef792b5b3d288dbf8315a4852df05', 'swh:1:rev:1b7846adbcaef792b5b3d288dbf8315a4852df06'), 'README の保存の節'],
     ['日英の保存の節の main を、履歴に無いものにそろえる', () => { const y = Object.assign({}, x); for (const f of ['README.md', 'README.en.md']) y[f] = y[f].split('1b7846adbcaef792b5b3d288dbf8315a4852df05').join('0000000000000000000000000000000000000000'); return y; }, 'README の保存の節'],
+    ['機械検証の範囲を、二枚の札から外す', rep('site/index.html', '<div class="proof"><section class="proof-col proof-yes">', '<div><section class="proof-col proof-yes">'), 'はじめにの頁で、機械検証の範囲が'],
+    ['英語の頁の並びを、目次から外す', rep('site/index.en.html', '<ul class="index-list">', '<ul>'), 'はじめにの頁で、機械検証の範囲が'],
   ];
 }
 
