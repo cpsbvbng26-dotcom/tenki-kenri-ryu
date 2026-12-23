@@ -33,8 +33,8 @@
 
 ## 本の形
 
-このサイトの中身を本の形にまとめた PDF を、[天機剣理流（第4版、2026-12-16、PDF）](book/tenki-kenri-ryu.pdf)に置いています。
-英語の版は、[Tenki Kenri-ryū（Edition 4、2026-12-16、PDF）](book/tenki-kenri-ryu.en.pdf)です。
+このサイトの中身を本の形にまとめた PDF を、[天機剣理流（第5版、2026-12-23、PDF）](book/tenki-kenri-ryu.pdf)に置いています。
+英語の版は、[Tenki Kenri-ryū（Edition 5、2026-12-23、PDF）](book/tenki-kenri-ryu.en.pdf)です。
 どの版も、その日の時点でサイトに公開していた姿を記録する資料です。
 本に入る頁の文を直したときは、版を上げて組み直します。
 
