@@ -2,12 +2,12 @@
   "_": "sitemap の lastmod の控え（2026-12-01）。頁（site/ のファイル）ごとに、中身が最後に変わった日（日本時間）と、その中身の SHA-256。node build.js が書く生成物で、手で直さない。",
   "pages": {
     "index.html": {
-      "date": "2026-12-16",
-      "sha256": "d50eb9f8ef2f015b08110e1818c6b82d7e6d249b00679fe138febf66172650d8"
+      "date": "2026-12-23",
+      "sha256": "854104cbe17b7f31e5fa6a37216ea38f84d4c3bf534f12a2a069ebb3f005231f"
     },
     "index.en.html": {
-      "date": "2026-12-16",
-      "sha256": "30b82fb674cb3c11d48e45185c3f7ac7657d4a8d74f3a1ddecaf5a8b1f0439db"
+      "date": "2026-12-23",
+      "sha256": "4ef7f88f59b2b044882dc831199f3a9df95997896d329a99e3d70b0b1f81bf57"
     },
     "riron.html": {
       "date": "2026-12-15",
@@ -58,20 +58,20 @@
       "sha256": "e3a3fe2f6c53b50fed69da7044cdedb43bdd5e18e9e4461503537692af68754f"
     },
     "ryuha.html": {
-      "date": "2026-12-15",
-      "sha256": "0e1081b05aeeefbe4fd8e130e8a6c66c518c717f574548d2f8f81b123cce4333"
+      "date": "2026-12-23",
+      "sha256": "62a8a88fe84cc61f4707a45473b12738b392199537f7fb730c7e40f74d053278"
     },
     "ryuha.en.html": {
-      "date": "2026-12-15",
-      "sha256": "021995956ad1636d9052c5bb31bbdc01113186aafe8f1a3f757178a78cbafe28"
+      "date": "2026-12-23",
+      "sha256": "16d03ef3c2b9db46a8a533cf47817a661bd940e387670319384e72fce73e2b85"
     },
     "ayumi.html": {
-      "date": "2026-12-15",
-      "sha256": "0482f838f8cc4156821eae53a0965b52def66fe6ffc4aba6cb8db4bb54b41140"
+      "date": "2026-12-23",
+      "sha256": "a2af1893341b52935f522675dcbdfcb90ec75428ec2f572ca0743362e2e74f83"
     },
     "ayumi.en.html": {
-      "date": "2026-12-15",
-      "sha256": "25b0a79084a9e669474b991d2193600a6b0c0e591a0d476a5294d26394d3f771"
+      "date": "2026-12-23",
+      "sha256": "63785e343084ce691c92c6b7860b3c761bbddc3451510265da3de33d75517e80"
     },
     "kishido.html": {
       "date": "2026-12-15",
@@ -106,12 +106,12 @@
       "sha256": "d07be98c509fe7e1913af3386090f94c953c0d44436ce2db06db3a43bd7b53e3"
     },
     "about.html": {
-      "date": "2026-12-16",
-      "sha256": "e6c8a3207ab237ef1b761537f7550c9397b06beea56d0616dae4cf777cdc6e88"
+      "date": "2026-12-23",
+      "sha256": "83334b56d453fff10f16b1ba810dce4f09c24248c4a03f4f312ed873a3d9b5f1"
     },
     "about.en.html": {
-      "date": "2026-12-16",
-      "sha256": "30266b5491d251b4505acf907c00c36ed78857fa00c92b02b31bd17e2c808e88"
+      "date": "2026-12-23",
+      "sha256": "cd158a2a7404f29ac00d464125a1099707ab2b4cd0970b3516cc01a0532f332b"
     },
     "legal.html": {
       "date": "2026-12-15",
@@ -178,8 +178,8 @@
       "sha256": "146b7f6010818bacb929a64f674c81e1ee30e81ffb2717be7d6939774ef13239"
     },
     "names.html": {
-      "date": "2026-12-15",
-      "sha256": "e5521d4647836e323256137f9be3bd790c2e0ee7a19d8632d763480ac1d9aa56"
+      "date": "2026-12-23",
+      "sha256": "d3283bcd3a2d0b15cd47b0265024b7e622074214f62181bf261de2ebc6082677"
     },
     "names.en.html": {
       "date": "2026-12-15",
