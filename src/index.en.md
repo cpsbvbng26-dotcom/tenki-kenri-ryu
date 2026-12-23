@@ -32,8 +32,9 @@ Tenki Kenri-ryū is a martial art created by Takuya Nemoto.
 It is not a traditional school and belongs to the lineage of no school.
 It was put together from experience of training in a dojo and from the question of solo training ([Sources in experience](ryuha.en.html#sources)).
 On that basis, Takuya Nemoto takes the name of {{TITLE}} of Tenki Kenri-ryū (天機剣理流).
-{{TITLE}} (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.
-The name was taken on 2026-12-01.
+{{TITLE}} (天機剣士) is the name of one who practises the reason of the sword of Tenki Kenri-ryū; it is neither a rank nor a lineage title, and hands nothing on.
+The sword here is one of reason and symbol, and no real blade is held.
+The name was taken on 2026-12-01, and the title was changed to {{TITLE}} on 2026-12-23.
 
 ## Where this stands
 

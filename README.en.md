@@ -12,7 +12,7 @@
 
 This is the repository of the site of Tenki Kenri-ryū (天機剣理流), a martial art created by Takuya Nemoto.
 It carries the founding idea, the precepts, the body art, training, the forms beat by beat, the stage guide, theory, chivalry, a chronology, a glossary, aesthetics and notices.
-The self-given name is Master of Reason of Tenki Kenri-ryū.
+The self-given name is Tenki Kenshi (天機剣士) of Tenki Kenri-ryū. Takuya Nemoto changed it from Master of Reason (理主) on 2026-12-23.
 The site is [tenki-kenri-ryu.vercel.app](https://tenki-kenri-ryu.vercel.app/).
 
 ## No encouragement of violence

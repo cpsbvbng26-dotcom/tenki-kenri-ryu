@@ -76,7 +76,7 @@ const AIM_OK = ['稽古は、身体の知と頭脳の知の二つを育てるこ
   "Knowing mind (頭脳の知): the working that reads the moment and the other's response with the ways of thinking of philosophy and game theory. Something training aims to grow.",
   "The knowing body and the knowing mind are what training aims to grow; they are not a claim about anyone's abilities."];
 /* 運営者の能力を主張しない。主張しないと言う一文の外に、能力の語を運営者に結ばない。 */
-const ABILITY = { ja: /(根本卓哉|運営者|理主)(は|が|の)[^。]{0,40}(能力|才能|天賦|達人|使い手)/, en: /(Nemoto|operator)[^.]{0,60}\b(abilit|talent|gifted|adept|master of the art)/i };
+const ABILITY = { ja: /(根本卓哉|運営者|天機剣士|理主)(は|が|の)[^。]{0,40}(能力|才能|天賦|達人|使い手)/, en: /(Nemoto|operator)[^.]{0,60}\b(abilit|talent|gifted|adept|master of the art)/i };
 const ABILITY_OK = ['運営者の能力について、何も主張しません。', 'No claim is made about the abilities of the operator.'];
 /* 同姓同名と分ける一文（2026-12-01、利用者が求めた）。ほかのサイトと一字一句同じ。どの頁の下の欄と、断りの頁と、README に置く。 */
 const IDENT = {
@@ -320,11 +320,21 @@ const PLAIN = {
 /* 理念の一文は、利用者が決めた文で、太刀筋の語を持つ。 */
 /* 心法を神秘でないと言う二文は、その語を打ち消すために持つ。 */
 const PLAIN_OK = ['身は剣、判断は太刀筋。', '心法は、体術を支える心の働きであり、神秘ではなく判断である。', '心法：体術を支える心の働き。神秘ではなく、判断である。'];
-/* 呼び方（2026-12-01）。利用者が「理主」と決めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
- * 理主は、名乗りの「天機剣理流理主」と、その言葉を説く一文の中だけに出る。 */
+/* 呼び方（2026-12-01）。利用者が「理主」と決め、2026-12-23 に利用者が「天機剣士」に改めた。開祖・宗主・始祖・初代・一代の呼び方は置かない。
+ * 天機剣士は、名乗りの行と、その言葉を説く文と、README の一文の中だけに出る。
+ * 前の呼び方（理主・Master of Reason・天機剣理流理主）は、README の改めた旨の一文と、変更の記録の前の文の中だけに残る。 */
 const TITLES = { ja: ['開祖', '宗主', '始祖', '初代', '一代'], en: [/founder/i, /grand ?master/i, /headmaster/i, /patriarch/i, /first generation/i, /sole bearer/i] };
-const RISHU_OK = ['理主は、剣理の理から作った言葉で、流派の理を担う者を指し、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '理主は、剣理の理から作った言葉で、位でも系譜の呼び方でもありません。', '天機剣理流理主'];
-const MASTER_OK = ["Master of Reason (理主, rishu) is a word coined from the reason (理) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", 'Master of Reason of Tenki Kenri-ryū'];
+const KENSHI_OK = ['天機剣士は、天機剣理流の剣の理を稽古する者の呼び名で、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '天機剣士は、天機剣理流の剣の理を稽古する者の呼び名で、位でも系譜の呼び方でもありません。',
+  '呼び名を天機剣士に改めたのは 2026-12-23 です。', '天機剣理流の天機剣士を名乗ります。', '天機剣士 根本卓哉', '名乗りは「天機剣士」です。'];
+const KENSHI_EN_OK = ["Tenki Kenshi (天機剣士) is the name of one who practises the reason of the sword of Tenki Kenri-ryū; it is neither a rank nor a lineage title, and hands nothing on.",
+  'the title was changed to Tenki Kenshi on 2026-12-23.', 'Tenki Kenshi of Tenki Kenri-ryū', 'The self-given name is Tenki Kenshi (天機剣士) of Tenki Kenri-ryū.'];
+const OLD_OK = ['2026-12-23 に、根本卓哉が「天機剣理流理主」から改めました。', 'Takuya Nemoto changed it from Master of Reason (理主) on 2026-12-23.'];
+/* 改めたことを述べる文（変更の記録とあゆみ）。 */
+const CHANGE_OK = ['名乗りの呼び名を、根本卓哉が「天機剣士」に改めました。それまでは「天機剣理流理主」でした。'];
+/* 変更の記録（CHANGELOG.md と、そこから作る feed.xml）の前の文。記録は書き換えないので、前の呼び方の文がそのまま残る。 */
+const HISTORY_OK = ['理主は、剣理の理から作った言葉で、流派の理を担う者を指し、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '理主は、剣理の理から作った言葉で、位でも系譜の呼び方でもありません。', '天機剣理流理主'];
+/* 頁に載る、言葉を説く文（日英）。 */
+const KENSHI_SENT = { ja: KENSHI_OK[0], en: KENSHI_EN_OK[0] };
 const HEAVEN = { ja: '天は、自分では動かせない外の条件のことで、力を持つ天や神のことではない。', en: "Heaven here means the conditions outside one's control, not heaven or a god as a power." };
 const DISCLOSE = { ja: 'Claude は著者ではありません。', en: 'Claude is not an author.' };
 const NOLLM = { ja: '運営者のほかの人が書いたものは、どの言語モデルにも渡しません。', en: 'Nothing written by anyone other than the operator is given to any language model.' };
@@ -666,7 +676,7 @@ function checks(x, root) {
     }
     return bad;
   });
-  t('開祖などの呼び方を置かず、理主は名乗りとその一文の中だけに出る', () => {
+  t('開祖などの呼び方を置かず、天機剣士は名乗りとその文の中だけに出て、前の呼び方は改めた旨と記録の中だけに残る', () => {
     const bad = [];
     for (const [f, text] of Object.entries(x)) {
       if (f.startsWith('verification/') || f === 'CLAUDE.md') continue;
@@ -674,12 +684,14 @@ function checks(x, root) {
       for (const w of TITLES.ja) if (body.includes(w)) bad.push(`${f}：${w}`);
       for (const re of TITLES.en) if (re.test(body)) bad.push(`${f}：${re.source}`);
       if (f.startsWith('src/') || f === 'build.js') continue;
-      let rest = body; for (const ok of RISHU_OK.concat(MASTER_OK)) rest = rest.split(ok).join('');
-      if (rest.includes('理主')) bad.push(`${f}：名乗りの外の理主`);
-      let rest2 = body; for (const ok of MASTER_OK.concat(RISHU_OK)) rest2 = rest2.split(ok).join('');
-      if (/master of reason/i.test(rest2)) bad.push(`${f}：名乗りの外の Master of Reason`);
+      const hist = f === 'CHANGELOG.md' || f === 'site/feed.xml' || f === 'site/changelog.html' || f === 'site/changelog.en.html';
+      let rest = body; for (const ok of CHANGE_OK.concat(KENSHI_OK, KENSHI_EN_OK, OLD_OK, hist ? HISTORY_OK : [])) rest = rest.split(ok).join('');
+      if (rest.includes('天機剣士')) bad.push(`${f}：名乗りの外の天機剣士`);
+      if (/tenki kenshi/i.test(rest)) bad.push(`${f}：名乗りの外の Tenki Kenshi`);
+      if (rest.includes('理主')) bad.push(`${f}：前の呼び方の理主`);
+      if (/master of reason/i.test(rest)) bad.push(`${f}：前の呼び方の Master of Reason`);
     }
-    for (const l of L2) for (const n of ['index', 'ryuha']) if (!strip(page(x, n, l)).includes(l === 'ja' ? RISHU_OK[0] : MASTER_OK[0])) bad.push(`${l} ${n}：呼び方の一文が無い`);
+    for (const l of L2) for (const n of ['index', 'ryuha']) if (!strip(page(x, n, l)).includes(KENSHI_SENT[l])) bad.push(`${l} ${n}：呼び方の一文が無い`);
     return bad;
   });
   t('散文の数が、見出しと項目の数と合う（定め・掟・象徴・段・巡り・頁）', () => L2.flatMap((l) => COUNTS[l].flatMap(([n, title, k, sentence]) => {
@@ -746,7 +758,7 @@ function checks(x, root) {
     const q = JSON.parse(x['verification/sources.json']).quotes;
     return L2.flatMap((l) => [...src(x, 'ryuha', l).matchAll(/`((?:tkr|coi)-[a-z-]+)`/g)].map((m) => m[1]).filter((id) => !q[id]).map((id) => `${l}：${id}`));
   });
-  t('名乗りが、決めた場所の外に無い', () => Object.keys(x).filter((f) => !f.startsWith('verification/') && !NANORI_OK.includes(f) && (x[f].includes('天機剣理流理主') || x[f].includes('天機剣理流{{TITLE}}') || /(Master of Reason|\{\{TITLE\}\}) of Tenki Kenri/.test(x[f]))));
+  t('名乗りが、決めた場所の外に無い', () => Object.keys(x).filter((f) => !f.startsWith('verification/') && !NANORI_OK.includes(f) && (['天機剣士 根本卓哉', '天機剣理流の天機剣士', '{{TITLE}} 根本卓哉', '天機剣理流の{{TITLE}}', '天機剣理流理主'].some((w) => x[f].includes(w)) || /(Tenki Kenshi|Master of Reason|\{\{TITLE\}\}) of Tenki Kenri/.test(x[f]))));
   t('開示と、言語モデルに渡さない旨が、どの頁にも README にもある', () => {
     const bad = [];
     for (const f of htmlPages()) { const l = langOf(f); if (!strip(x[f]).includes(DISCLOSE[l]) || !strip(x[f]).includes(NOLLM[l])) bad.push(f); }
@@ -1024,7 +1036,7 @@ function checks(x, root) {
       for (const s0 of [T0, author, W0.edition(B0.edition), B0.date]) if (!N(pages[0] || '').includes(N(s0))) bad.push(`${l}：表紙に「${s0}」が無い`);
       if (!N(pages[2] || '').startsWith(N(W0.toc))) bad.push(`${l}：三頁目が目次でない`);
       for (const s0 of VOW[l].concat(SOUSAKU[l], [LEGAL[l][0]], SAFETY[l], [W0.disclose])) if (!txt.includes(N(s0))) bad.push(`${l}：「${s0.slice(0, 20)}」が無い`);
-      if (/理主|master of reason/i.test(raw)) bad.push(`${l}：名乗りの呼び方がある`);
+      if (/天機剣士|理主|tenki kenshi|master of reason/i.test(raw)) bad.push(`${l}：名乗りの呼び方がある`);
       if (/\b10\.\d{4,9}\//.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に DOI がある`);
       if (/XXX|TODO|未定|大学|University|Institute|研究所/i.test(pages[pages.length - 1] || '')) bad.push(`${l}：奥付に仮の字か所属がある`);
       if (/(?<![\d-])000(?![\d-])/.test(pages[2] || '')) bad.push(`${l}：目次に仮の頁の番号が残る`);
@@ -1163,7 +1175,9 @@ function breaks(x) {
     ['開祖を名乗る', add('src/index.md', '\n根本卓哉は開祖です。\n'), '開祖などの呼び方'],
     ['英語で founder と呼ぶ', add('src/ryuha.en.md', '\nThe founder speaks.\n'), '開祖などの呼び方'],
     ['理主を名乗りの外で使う', add('CHANGELOG.md', '\n- 理主が決めました。\n'), '開祖などの呼び方'],
-    ['呼び方の一文を外す', rep('site/ryuha.en.html', "Master of Reason (<span lang=\"ja\">理主</span>, rishu) is a word coined from the reason (<span lang=\"ja\">理</span>) in kenri; it names the one who holds the school's reasoning, is neither a rank nor a lineage title, and hands nothing on.", ''), '開祖などの呼び方'],
+    ['呼び方の一文を外す', rep('site/ryuha.en.html', 'Tenki Kenshi (<span lang="ja">天機剣士</span>) is the name of one who practises the reason of the sword of Tenki Kenri-ryū; it is neither a rank nor a lineage title, and hands nothing on.', ''), '開祖などの呼び方'],
+    ['天機剣士を名乗りの外で使う', add('README.md', '\n天機剣士が決めました。\n'), '開祖などの呼び方'],
+    ['前の呼び方を頁に戻す', rep('site/names.html', '天機剣士は、天機剣理流の剣の理を稽古する者の呼び名で', '理主は、天機剣理流の剣の理を稽古する者の呼び名で'), '開祖などの呼び方'],
     ['象徴を一つ足す（見出しだけ）', rep('site/ryuha.html', '<h3 id="剣">', '<h3 id="x">足した象徴</h3>\n<h3 id="剣">'), '散文の数'],
     ['稽古の段を一つ足す', rep('site/keiko.en.html', '<li>Fundamentals:', '<li>Extra.</li><li>Fundamentals:'), '散文の数'],
     ['五つの定めに一つ足す', rep('site/riron.html', '<li>己の限りを書いていること。</li>', '<li>己の限りを書いていること。</li><li>足した定め。</li>'), '散文の数'],
@@ -1180,7 +1194,7 @@ function breaks(x) {
     ['損害の免除を全部にする', rep('site/terms.html', 'このサイトを使ったことで生じた損害について、運営者は責任を負いません。', 'このサイトを使ったことで生じた一切の損害について、運営者は一切の責任を負いません。'), '損害について'],
     ['英語で損害の但し書きを消す', rep('site/terms.en.html', 'This does not apply where the law does not allow such an exclusion, including where the operator acted intentionally or with gross negligence.', ''), '損害について'],
     ['典拠の札を作り出す', add('src/ryuha.md', '\n- 作り出した典拠（`tkr-made`）。\n'), '典拠の札'],
-    ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣理流理主が扱います。\n'), '名乗りが'],
+    ['名乗りをほかの頁に書く', add('src/privacy.md', '\n天機剣士 根本卓哉が扱います。\n'), '名乗りが'],
     ['下の欄から開示を外す', rep('site/design.html', 'Claude は著者ではありません。', ''), '開示'],
     ['外の画像を読む', rep('site/index.html', '</main>', '<img src="https://example.com/a.png" alt="">\n</main>'), '外へ何も要求'],
     ['スクリプトを置く', rep('site/ryuha.html', '</body>', '<script src="x.js"></script>\n</body>'), '外へ何も要求'],

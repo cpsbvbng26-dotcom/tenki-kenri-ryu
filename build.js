@@ -16,8 +16,8 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'site'));
 const ORIGIN = 'https://tenki-kenri-ryu.vercel.app';
 const REPO = 'https://github.com/cpsbvbng26-dotcom/tenki-kenri-ryu';
 const UPDATED = '2026-12-01';
-/* 名乗りの呼び方。ここ一か所で替えられる（src の {{TITLE}} に入る）。2026-12-01 に利用者が「理主」と決めた。 */
-const TITLE = { ja: '理主', en: 'Master of Reason' };
+/* 名乗りの呼び方。ここ一か所で替えられる（src の {{TITLE}} に入る）。2026-12-01 に利用者が「理主」と決め、2026-12-23 に利用者が「天機剣士」に改めた。 */
+const TITLE = { ja: '天機剣士', en: 'Tenki Kenshi' };
 /* Google Search Console の所有の確かめの値。空なら meta を置かない。値を受け取ったら、ここ一か所に入れる。 */
 /* Search Console の所有の確かめの値。Google アカウントごとに一つ、並べて持つ（2026-12-08 に二つ目の値を足した）。空のあいだは meta を置かない。 */
 const GSC = ['UEPpX5mfnLlhOBTBTETu-PmRO_Y4L2SmjEiaq_U1Zf8', 'HWemd_KiNp8n_TDdIuIGfVR2EGnCgBJC8JtojH7XbBU'];
@@ -348,7 +348,8 @@ const AYUMI = [
   { date: '2026-12-11', ja: '位置づけと、両側と比べる表を、はじめの頁に置いた。オフィシャルファンクラブの受け皿としても使う予定を書いた。',
     en: 'The positioning, and the table comparing it with both sides, were put on the first page. The plan to use the site also as the home of an official fan club was written down.' },
   { date: '2026-12-15', ja: '型の譜、段の目安、このあゆみ、ファンクラブの案の頁を置いた。図を足し、用語を広げた。はじめの頁の表を、表として組むようにした。',
-    en: 'The pages Forms, beat by beat, Stage guide, this Chronology and the Fan club draft were added. Figures were added and the glossary was widened. The table on the first page is now set as a table.' },
+    en: 'The pages Forms, beat by beat, Stage guide, this Chronology and the Fan club draft were added. Figures were added and the glossary was widened. The table on the first page is now set as a table.' },  { date: '2026-12-23', ja: '名乗りの呼び名を改めた。稿の年表と、このサイトが自らに置く条件を、Lean で確かめるようにした。',
+    en: 'The title of the self-given name was changed. The chronology of the paper and the conditions this site sets on itself are now checked in Lean.' },
 ];
 function ayumiList(lang) {
   return '<ol class="ayumi">' + AYUMI.map((a) => `<li><time datetime="${a.date}">${a.date}</time><span>${jaWrap(esc(a[lang]), lang)}</span></li>`).join('') + '</ol>';
@@ -650,7 +651,7 @@ function md(src, lang) {
   let para = [], list = [], title = '', inSection = false;
   const used = new Set();
   const joiner = lang === 'ja' ? '' : ' ';
-  const NANORI = [`天機剣理流${TITLE.ja} 根本卓哉`, `Takuya Nemoto, ${TITLE.en} of Tenki Kenri-ryū`];
+  const NANORI = [`${TITLE.ja} 根本卓哉`, `Takuya Nemoto, ${TITLE.en} of Tenki Kenri-ryū`];
   const flushP = () => {
     if (!para.length) return;
     const text = para.join(joiner);
