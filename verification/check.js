@@ -330,7 +330,7 @@ const KENSHI_EN_OK = ["Tenki Kenshi (天機剣士) is the name of one who practi
   'the title was changed to Tenki Kenshi on 2026-12-23.', 'Tenki Kenshi of Tenki Kenri-ryū', 'The self-given name is Tenki Kenshi (天機剣士) of Tenki Kenri-ryū.'];
 const OLD_OK = ['2026-12-23 に、根本卓哉が「天機剣理流理主」から改めました。', 'Takuya Nemoto changed it from Master of Reason (理主) on 2026-12-23.'];
 /* 改めたことを述べる文（変更の記録とあゆみ）。 */
-const CHANGE_OK = ['名乗りの呼び名を、根本卓哉が「天機剣士」に改めました。それまでは「天機剣理流理主」でした。', '名乗りの呼び名を「天機剣士」に改めた。', 'The title of the self-given name was changed to Tenki Kenshi.'];
+const CHANGE_OK = ['名乗りの呼び名を、根本卓哉が「天機剣士」に改めました。それまでは「天機剣理流理主」でした。'];
 /* 変更の記録（CHANGELOG.md と、そこから作る feed.xml）の前の文。記録は書き換えないので、前の呼び方の文がそのまま残る。 */
 const HISTORY_OK = ['理主は、剣理の理から作った言葉で、流派の理を担う者を指し、位でも系譜の呼び方でもなく、受け継ぐものも渡すものもありません。', '理主は、剣理の理から作った言葉で、位でも系譜の呼び方でもありません。', '天機剣理流理主'];
 /* 頁に載る、言葉を説く文（日英）。 */
