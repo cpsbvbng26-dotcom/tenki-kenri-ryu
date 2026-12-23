@@ -34,6 +34,45 @@
 健康・心身・霊的な面での働きを、何も主張しません。
 詳しくは、サイトの[免責事項](https://tenki-kenri-ryu.vercel.app/legal.html)の頁にあります。
 
+## 機械検証（Lean 4）
+
+稿の年表と、このサイトが自らに置く条件を、Lean 4 で書き、機械で確かめています。
+push と PR のたびに、CI の仕事「[Lean](.github/workflows/lean.yml)」が組み直し、数と公理と年表を確かめ直します。
+置き場は [`lean/`](lean/) です。
+
+| 項目 | 結果 |
+| --- | --- |
+| 定理 | 14（年表 9、条件の模型 5） |
+| ビルド | Lean 4.15.0 で通る。依存は無い（Mathlib を使わない） |
+| sorry・admit・独自の axiom | 0 |
+| 公理監査 | 14 のすべてに `#print axioms` を出し、propext・Quot.sound・Classical.choice の内にある |
+| 年表と履歴 | 稿の表 2 の 10 行を Lean に写し、`verification/check_lean.js` が git の履歴と突き合わせる |
+| 範囲 | 年表の日付の形と並び、日本時間への換算、条件が同時に成り立つこと、年表が系譜を決めないこと |
+| 示さないこと | 史料が本物であること、武術として効くこと、伝統武術との比べ。査読でもない |
+
+公理監査の内訳は、公理を一つも使わないもの 12、propext だけ 0、propext と Quot.sound 0、三つすべて 2 です。
+年表の行は、稿（[DOI 10.5281/zenodo.25253067](https://doi.org/10.5281/zenodo.25253067)）の表 2 の写しです。
+このリポジトリの 8 行は、稿の 2.1 節のコミット `efc95fc` までの履歴で、その日のコミットの数・最初のコミット・時刻が行と同じことを確かめます。
+同じ秒に複数のコミットがある日は、その中で他のすべての祖先にあたるものを最初とします。稿と同じ取り方です。
+ほかのリポジトリの 2 行は、その複製が隣にあるときだけ確かめます。CI には無いので、CI では確かめません。
+条件の模型が写すのは、サイトが書いている条件です。頁がその条件を守っているかは、Lean ではなく `verification/check.js` が頁の文と語で確かめます。
+稿の本文に、Lean は入っていません。Lean は、稿の年表を、別に書いたものです。
+Lean の文は、根本卓哉の求めで Claude Code（Anthropic）が書きました。Claude は著者ではありません。
+
+| 稿・サイト | Lean の名 | Lean が確かめたこと |
+| --- | --- | --- |
+| 表 2 | `TenkiKenriRyu.table_valid` | どの行も 2026 年の正しい日付と時刻である |
+| 表 2 | `TenkiKenriRyu.table_chain` | 行は時の順に、狭義に並ぶ |
+| 表 2 | `TenkiKenriRyu.first_appearance_precedes_all` | 名の初出（2026-09-15 17:01:02）が、ほかのすべての行より前にある |
+| 表 2 | `TenkiKenriRyu.founding_gap` | 名の初出から、創作武術の名として立てた日（2026-12-01）まで 77 日 |
+| 表 2 の件数 | `TenkiKenriRyu.counts_total` | 8 行の件数の和が 171。表の外の 3 日を足すと 180。足し算だけ |
+| 3.2 節 | `TenkiKenriRyu.first_appearance_in_jst` | 二つのコミットの UTC の時刻を日本時間に直すと、2026-09-15 と 2026-09-16 になる |
+| 3.2 節 | `TenkiKenriRyu.same_utc_day_different_jst_day` | UTC では同じ日の二つが、日本時間では別の日になる |
+| サイトの条件 | `TenkiKenriRyu.conditions_consistent` | 創作武術であること、暴力を推奨しないこと、系譜・流派との関係・位と免状・会員の募集・費用・継承・実の刃物が無いことは、同時に成り立つ |
+| サイトの条件 | `TenkiKenriRyu.conditions_determine` | その条件は、どの欄の値も一つに決める |
+| サイトの条件 | `TenkiKenriRyu.lineage_condition_needed` | 系譜の条件を除くと、残りの八つでは系譜の主張を除けない |
+| 年表と系譜 | `TenkiKenriRyu.chronology_does_not_settle_lineage` | 同じ年表で、系譜を主張する世界としない世界がある（反例模型）。来歴は系譜ではない |
+
 ## 参加
 
 参加できるのは 18 歳以上の読者です。GitHub の issue と Discord で参加できます。
@@ -95,12 +134,15 @@ node verification/check.js                 # 文・断り・流の掟・数・�
 node verification/check.js --online        # 経験の典拠・条文と規約の写し・関連する著作の番号を GitHub の記録と突き合わせる
 node verification/check_browser.js         # Chromium で全頁を開く（--break で壊して確かめる）
 node tools/live.js                         # 公開中のサイトが main と同じかを比べる
+(cd lean && lake build)                    # Lean の形式化を組む（Lean 4.15.0、依存なし）
+node verification/check_lean.js           # Lean の数・語・README・年表と履歴（--break で壊して確かめる）
 ```
 
 | 仕事 | いつ | 何を見るか |
 | --- | --- | --- |
 | 検査（`check.yml`） | push と PR のたび | `check.js`（--break、--online）と `check_browser.js`（--break） |
 | 公開中のサイト（`live.yml`） | main への push のあとと、毎日 | 公開中のサイトが main の `site/` と同じか。違えば issue を開き、そろえば閉じる |
+| Lean（`lean.yml`） | push と PR のたび | `lean/` を組み、`check_lean.js`（数・語・README・年表と履歴、公理監査、--break） |
 | IndexNow（`indexnow.yml`） | main への push のあと | 変わった頁を知らせる |
 | 受付（`checked-intake.yml`・`empty-issue.yml`） | issue のたび | cpsbvbng26-dotcom の正本と同じ写し |
 
