@@ -1,6 +1,6 @@
 # Design
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-24.
 
 ## The idea
 
@@ -14,7 +14,7 @@ The precepts are printed large, four characters each, on ink plaques.
 ## Depth
 
 Depth comes from one rule: light falls from above, in one direction.
-There are four heights: the ground; the paper on it (the sheet of the text); the cards on the paper (one for each form, essential or precept); and on top the ink plate (the top bar, the head of the page, the plaques of the precepts).
+There are four heights: the ground; the paper on it (the sheet of the text); the cards on the paper (one for each form, essential or precept, and the two of the range of the machine check); and on top the ink plate (the top bar, the head of the page, the plaques of the precepts).
 The depth of the shading is set separately for each colour scheme.
 The checks confirm the contrast of the colour pairs (WCAG ratios) in both schemes.
 
