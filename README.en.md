@@ -118,6 +118,14 @@ Its title is in Japanese.
 It has not been peer reviewed.
 The same record contains Edition 1 of the book (Japanese and English) as a primary source.
 
+## Preservation
+
+Software Heritage saved this repository at 13:36 (UTC) on 2026-12-23.
+The snapshot is `swh:1:snp:f92b4f15126fa2f063cb7a298e3494926b30ba9d`.
+Main at that time was `swh:1:rev:1b7846adbcaef792b5b3d288dbf8315a4852df05`.
+The save was requested through Save code now. Claude chose what to request, and the request was made on the operator's side.
+A save keeps the code. It is neither a peer review nor an index.
+
 ## Pages
 
 | Page | Source | Contents |

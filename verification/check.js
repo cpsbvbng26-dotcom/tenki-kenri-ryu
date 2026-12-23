@@ -1085,6 +1085,15 @@ function checks(x, root) {
     if (!(rows === 10 && here === 8 && outside === 3)) bad.push('Chronology.lean の表が、10 行・このリポジトリの 8 行・表の外の 3 日でない（' + rows + '・' + here + '・' + outside + '）');
     return bad;
   });
+  /* Software Heritage の保存（2026-12-23）。README の日英が同じスナップショットと main を挙げ、main はこのリポジトリの履歴にあるコミットであること。 */
+  t('README の保存の節が、日英で同じスナップショットと main を挙げ、main が履歴にある', () => {
+    const bad = [];
+    const ids = (f) => { const sec = (String(x[f] || '').split(/\n## (?:保存|Preservation)\n/)[1] || '').split('\n## ')[0]; return [(/`swh:1:snp:([0-9a-f]{40})`/.exec(sec) || [])[1], (/`swh:1:rev:([0-9a-f]{40})`/.exec(sec) || [])[1]]; };
+    const [ja, en] = [ids('README.md'), ids('README.en.md')];
+    if (!ja[0] || !ja[1] || ja.join() !== en.join()) bad.push('保存の節：日英のスナップショットか main が無いか、食い違う');
+    else { try { require('child_process').execFileSync('git', ['cat-file', '-e', ja[1] + '^{commit}'], { cwd: root, stdio: 'ignore' }); } catch (e) { bad.push('保存の節：main ' + ja[1].slice(0, 7) + ' が履歴に無い'); } }
+    return bad;
+  });
   return res;
 }
 
@@ -1304,6 +1313,8 @@ function breaks(x) {
     ['日の差の定理の数を変える', rep('lean/TenkiKenriRyu/Chronology.lean', 'dayOfYear 9 15 = 77', 'dayOfYear 9 15 = 78'), '機械検証の範囲が'],
     ['節の頭の、断りの条件へのつなぎを外す', rep('src/index.md', '頭と上の断りに書いた条件を、稿の年表とともに Lean 4 で書き、機械で確かめています。\n', ''), '機械検証の範囲が'],
     ['はじめにの頁から、機械検証の範囲の節を外す', rep('site/index.en.html', 'The range of the machine check</h2>', 'Range</h2>'), '機械検証の範囲が'],
+    ['英語の保存の節の main を一字変える', rep('README.en.md', 'swh:1:rev:1b7846adbcaef792b5b3d288dbf8315a4852df05', 'swh:1:rev:1b7846adbcaef792b5b3d288dbf8315a4852df06'), 'README の保存の節'],
+    ['日英の保存の節の main を、履歴に無いものにそろえる', () => { const y = Object.assign({}, x); for (const f of ['README.md', 'README.en.md']) y[f] = y[f].split('1b7846adbcaef792b5b3d288dbf8315a4852df05').join('0000000000000000000000000000000000000000'); return y; }, 'README の保存の節'],
   ];
 }
 
